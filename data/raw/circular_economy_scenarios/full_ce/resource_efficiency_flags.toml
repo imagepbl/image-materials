@@ -1,0 +1,33 @@
+[buildings]
+FlagFloorSpaceCalibrationResidential = true
+FlagFloorSpaceCalibrationCommercial = true
+FlagFloorSpaceReductionResidential = true
+FlagFloorSpaceReductionCommercial = true
+FlagLifetimeExtensionSlow = true
+FlagLifetimeExtension2D_RE = false
+FlagLightweightingResidential = true
+FlagLightweightingCommercial = true
+FlagResourceEfficientMaterials = false
+
+[vehicles]
+FlagLifetimeExtension = true
+FlagLightweighting = true
+FlagIntensityOfUse = true
+FlagMileageIncrease = true
+
+[electricity]
+FlagLightweightingGeneration = true
+FlagLifetimeExtensionGeneration = true
+FlagLightweightingGrid = true
+FlagLifetimeExtensionGrid = true
+
+[end_of_life]
+FlagLifetimeExtension = true
+FlagRecycling = true
+
+[rest_of]
+FlagResourceEfficiency = true
+[infrastructure]
+FlagUrbanDensity = true           # narrowing: denser cities
+FlagLifetimeExtension = true      # slowing: longer lifetimes, also of existing infrastructure
+# reuse and recycling of infrastructure follow [end_of_life] FlagLifetimeExtension / FlagRecycling

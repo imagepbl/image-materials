@@ -6,8 +6,10 @@ from typing import Sequence, Union, Optional
 import prism
 import xarray as xr
 
+from imagematerials.constants import IMAGE_REGIONS
 from imagematerials.electricity.constants import (
     EPG_SUBTECH_TO_TECH,
+    TECH_STATIONARY_STORAGE
 )
 
 @dataclass
@@ -365,9 +367,8 @@ class KnowledgeGraph():
                            dim_shares: Optional[str] = None):
         """Disaggregate supertypes into subtypes.
 
-        If shares for the subtypes are provided,
-        the values of the input_array data is adjusted accordingly
-        (value of supertype * shares = values of subtypes).
+        If shares for the subtypes are provided, the values of the input_array data is adjusted 
+        accordingly (value of supertype * shares = values of subtypes).
         If no shares are provided, the value of the supertype is taken for all subtypes.
 
         Parameters
@@ -585,6 +586,155 @@ def create_vehicle_graph():
     return vehicle_knowledge_graph
 
 
+def create_vehicle_graph_2():
+    """Create the knowledge graph for the vehicle/transport sector (including type synonyms)."""
+    vehicle_knowledge_graph = KnowledgeGraph(Node("Vehicles"))
+
+    # Bikes
+    vehicle_knowledge_graph.add(Node("Bikes", synonyms=["bikes", "bicycle"], inherits_from="Vehicles"))
+
+    # Airplanes
+    vehicle_knowledge_graph.add(Node("Airplanes", synonyms=["airplanes"], inherits_from="Vehicles"))
+    for subtype, synonyms in {
+        "Freight Planes": ["freight planes", "air_freight"],
+        "Passenger Planes": ["passenger planes", "air_pas"]
+    }.items():
+        vehicle_knowledge_graph.add(Node(subtype, synonyms=synonyms, inherits_from="Airplanes"))
+
+    # Ships
+    vehicle_knowledge_graph.add(Node("Ships", inherits_from="Vehicles"))
+    for subtype, synonyms in {
+        "Small Ships": ["small ships", "sea_shipping_small"],
+        "Medium Ships": ["medium ships", "sea_shipping_med"],
+        "Large Ships": ["large ships", "sea_shipping_large"],
+        "Very Large Ships": ["very large ships", "sea_shipping_vl"],
+        "Inland Ships": ["inland ships", "inland_shipping"]
+    }.items():
+        vehicle_knowledge_graph.add(Node(subtype, synonyms=synonyms, inherits_from="Ships"))
+
+    # Trains
+    vehicle_knowledge_graph.add(Node("Railway", inherits_from="Vehicles"))
+    for subtype, synonyms in {
+        "Freight Trains": ["freight trains", "rail_freight"],
+        "Trains": ["rail_reg", "Regular Trains"], #
+        "High Speed Trains": ["high speed trains", "rail_hst"]
+    }.items():
+        vehicle_knowledge_graph.add(Node(subtype, synonyms=synonyms, inherits_from="Railway"))
+        # vehicle_knowledge_graph.add(Node(subtype, synonyms=synonyms, inherits_from="Vehicles"))
+
+    # Trucks
+    vehicle_knowledge_graph.add(Node("Trucks", inherits_from="Vehicles"))
+    for super_type, synonyms in {
+        "Heavy Freight Trucks": ["heavy freight trucks", "HFT"],
+        "Light Commercial Vehicles": ["light commercial vehicles", "LCV"],
+        "Medium Freight Trucks": ["medium freight trucks", "MFT"]
+    }.items():
+        vehicle_knowledge_graph.add(Node(name=super_type, synonyms=synonyms, inherits_from="Trucks"))
+
+    # Buses
+    vehicle_knowledge_graph.add(Node("Buses", inherits_from="Vehicles"))
+    for super_type, synonyms in {
+        "Regular Buses": ["regular buses", "reg_bus"],
+        "Midi Buses": ["midi buses", "midi_bus"]
+    }.items():
+        vehicle_knowledge_graph.add(Node(name=super_type, synonyms=synonyms, inherits_from="Buses"))
+
+    # Cars
+    vehicle_knowledge_graph.add(Node("Cars", inherits_from="Vehicles"))
+
+    # Engines
+    for engine, synonyms in {
+        "BEV": ["battery electric vehicle"],
+        "FCV": ["fuel cell vehicle"],
+        "HEV": ["hybrid electric vehicle"],
+        "ICE": ["internal combustion engine vehicle"],
+        "PHEV": ["plug-in hybrid electric vehicle"],
+        "Trolley": []
+        }.items():
+        vehicle_knowledge_graph.add(Node(name=engine, synonyms=synonyms, inherits_from="Vehicles"))
+
+    road_vehicles = {
+        "HFT - BEV": ["Heavy Freight Trucks - BEV"],
+        "HFT - FCV": ["Heavy Freight Trucks - FCV"],
+        "HFT - HEV": ["Heavy Freight Trucks - HEV"],
+        "HFT - ICE": ["Heavy Freight Trucks - ICE"],
+        "HFT - PHEV": ["Heavy Freight Trucks - PHEV"],
+        "HFT - Trolley": ["Heavy Freight Trucks - Trolley"],
+        "LCV - BEV": ["Light Commercial Vehicles - BEV"],
+        "LCV - FCV": ["Light Commercial Vehicles - FCV"],
+        "LCV - HEV": ["Light Commercial Vehicles - HEV"],
+        "LCV - ICE": ["Light Commercial Vehicles - ICE"],
+        "LCV - PHEV": ["Light Commercial Vehicles - PHEV"],
+        "LCV - Trolley": ["Light Commercial Vehicles - Trolley"],
+        "MFT - BEV": ["Medium Freight Trucks - BEV"],
+        "MFT - FCV": ["Medium Freight Trucks - FCV"],
+        "MFT - HEV": ["Medium Freight Trucks - HEV"],
+        "MFT - ICE": ["Medium Freight Trucks - ICE"],
+        "MFT - PHEV": ["Medium Freight Trucks - PHEV"],
+        "MFT - Trolley": ["Medium Freight Trucks - Trolley"],
+        "Cars - BEV": ["car - BEV", "cars - BEV"],
+        "Cars - FCV": ["car - FCV", "cars - FCV"],
+        "Cars - HEV": ["car - HEV", "cars - HEV"],
+        "Cars - ICE": ["car - ICE", "cars - ICE"],
+        "Cars - PHEV": ["car - PHEV", "cars - PHEV"],
+        "Cars - Trolley": ["car - Trolley"],
+        "midi_bus - BEV": ["Midi Buses - BEV"],
+        "midi_bus - FCV": ["Midi Buses - FCV"],
+        "midi_bus - HEV": ["Midi Buses - HEV"],
+        "midi_bus - ICE": ["Midi Buses - ICE"],
+        "midi_bus - PHEV": ["Midi Buses - PHEV"],
+        "midi_bus - Trolley": ["Midi Buses - Trolley"],
+        "reg_bus - BEV": ["Regular Buses - BEV"],
+        "reg_bus - FCV": ["Regular Buses - FCV"],
+        "reg_bus - HEV": ["Regular Buses - HEV"],
+        "reg_bus - ICE": ["Regular Buses - ICE"],
+        "reg_bus - PHEV": ["Regular Buses - PHEV"],
+        "reg_bus - Trolley": ["Regular Buses - Trolley"],
+    }
+    engine_mapping = {
+        "HFT - BEV": ["Heavy Freight Trucks", "BEV"],
+        "HFT - FCV": ["Heavy Freight Trucks", "FCV"],
+        "HFT - HEV": ["Heavy Freight Trucks", "HEV"],
+        "HFT - ICE": ["Heavy Freight Trucks", "ICE"],
+        "HFT - PHEV": ["Heavy Freight Trucks", "PHEV"],
+        "HFT - Trolley": ["Heavy Freight Trucks", "Trolley"],
+        "LCV - BEV": ["Light Commercial Vehicles", "BEV"],
+        "LCV - FCV": ["Light Commercial Vehicles", "FCV"],
+        "LCV - HEV": ["Light Commercial Vehicles", "HEV"],
+        "LCV - ICE": ["Light Commercial Vehicles", "ICE"],
+        "LCV - PHEV": ["Light Commercial Vehicles", "PHEV"],
+        "LCV - Trolley": ["Light Commercial Vehicles", "Trolley"],
+        "MFT - BEV": ["Medium Freight Trucks", "BEV"],
+        "MFT - FCV": ["Medium Freight Trucks", "FCV"],
+        "MFT - HEV": ["Medium Freight Trucks", "HEV"],
+        "MFT - ICE": ["Medium Freight Trucks", "ICE"],
+        "MFT - PHEV": ["Medium Freight Trucks", "PHEV"],
+        "MFT - Trolley": ["Medium Freight Trucks", "Trolley"],
+        "Cars - BEV": ["Cars", "BEV"],
+        "Cars - FCV": ["Cars", "FCV"],
+        "Cars - HEV": ["Cars", "HEV"],
+        "Cars - ICE": ["Cars", "ICE"],
+        "Cars - PHEV": ["Cars", "PHEV"],
+        "Cars - Trolley": ["Cars", "Trolley"],
+        "midi_bus - BEV": ["Midi Buses", "BEV"],
+        "midi_bus - FCV": ["Midi Buses", "FCV"],
+        "midi_bus - HEV": ["Midi Buses", "HEV"],
+        "midi_bus - ICE": ["Midi Buses", "ICE"],
+        "midi_bus - PHEV": ["Midi Buses", "PHEV"],
+        "midi_bus - Trolley": ["Midi Buses", "Trolley"],
+        "reg_bus - BEV": ["Regular Buses", "BEV"],
+        "reg_bus - FCV": ["Regular Buses", "FCV"],
+        "reg_bus - HEV": ["Regular Buses", "HEV"],
+        "reg_bus - ICE": ["Regular Buses", "ICE"],
+        "reg_bus - PHEV": ["Regular Buses", "PHEV"],
+        "reg_bus - Trolley": ["Regular Buses", "Trolley"],
+    }
+    for sub_type, synonyms in road_vehicles.items():
+        vehicle_knowledge_graph.add(Node(name=sub_type, synonyms=synonyms, inherits_from=engine_mapping[sub_type]))
+
+    return vehicle_knowledge_graph
+
+
 def create_building_graph():
     """Create the knowledge graph for the buildings sector."""
     building_nodes = [
@@ -700,12 +850,120 @@ def create_image_region_graph() -> KnowledgeGraph:
 
     return graph
 
+def create_R10_region_graph():
+
+    region_knowledge_graph = KnowledgeGraph()
+
+    R10_region_list = ["Africa", "China+", "Latin America", "Middle East", "India+", "Europe", 
+                       "North America", "Reforming Economies", "Rest of Asia", "Pacific OECD"]
+    region_to_R10 = {
+        # 1. Africa
+        "EAF": "Africa", "NAF": "Africa", "WAF": "Africa", "RSAF": "Africa", "SAF": "Africa",
+        # 2. China+
+        "CHN": "China+", "KOR": "China+",
+        # 3. Latin America
+        "BRA": "Latin America", "MEX": "Latin America", "RSAM": "Latin America", "RCAM": "Latin America",
+        # 4. Middle East
+        "ME": "Middle East",
+        # 5. India+
+        "INDIA": "India+", "RSAS": "India+",
+        # 6. Europe
+        "CEU": "Europe", "WEU": "Europe", "TUR": "Europe",
+        # 7. North America
+        "CAN": "North America", "USA": "North America",
+        # 8. Reforming Economies
+        "UKR": "Reforming Economies", "STAN": "Reforming Economies", "RUS": "Reforming Economies",
+        # 9. Rest of Asia
+        "SEAS": "Rest of Asia", "INDO": "Rest of Asia",
+        # 10. Pacific OECD
+        "JAP": "Pacific OECD", "OCE": "Pacific OECD"
+    }
+
+    for r10_region in R10_region_list:
+        region_knowledge_graph.add(Node(r10_region, inherits_from=None))
+    # Add country nodes 
+    for region in IMAGE_REGIONS:
+        parent = region_to_R10.get(region)
+        region_knowledge_graph.add(Node(region, inherits_from=parent))
+
+    return region_knowledge_graph
+
+def create_R9_region_graph():
+
+    region_knowledge_graph = KnowledgeGraph()
+
+    R9_region_list = ["Middle East & Africa", "China", "Latin America", "USA", "India", "European Union", 
+                       "Reforming Economies", "Other Asia", "Other OECD"]
+    region_to_R9 = {
+        # 1. Middle East & Africa
+        "EAF": "Middle East & Africa", "NAF": "Middle East & Africa", "WAF": "Middle East & Africa", 
+        "RSAF": "Middle East & Africa", "SAF": "Middle East & Africa", "ME": "Middle East & Africa",
+        # 2. China
+        "CHN": "China",
+        # 3. Latin America
+        "BRA": "Latin America", "MEX": "Latin America", "RSAM": "Latin America", "RCAM": "Latin America",
+        # 4. USA
+        #"USA" : "USA", # can`t inherit from itself`
+        # 5. India
+        "INDIA": "India",
+        # 6. European Union
+        "CEU": "European Union", "WEU": "European Union",
+        # 8. Reforming Economies
+        "UKR": "Reforming Economies", "STAN": "Reforming Economies", "RUS": "Reforming Economies",
+        # 9. Other Asia
+        "KOR": "Other Asia", "SEAS": "Other Asia", "INDO": "Other Asia", "RSAS": "Other Asia",
+        # 10. Other OECD
+        "CAN": "Other OECD", "OCE": "Other OECD", "JAP": "Other OECD", "TUR": "Other OECD"
+    }
+
+    for r9_region in R9_region_list:
+        region_knowledge_graph.add(Node(r9_region, inherits_from=None))
+    # Add country nodes 
+    for region in IMAGE_REGIONS:
+        if region != "USA":
+            parent = region_to_R9.get(region)
+            region_knowledge_graph.add(Node(region, inherits_from=parent))
+
+    return region_knowledge_graph
+
+def create_R5_region_graph():
+
+    region_knowledge_graph = KnowledgeGraph()
+
+    R5_region_list = ["Middle East & Africa", "Asia", "Latin America", "OECD & EU", "Reforming Economies"]
+    region_to_R5 = {
+        # 1. Middle East & Africa
+        "EAF": "Middle East & Africa", "NAF": "Middle East & Africa", "WAF": "Middle East & Africa", 
+        "RSAF": "Middle East & Africa", "SAF": "Middle East & Africa", "ME": "Middle East & Africa",
+        # 2. Asia
+        "CHN": "Asia", "STAN": "Asia", "SEAS": "Asia", "INDO": "Asia", 
+        "RSAS": "Asia", "INDIA": "Asia",
+        # 3. Latin America
+        "BRA": "Latin America", "MEX": "Latin America", "RSAM": "Latin America", "RCAM": "Latin America",
+        # 4. OECD & EU
+        "CAN": "OECD & EU", "OCE": "OECD & EU", "JAP": "OECD & EU", "TUR": "OECD & EU", 
+        "USA" : "OECD & EU", "KOR": "OECD & EU", "CEU": "OECD & EU", "WEU": "OECD & EU",
+        # 8. Reforming Economies
+        "UKR": "Reforming Economies", "RUS": "Reforming Economies"
+    }
+
+    for r5_region in R5_region_list:
+        region_knowledge_graph.add(Node(r5_region, inherits_from=None))
+    # Add country nodes 
+    for region in IMAGE_REGIONS:
+        parent = region_to_R5.get(region)
+        region_knowledge_graph.add(Node(region, inherits_from=parent))
+
+    return region_knowledge_graph
+
 def create_region_graph():
     #TODO move to seperate file
 
     region_knowledge_graph = KnowledgeGraph()
 
-    # Add target regions as main nodes (non-numeric)
+    # Add target regions as main nodes (non-numeric). Config files that use these
+    # aggregate regions (e.g. the buildings circular-economy lifetime data) must
+    # spell them exactly as below so the keys broadcast to the IMAGE regions.
     target_regions = [
         "Latin America", "Middle East and Northern Africa",
         "Other Asia", "Other OECD", "Reforming Economies", "Subsaharan Africa"
@@ -979,45 +1237,396 @@ def create_electricity_graph():
 
 
     # Storage ======================================================================================
-    storage_supertypes = ["PHS", "V2G-Batteries", "Other Storage"] # Pumped Hydro Storage, Vehicle-to-Grid Batteries
-    # Storage calculations follow a 3 tiered structure: Demand is filled first with PHS, then with (anyway available) V2G-Batteries, and 
-    # the residual demand with Other Storage
-    storage_subtypes_categories = ["lithium battery", "flow battery", "sodium battery", "lead acid battery"] #"mechanical storage", "molten salt battery"
-    # storage_subtypes = ["Flywheel", "Compressed Air", "Hydrogen FC", "NiMH", "Deep-cycle Lead-Acid", "LMO",
-    #                     "NMC", "NCA", "LFP", "LTO", "Zinc-Bromide", "Vanadium Redox", "Sodium-Sulfur", "ZEBRA",
-    #                     "Lithium Sulfur", "Lithium Ceramic", "Lithium-air"]
-    # TECH_STATIONARY_STORAGE_ALL = ["LFP", "NMC333", "NMC532", "NMC622", "NMC811", "NMC955", "Na-ion", 
-    #                             "flow-ZnBr", "flow-vanadium", "lead-acid", "PHS"]
+    # storage_by_storage_technology_type = ["mechanical_storage", "electrochemical_storage", "chemical_storage", "thermal_storage", "electrical_storage"]
+    storage_by_category_type = ["PHS", "V2G-Batteries", "Other Storage"] # Pumped Hydro Storage, Vehicle-to-Grid Batteries
+    # Storage calculations follow a 3 tiered structure: Demand is filled first with PHS, then with 
+    # capacity supplied by V2G-Batteries (if enabled), and the residual demand with Other Storage    
 
     electricity_knowledge_graph.add(Node("Storage", inherits_from="Electricity"))
 
-    for supertype in storage_supertypes:
-        electricity_knowledge_graph.add(Node(supertype, inherits_from="Storage"))
+    # for supertype in storage_by_storage_technology_type:
+    #     electricity_knowledge_graph.add(Node(supertype, inherits_from="Storage"))
     # TODO: V2G Batteries are also related to Vehicles + Add V2G-Batteries subtypes? Problem with that is, that these are the same sub types as for Other Storage, how to do this?
-    for subtype_category in storage_subtypes_categories:
-        electricity_knowledge_graph.add(Node(subtype_category, inherits_from="Other Storage"))
-    # for subtype in ["Flywheel", "Compressed Air"]:
-    #     electricity_knowledge_graph.add(Node(subtype, inherits_from="mechanical storage"))
-    # for subtype in ["lithium ion battery","lithium metal battery"]:
-    #     electricity_knowledge_graph.add(Node(subtype, inherits_from="lithium battery"))
-    for subtype in ["LFP", "NMC333", "NMC532", "NMC622", "NMC811", "NMC955"]:
-        electricity_knowledge_graph.add(Node(subtype, inherits_from="lithium battery"))
-    # for subtype in ["Lithium Sulfur", "Lithium Ceramic", "Lithium-air"]:
-    #     electricity_knowledge_graph.add(Node(subtype, inherits_from="lithium metal battery"))
-    for subtype in ["flow-ZnBr", "flow-vanadium"]:
-        electricity_knowledge_graph.add(Node(subtype, inherits_from="flow battery"))
-    for subtype in ["Na-ion"]:
-        electricity_knowledge_graph.add(Node(subtype, inherits_from="sodium battery"))
-    # for subtype in ["Sodium-Sulfur", "ZEBRA"]:
-    #     electricity_knowledge_graph.add(Node(subtype, inherits_from="molten salt battery"))
-    for subtype in ["lead-acid"]:
-        electricity_knowledge_graph.add(Node(subtype, inherits_from="lead acid battery"))
-    # for subtype in ["Hydrogen FC"]:
-    #     electricity_knowledge_graph.add(Node(subtype, inherits_from="fuel cell"))
-    
+    for supertype_category in storage_by_category_type:
+        electricity_knowledge_graph.add(Node(supertype_category, inherits_from="Storage"))
 
+    for subtype in TECH_STATIONARY_STORAGE:
+        electricity_knowledge_graph.add(Node(subtype, inherits_from="Other Storage"))
+    
     return electricity_knowledge_graph
 
+def create_h2_graph():
+    """Create the knowledge graph for the hydrogen production sector (including type synonyms)."""
+    h2_knowledge_graph = KnowledgeGraph(Node("HydrogenProduction"))
 
-knowledge_graph = KnowledgeGraph(*create_building_graph()._items, *create_vehicle_graph()._items, *create_electricity_graph()._items)
+    tech_types = {
+        # categories:
+        "CBF": ["carbon based fuel", "carbon based fuel (mainly SMR)"],
+        "CBF+CCS": ["carbon based fuel + CCS"],
+        "electrolysis": ["electrolysis based", "electricity", "electricity based"],
+        "FF": ["fossil fuel based", "fossil fuels"],
+        # "FFnoCCS": ["fossil fuel based - no CCS", "fossil fuel based without CCS"],
+        # "FF+CCS": ["fossil fuel based + CCS", "fossil fuel based with CCS"],
+        "Bio": ["biofuel based", "biofuels"],
+        "coal": ["feedstock coal"],
+        "oil": ["feedstock oil"], 
+        "natural_gas": ["feedstock natural gas", "natural gas", "NG"],
+        "electrolysis_AEL/SOEL": ["electrolysis (alkaline & solid oxide)", "AEL/SOEL"],
+        "electrolysis_AEL": ["AEL", "alkaline electrolysis", "alkaline"], # additional technologies (not in IMAGE-energy, only in IMAGE-materials)
+        "electrolysis_PEMEL": ["PEMEL", "proton exchange membrane electrolysis", "PEM"], # additional technologies (not in IMAGE-energy, only in IMAGE-materials)
+        "electrolysis_SOEL": ["SOEL", "solid oxide electrolysis", "SOEC", "SO"], # additional technologies (not in IMAGE-energy, only in IMAGE-materials)
+        "electrolysis+RE": ["electrolysis linked to renewables", "electrolysis + renewable energy"],
+        "CBF_tech1": ["carbon based fuel (tech1)"], # dummy variable for SharesInflowStocks model
+        "CBF+CCS_tech1": ["carbon based fuel + CCS (tech1)"],  # dummy variable for SharesInflowStocks model
+
+        # 17 technologies in IMAGE-energy:
+        "ClGs": ["coal gasification"],
+        "POOl": ["oil partial oxidation", "partial oxidation of oil"],
+        "SMR": ["NG steam reforming", "steam reforming of natural gas"],
+        "BioGs": ["biofuel gasification", "gasification of biofuels"],
+        "ClGsCS": ["coal gasification + CCS"],
+        "POOlCS": ["oil partial oxidation + CCS"],
+        "SMRCS": ["NG steam reforming + CCS", "steam reforming of natural gas / autothermal reforming of natural gas + CCS"],
+        "BioGsCS": ["biofuel gasification + CCS", "gasification of biofuels + CCS"],
+        "BLEl": ["electrolysis - base load", "base-load electrolysis (alkaline/SO)"],
+        "CurEl": ["electrolysis - curtailment", "curtailed electricity electrolysis (PEM)"],
+        "SPVEl": ["electrolysis + SPV", "electrolyzer (PEM) + solar PV electric power (central)"],
+        "CSPEl": ["electrolysis + CSP", "electrolyzer (PEM) + concentrated solar electric power"],
+        "WONEl": ["electrolysis - wind (onshore)", "electrolyzer (PEM) + onshore wind electric power"],
+        "WOFFEl": ["electrolysis - wind (offshore)", "electrolyzer (PEM) + offshore wind electric power"],
+        "GEOEl": ["electrolysis - geothermal", "electrolyzer (PEM) + geothermal electric power"],
+        "ssSMR": ["NG steam reforming - small-scale", "small-scale SMR"],
+        "ssEl": ["electrolysis - small-scale", "small-scale electrolysis"],
+    }
+
+    mapping = {
+        "CBF": ["HydrogenProduction"],
+        "CBF+CCS": ["HydrogenProduction"],
+        "electrolysis": ["HydrogenProduction"],     
+        "FF": ["HydrogenProduction"],
+        # "FFnoCCS": ["FF"],
+        # "FF+CCS": ["FF"],
+        "Bio": ["HydrogenProduction"],
+        "electrolysis+RE": ["electrolysis", "electrolysis_PEMEL"],
+        "coal": ["FF"],
+        "oil": ["FF"],
+        "natural_gas": ["FF"],
+        "CBF_tech1": ["CBF"],
+        "CBF+CCS_tech1": ["CBF+CCS"],
+        # technologies:
+        "ClGs": ["coal", "CBF"],
+        "POOl": ["oil", "CBF"],
+        "SMR": ["natural_gas", "CBF"],
+        "BioGs": ["Bio", "CBF"],
+        "ClGsCS": ["coal", "CBF+CCS"],
+        "POOlCS": ["oil", "CBF+CCS"],
+        "SMRCS": ["natural_gas", "CBF+CCS"],
+        "BioGsCS": ["Bio", "CBF+CCS"],
+        "BLEl": ["electrolysis", "electrolysis_AEL/SOEL"],
+        "CurEl": ["electrolysis", "electrolysis_PEMEL"],
+        "SPVEl": ["electrolysis+RE"],
+        "CSPEl": ["electrolysis+RE"],
+        "WONEl": ["electrolysis+RE"],
+        "WOFFEl": ["electrolysis+RE"],
+        "GEOEl": ["electrolysis+RE"],
+        "ssSMR": ["natural_gas", "CBF"],
+        "ssEl": ["electrolysis", "electrolysis_AEL/SOEL"],
+        # additional technologies (not in IMAGE-energy, only in IMAGE-materials)
+        "electrolysis_AEL/SOEL": ["electrolysis"],
+        "electrolysis_AEL": ["electrolysis", "electrolysis_AEL/SOEL"],
+        "electrolysis_PEMEL": ["electrolysis"],
+        "electrolysis_SOEL": ["electrolysis", "electrolysis_AEL/SOEL"]
+    }
+
+    for sub_type, synonyms in tech_types.items():
+            parent = mapping.get(sub_type)
+            h2_knowledge_graph.add(Node(name=sub_type, synonyms=synonyms, inherits_from=parent))
+
+    return h2_knowledge_graph
+
+def create_materials_graph():
+    materials_knowledge_graph = KnowledgeGraph(Node("Materials"))
+
+    materials_knowledge_graph.add(Node("bulk_materials", inherits_from="Materials"))
+    materials_knowledge_graph.add(Node("speciality_materials", inherits_from="Materials"))
+    materials_knowledge_graph.add(Node("strategic_raw_materials", synonyms=["SRM"], inherits_from="Materials"))
+    materials_knowledge_graph.add(Node("critical_raw_materials", synonyms=["CRM"], inherits_from="Materials"))
+
+    materials = {
+        "aggregate":  [],
+        "alumina": ["Al2O3", "aluminium oxide"],
+        "aluminium": ["Al", "aluminum"],
+        "antimony": ["Sb"],
+        "arsenic": ["As"],
+        "asphalt": [],
+        "baryte": ["barite", "BaSO4", "barium sulfate"],
+        "bauxite": ["aluminium ore"],
+        "beryllium": ["Be"],
+        "bismuth": ["Bi"],
+        "boron": ["B"],
+        "brick": [],
+        "bronze": ["CuSn", "copper-tin alloy"],
+        "cadmium": ["Cd"],
+        "carbon": ["C"],
+        "cement": [],
+        "chromium": ["Cr"],
+        "cobalt": ["Co"],
+        "coking_coal": ["metallurgical coal"],
+        "concrete": [],
+        "copper": ["Cu"],
+        "feldspar": [],
+        "fluorspar": ["fluorite", "CaF2", "calcium fluoride"],
+        "gallium": ["Ga"],
+        "germanium": ["Ge"],
+        "glass": [],
+        "graphite": [],
+        "hafnium": ["Hf"],
+        "helium": ["He"],
+        "indium": ["In"],
+        "lead": ["Pb"],
+        "lithium": ["Li"],
+        "magnesium": ["Mg"],
+        "manganese": ["Mn"],
+        "molybdenum": ["Mo"],
+        "nickel": ["Ni"],
+        "niobium": ["Nb"],
+        "phosphate_rock": ["rock phosphate"],
+        "phosphorous": ["P", "phosphorus"],
+        "plastics": ["polymers"],
+        "rubber": [],
+        "selenium": ["Se"],
+        "silicon": ["Si"],
+        "silver": ["Ag"],
+        "sodium": ["Na"],
+        "steel": [],
+        "stone": [],
+        "strontium": ["Sr"],
+        "tantalum": ["Ta"],
+        "tellurium": ["Te"],
+        "tin": ["Sn"],
+        "titanium": ["Ti"],
+        "tungsten": ["W", "wolfram"],
+        "vanadium": ["V"],
+        "wood": ["timber"],
+        "zinc": ["Zn"],
+        "zirconium": ["Zr"],
+
+        # group nodes ------------------------------------------------------------------------------
+        # since later we loop over the materials and add them to the graph, we need to add the group 
+        # nodes first, so that they are available when we add the individual materials
+        "rare_earth_elements": ["REE"],  # group node
+        "light_rare_earth_elements": ["LREE"],  # group node
+        "heavy_rare_earth_elements": ["HREE"],  # group node
+        "scandium": ["Sc"],
+        "lanthanum": ["La"],
+        "cerium": ["Ce"],
+        "praseodymium": ["Pr"],
+        "neodymium": ["Nd"],
+        "promethium": ["Pm"],
+        "samarium": ["Sm"],
+        "europium": ["Eu"],
+        "gadolinium": ["Gd"],
+        "yttrium": ["Yt"],
+        "terbium": ["Tb"],
+        "dysprosium": ["Dy"],
+        "holmium": ["Ho"],
+        "erbium": ["Er"],
+        "thulium": ["Tm"],
+        "ytterbium": ["Yb"],
+        "lutetium": ["Lu"],
+
+        "platinum_group_metals": ["PGM"],  # group node
+        "ruthenium": ["Ru"],
+        "rhodium": ["Rh"],
+        "palladium": ["Pd"],
+        "osmium": ["Os"],
+        "iridium": ["Ir"],
+        "platinum": ["Pt"],
+
+    }
+ 
+    materials_mapping = {
+        "aggregate": ["bulk_materials"],
+        "alumina": ["critical_raw_materials", "strategic_raw_materials"],
+        "aluminium": ["bulk_materials", "critical_raw_materials", "strategic_raw_materials"],
+        "antimony": ["speciality_materials", "critical_raw_materials"],
+        "arsenic": ["speciality_materials", "critical_raw_materials"],
+        "asphalt": ["bulk_materials"],
+        "baryte": ["speciality_materials", "critical_raw_materials"],
+        "bauxite": ["critical_raw_materials", "strategic_raw_materials"],
+        "beryllium": ["speciality_materials", "critical_raw_materials"],
+        "bismuth": ["speciality_materials", "critical_raw_materials", "strategic_raw_materials"],
+        "boron": ["speciality_materials", "critical_raw_materials", "strategic_raw_materials"],  # SRM = metallurgy grade only
+        "brick": ["bulk_materials"],
+        "bronze": ["bulk_materials"],
+        "cadmium": ["speciality_materials"],
+        "carbon": ["speciality_materials"],
+        "cement": ["bulk_materials"],
+        "chromium": ["speciality_materials"],
+        "cobalt": ["speciality_materials", "critical_raw_materials", "strategic_raw_materials"],
+        "coking_coal": ["bulk_materials", "critical_raw_materials"],
+        "concrete": ["bulk_materials"],
+        "copper": ["bulk_materials", "critical_raw_materials", "strategic_raw_materials"],
+        # "dysprosium": see group node below
+        "feldspar": ["speciality_materials", "critical_raw_materials"],
+        "fluorspar": ["speciality_materials", "critical_raw_materials"],
+        "gallium": ["speciality_materials", "critical_raw_materials", "strategic_raw_materials"],
+        "germanium": ["speciality_materials", "critical_raw_materials", "strategic_raw_materials"],
+        "glass": ["bulk_materials"],
+        "graphite": ["speciality_materials", "critical_raw_materials", "strategic_raw_materials"],  # SRM = battery grade only
+        "hafnium": ["speciality_materials", "critical_raw_materials"],
+        "helium": ["speciality_materials", "critical_raw_materials"],
+        "indium": ["speciality_materials"],
+        "lead": ["speciality_materials"],
+        "lithium": ["speciality_materials", "critical_raw_materials", "strategic_raw_materials"],  # SRM = battery grade only
+        "magnesium": ["speciality_materials", "critical_raw_materials", "strategic_raw_materials"],  # SRM = magnesium metal
+        "manganese": ["speciality_materials", "critical_raw_materials", "strategic_raw_materials"],  # SRM = battery grade only
+        "molybdenum": ["speciality_materials"],
+        # "neodymium":  see group node below
+        "nickel": ["speciality_materials", "critical_raw_materials", "strategic_raw_materials"],  # both = battery grade only
+        "niobium": ["speciality_materials", "critical_raw_materials"],
+        "phosphate_rock": ["speciality_materials", "critical_raw_materials"],
+        "phosphorous": ["speciality_materials", "critical_raw_materials"],
+        "plastics": ["bulk_materials"],
+        "platinum_group_metals": ["speciality_materials", "critical_raw_materials", "strategic_raw_materials"],
+        # "praseodymium": see group node below
+        "rubber": ["bulk_materials"],
+        "selenium": ["speciality_materials"],
+        "silicon": ["speciality_materials", "critical_raw_materials", "strategic_raw_materials"], #silicon metal
+        "silver": ["speciality_materials"],
+        "sodium": ["speciality_materials"],
+        "steel": ["bulk_materials"],
+        "stone": ["bulk_materials"],
+        "strontium": ["speciality_materials", "critical_raw_materials"],
+        "tantalum": ["speciality_materials", "critical_raw_materials"],
+        "tellurium": ["speciality_materials"],
+        # "terbium": see group node below
+        "tin": ["speciality_materials"],
+        "titanium": ["speciality_materials", "critical_raw_materials", "strategic_raw_materials"],
+        "tungsten": ["speciality_materials", "critical_raw_materials", "strategic_raw_materials"],
+        "vanadium": ["speciality_materials", "critical_raw_materials"],
+        "wood": ["bulk_materials"],
+        "zinc": ["speciality_materials"],
+        "zirconium": ["speciality_materials"],
+
+        # group nodes ------------------------------------------------------------------------------
+        "rare_earth_elements": ["speciality_materials", "critical_raw_materials"],
+        "light_rare_earth_elements": ["rare_earth_elements"],
+        "heavy_rare_earth_elements": ["rare_earth_elements"],
+        "scandium": ["rare_earth_elements"],
+        "lanthanum": ["light_rare_earth_elements"],
+        "cerium": ["light_rare_earth_elements"],
+        "praseodymium": ["light_rare_earth_elements"],
+        "neodymium": ["light_rare_earth_elements"],
+        "promethium": ["light_rare_earth_elements"],
+        "samarium": ["light_rare_earth_elements"],
+        "europium": ["light_rare_earth_elements"],
+        "gadolinium": ["light_rare_earth_elements"],
+        "yttrium": ["heavy_rare_earth_elements"],
+        "terbium": ["heavy_rare_earth_elements"],
+        "dysprosium": ["heavy_rare_earth_elements"],
+        "holmium": ["heavy_rare_earth_elements"],
+        "erbium": ["heavy_rare_earth_elements"],
+        "thulium": ["heavy_rare_earth_elements"],
+        "ytterbium": ["heavy_rare_earth_elements"],
+        "lutetium": ["heavy_rare_earth_elements"],
+
+        "platinum_group_metals": ["speciality_materials", "critical_raw_materials"],
+        "ruthenium": ["platinum_group_metals"],
+        "rhodium": ["platinum_group_metals"],
+        "palladium": ["platinum_group_metals"],
+        "osmium": ["platinum_group_metals"],
+        "iridium": ["platinum_group_metals"],
+        "platinum": ["platinum_group_metals"]
+
+    }
+
+
+    for id, synonyms in materials.items():
+            parent = materials_mapping.get(id)
+            materials_knowledge_graph.add(Node(id, synonyms=synonyms, inherits_from=parent))
+
+    return materials_knowledge_graph
+
+def create_fossil_fuel_graph():
+    """Create the knowledge graph for the fossil fuel sector."""
+
+    ff_fueltypes = ["Coal", "Oil", "Gas"]
+    ff_supertypes = ["Extraction", "Processing", "Transport", "Pipeline"]
+
+    fossil_fuel_knowledge_graph = KnowledgeGraph(Node("fossil fuels"))
+
+    # 1st level: fuel types and supertypes (stages in the fossil fuel supply chain)
+
+    for fueltype in ff_fueltypes:
+        fossil_fuel_knowledge_graph.add(Node(fueltype, inherits_from="fossil fuels"))
+
+    for supertype in ff_supertypes:
+        fossil_fuel_knowledge_graph.add(Node(supertype, inherits_from="fossil fuels"))
+
+    # 2nd level: fuel - stage combinations
+
+    fossil_fuel_knowledge_graph.add(Node("Coal - Extraction", inherits_from=["Coal", "Extraction"]))
+    fossil_fuel_knowledge_graph.add(Node("Oil - Extraction", inherits_from=["Oil", "Extraction"]))
+    fossil_fuel_knowledge_graph.add(Node("Gas - Extraction", inherits_from=["Gas", "Extraction"]))
+
+    fossil_fuel_knowledge_graph.add(Node("Coal - Processing", inherits_from=["Coal", "Processing"]))
+    fossil_fuel_knowledge_graph.add(Node("Oil - Processing", inherits_from=["Oil", "Processing"]))
+    fossil_fuel_knowledge_graph.add(Node("Gas - Processing", inherits_from=["Gas", "Processing"]))
+
+    fossil_fuel_knowledge_graph.add(Node("Coal - Transport", inherits_from=["Coal", "Transport"]))
+    fossil_fuel_knowledge_graph.add(Node("Oil - Transport", inherits_from=["Oil", "Transport"]))
+    fossil_fuel_knowledge_graph.add(Node("Gas - Transport", inherits_from=["Gas", "Transport"]))
+
+    fossil_fuel_knowledge_graph.add(Node("Oil - Pipeline", inherits_from=["Oil", "Pipeline"]))
+    fossil_fuel_knowledge_graph.add(Node("Gas - Pipeline", inherits_from=["Gas", "Pipeline"]))
+
+    # 3rd level: subtypes of stages
+
+# Extraction subtypes
+
+    for subtype in ["Coal Underground", "Coal Opencast"]:
+        fossil_fuel_knowledge_graph.add(Node(subtype, inherits_from="Coal - Extraction"))
+
+    for subtype in ["Oil Onshore", "Oil Offshore"]:
+        fossil_fuel_knowledge_graph.add(Node(subtype, inherits_from="Oil - Extraction"))
+
+    for subtype in ["Gas Onshore", "Gas Offshore"]:
+        fossil_fuel_knowledge_graph.add(Node(subtype, inherits_from="Gas - Extraction"))
+
+# Processing subtypes
+
+    for subtype in ["Coal Preparation"]:
+        fossil_fuel_knowledge_graph.add(Node(subtype, inherits_from="Coal - Processing")) 
+
+    for subtype in ["Oil Refinery", "Oil Storage"]:
+        fossil_fuel_knowledge_graph.add(Node(subtype, inherits_from="Oil - Processing"))
+
+    for subtype in ["Gas Processing"]:
+        fossil_fuel_knowledge_graph.add(Node(subtype, inherits_from="Gas - Processing"))
+
+# Transport subtypes
+
+    for subtype in ["Coal Rail", "Coal Truck", "Coal Inland Ships", "Coal Ocean Ships"]:
+        fossil_fuel_knowledge_graph.add(Node(subtype, inherits_from="Coal - Transport"))
+
+    for subtype in ["Oil Rail", "Oil Truck", "Oil Inland Ships", "Oil Ocean Ships"]:
+         fossil_fuel_knowledge_graph.add(Node(subtype, inherits_from="Oil - Transport"))
+
+    for subtype in ["Gas Rail", "Gas Truck", "Gas Inland Ships", "Gas Ocean Ships"]:
+         fossil_fuel_knowledge_graph.add(Node(subtype, inherits_from="Gas - Transport"))
+
+# Pipelines subtypes
+
+    for subtype in ["Gas Transmission Pipeline", "Gas Distribution Pipeline"]:   
+         fossil_fuel_knowledge_graph.add(Node(subtype, inherits_from=["Gas - Pipeline"])) 
+
+    for subtype in ["Oil Offshore Crude Pipeline", "Oil Onshore Crude Pipelins", "Oil Offshore Product Pipeline", "Oil Onshore Product Pipeline"]:  
+         fossil_fuel_knowledge_graph.add(Node(subtype, inherits_from=["Oil - Pipeline"]))   
+         
+
+    return fossil_fuel_knowledge_graph
+
+
+knowledge_graph = KnowledgeGraph(*create_building_graph()._items, *create_vehicle_graph()._items, *create_electricity_graph()._items, *create_fossil_fuel_graph()._items)
 

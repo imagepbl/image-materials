@@ -51,10 +51,10 @@ def _synthetic_sector(stock, sf, smoothing=1):
     years = list(range(2000, 2000 + stock.shape[0]))
     regions, types, mats = ["CAN", "USA"], ["road", "obsolete_road"], ["aggregate", "steel"]
     nT = len(years)
-    st = xr.DataArray(stock, dims=("Time", "Region", "Type"),
-                      coords={"Time": years, "Region": regions, "Type": types})
-    surv = xr.DataArray(np.stack([sf, sf]), dims=("Type", "Time", "Cohort"),
-                        coords={"Type": types, "Time": years, "Cohort": years})
+    st = xr.DataArray(stock, dims=("time", "Region", "Type"),
+                      coords={"time": years, "Region": regions, "Type": types})
+    surv = xr.DataArray(np.stack([sf, sf]), dims=("Type", "time", "Cohort"),
+                        coords={"Type": types, "time": years, "Cohort": years})
     mi = xr.DataArray(np.ones((nT, 2, 2, 2)), dims=("Cohort", "Region", "Type", "material"),
                       coords={"Cohort": years, "Region": regions, "Type": types, "material": mats})
     zero = xr.zeros_like(st)
@@ -120,7 +120,8 @@ def test_cascade_rates_and_balance():
 # ------------------------------------------------------------------ full sector
 @pytest.fixture(scope="module")
 def base_run():
-    sec = get_preprocessing_data("infrastructure", RAW, IMAGE, {"base": CE / "base"})
+    sec = get_preprocessing_data("infrastructure", RAW, IMAGE, circular_economy_data_file=CE / "base",
+                                 resource_efficiency_flags_file=CE / "base")
     return sec, _simulate(sec, 1971, 2100)
 
 
@@ -128,10 +129,10 @@ def test_sector_preprocessing(base_run):
     sec, _ = base_run
     p = sec.prep_data
     # 71 in-service elements and 65 obsolete counterparts (roads 30, bridges/tunnels 32, rail 3)
-    assert dict(p["stocks"].sizes) == {"Time": 190, "Region": 26, "Type": 136}
+    assert dict(p["stocks"].sizes) == {"time": 190, "Region": 26, "Type": 136}
     assert len(p["infrastructure_settings"]["active_types"]) == 71
     assert not np.isnan(p["stocks"].values).any()
-    assert float(p["stocks"].sel(Time=2024).sum()) > 0
+    assert float(p["stocks"].sel(time=2024).sum()) > 0
 
 
 def test_permanent_aggregate(base_run):
@@ -143,7 +144,7 @@ def test_permanent_aggregate(base_run):
     assert np.abs(s[0]).max() == 0                         # historic tail from 0 in 1911
     np.testing.assert_allclose(s[1:] - s[:-1], inflow.values[1:], rtol=1e-9, atol=1e-3)
     total = inflow.sum(("Region", "Type"))
-    assert float(total.sel(Time=1971)) < 2 * float(total.sel(Time=1972))   # no 1971 spike
+    assert float(total.sel(time=1971)) < 2 * float(total.sel(time=1972))   # no 1971 spike
 
 
 def test_road_steel_counted_once(base_run):
@@ -178,14 +179,14 @@ def test_mass_balance(base_run):
     act = d["infrastructure_settings"]["active_types"]
     years = list(range(1972, 2101))
     st = d["stock"].sel(Type=act)
-    dst = st.sel(Time=years).values - st.sel(Time=[y - 1 for y in years]).values
-    flow = (d["inflow"] - d["outflow"] - d["to_obsolete"]).sel(Type=act, Time=years).values
+    dst = st.sel(time=years).values - st.sel(time=[y - 1 for y in years]).values
+    flow = (d["inflow"] - d["outflow"] - d["to_obsolete"]).sel(Type=act, time=years).values
     np.testing.assert_allclose(dst.sum(axis=(1, 2)), flow.sum(axis=(1, 2)), rtol=1e-9)
     ms = d["stock_by_cohort_materials"].sel(Type=act)
     ms = np.asarray(ms.data.magnitude)
     dms = ms[[y - 1911 for y in years]] - ms[[y - 1912 for y in years]]
-    mflow = (d["inflow_materials_all"] - d["outflow_materials_all"]).sel(Type=act, Time=years).values \
-        - np.asarray(d["to_obsolete_materials"].sel(Type=act, Time=years).data.magnitude)
+    mflow = (d["inflow_materials_all"] - d["outflow_materials_all"]).sel(Type=act, time=years).values \
+        - np.asarray(d["to_obsolete_materials"].sel(Type=act, time=years).data.magnitude)
     np.testing.assert_allclose(dms.sum(axis=(1, 2, 3)), mflow.sum(axis=(1, 2, 3)), rtol=1e-9)
     ce = d["ce_flows"]
     np.testing.assert_allclose(
@@ -195,20 +196,23 @@ def test_mass_balance(base_run):
 
 def test_strategies_start_in_2025(base_run):
     sec_base, model_base = base_run
-    sec = get_preprocessing_data("infrastructure", RAW, IMAGE,
-                                 {"base": CE / "base", "narrow_activity": CE / "narrow_activity",
-                                  "slow": CE / "slow", "close": CE / "close"})
-    assert sec.prep_data["infrastructure_settings"]["history_anchor"] == "SSP2_baseline"
+    # full_ce: denser cities, longer lifetimes, more reuse and more recycling
+    sec = get_preprocessing_data("infrastructure", RAW, IMAGE, circular_economy_data_file=CE / "full_ce",
+                                 resource_efficiency_flags_file=CE / "full_ce")
+    s = sec.prep_data["infrastructure_settings"]
+    assert s["history_anchor"] == "SSP2_baseline"
+    assert s["physical"]["slowing_existing"] and s["physical"]["urban_area_file"] != "urban-area.xlsx"
+    assert s["ce"]["reuse_target"] and s["ce"]["recycling_target"]
     hist = list(range(1911, 2025))
-    xr.testing.assert_allclose(sec.prep_data["stocks"].sel(Time=hist), sec_base.prep_data["stocks"].sel(Time=hist),
+    xr.testing.assert_allclose(sec.prep_data["stocks"].sel(time=hist), sec_base.prep_data["stocks"].sel(time=hist),
                                rtol=1e-12)
     model = _simulate(sec, 1971, 2100)
     a, b = model.infrastructure, model_base.infrastructure
     hist = list(range(1971, 2025))
-    xr.testing.assert_allclose(a["inflow_materials_all"].sel(Time=hist), b["inflow_materials_all"].sel(Time=hist),
+    xr.testing.assert_allclose(a["inflow_materials_all"].sel(time=hist), b["inflow_materials_all"].sel(time=hist),
                                rtol=1e-10)
     # every lever acts after 2024: denser cities and longer lifetimes lower demand, closing lowers virgin use
-    dem = lambda m: float(m["ce_flows"].sel(flow="demand", Time=range(2025, 2101)).sum())   # noqa: E731
-    vir = lambda m: float(m["ce_flows"].sel(flow="virgin", Time=range(2025, 2101)).sum())   # noqa: E731
+    dem = lambda m: float(m["ce_flows"].sel(flow="demand", time=range(2025, 2101)).sum())   # noqa: E731
+    vir = lambda m: float(m["ce_flows"].sel(flow="virgin", time=range(2025, 2101)).sum())   # noqa: E731
     assert dem(a) < dem(b)
     assert vir(a) / dem(a) < vir(b) / dem(b)

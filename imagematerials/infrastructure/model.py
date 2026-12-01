@@ -70,7 +70,7 @@ class InfrastructureStocks(prism.Model):
     outflow_by_cohort_materials: prism.TimeVariable[REGION, STOCK_TYPE, MATERIAL_TYPE, "kg"] = prism.export()
 
     def compute_initial_values(self, time: prism.Timeline):
-        dims3 = ("Time", "Region", "Type")
+        dims3 = ("time", "Region", "Type")
         years = [int(y) for y in self.Time]
         self._years = years
         self._year_index = {y: i for i, y in enumerate(years)}
@@ -79,7 +79,7 @@ class InfrastructureStocks(prism.Model):
         mats = list(self.material)
         settings = self.infrastructure_settings
         self._target = self.stocks.transpose(*dims3).to_numpy().astype(float)
-        self._sf = self.survival.transpose("Type", "Time", "Cohort").to_numpy().astype(float)
+        self._sf = self.survival.transpose("Type", "time", "Cohort").to_numpy().astype(float)
         mi = self.material_intensities.transpose("Cohort", "Region", "Type", "material").to_numpy()
         self._mi = np.nan_to_num(np.asarray(mi, dtype=float))   # TRIPI skips missing intensities
         agg = mats.index('aggregate')
@@ -100,7 +100,7 @@ class InfrastructureStocks(prism.Model):
         self._raw = {k: np.zeros((nT, nR, nK, nM)) for k in ("in", "out", "stock")}
         self._last = -1
 
-        coords3 = {"Time": years, "Region": regions, "Type": types}
+        coords3 = {"time": years, "Region": regions, "Type": types}
         self.inflow = xr.DataArray(0.0, dims=dims3, coords=coords3)
         self.outflow = xr.DataArray(0.0, dims=dims3, coords=coords3)
         self.to_obsolete = xr.DataArray(0.0, dims=dims3, coords=coords3)
@@ -231,8 +231,8 @@ class InfrastructureEndOfLife(prism.Model):
                                        recycling_ramp=tuple(ce["recycling_ramp"]))
         self._active = s["active_types"]
         self.ce_flows = xr.DataArray(
-            0.0, dims=("flow", "Time", "Region", "material"),
-            coords={"flow": CE_FLOW_LABELS, "Time": self._years, "Region": self._regions, "material": self._mats})
+            0.0, dims=("flow", "time", "Region", "material"),
+            coords={"flow": CE_FLOW_LABELS, "time": self._years, "Region": self._regions, "material": self._mats})
         self.ce_flows.attrs["units"] = "kg"
         self._template = xr.DataArray(0.0, dims=("Region", "material"),
                                       coords={"Region": self._regions, "material": self._mats})
@@ -243,9 +243,9 @@ class InfrastructureEndOfLife(prism.Model):
         ti = self._years.index(t)
         if t >= self._first_year:
             # the stock model has computed year t already (it runs first in the factory)
-            src = inflow_materials_all.sel(Time=t, Type=self._active)
+            src = inflow_materials_all.sel(time=t, Type=self._active)
             dem = np.nan_to_num(src.sum("Type").transpose("Region", "material").to_numpy())
-            src = outflow_materials_all.sel(Time=t, Type=self._active)
+            src = outflow_materials_all.sel(time=t, Type=self._active)
             out = np.nan_to_num(src.sum("Type").transpose("Region", "material").to_numpy())
             out = np.clip(out, 0.0, None)
             col = {m: self._mats.index(m) for m in self._ce_mats}

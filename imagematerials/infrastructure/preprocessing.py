@@ -3,22 +3,30 @@
 
 :func:`get_preprocessing_data_infrastructure` reads the IMAGE scenario (passenger-km,
 tonne-km, GDP per capita, urban and rural population), the infrastructure data in
-``data/raw/infrastructure/standard_data`` and the ``[infrastructure]`` sections of the
-circular-economy scenario configs, and returns the dictionary that
+``data/raw/infrastructure/standard_data`` and the circular-economy flags and data of the
+scenario, and returns the dictionary that
 :class:`~imagematerials.infrastructure.model.InfrastructureStocks` and
 :class:`~imagematerials.infrastructure.model.InfrastructureEndOfLife` consume.
 
-Circular-economy levers (see ``data/raw/circular_economy_scenarios/*/config.toml``):
+Circular-economy levers (``data/raw/circular_economy_scenarios/<scenario>/``):
 
-=================  ==========================================================================
-base               history anchoring, material-flow smoothing, permanent aggregate share,
-                   end-of-life collection rate and first year
-narrow_activity    ``urban_area_file``: denser cities (IMAGE activity comes from the IMAGE folder)
-narrow_product     no infrastructure lever
-slow               longer lifetimes (rail file, road and bridge Weibull class shift, existing
-                   stock) and the reuse target ``eol_reuse_rate_target``
-close              the high-grade recycling target ``eol_recycling_rate_target``
-=================  ==========================================================================
+======================================  ===================================================
+flag (resource_efficiency_flags.toml)   data (circular_economy_data.toml)
+======================================  ===================================================
+always used                             ``[infrastructure.General]``: history anchoring,
+                                        material-flow smoothing, permanent aggregate share,
+                                        end-of-life collection, first year and ramp years
+``[infrastructure] FlagUrbanDensity``   ``[infrastructure.FlagUrbanDensity]``: denser cities
+``[infrastructure] FlagLifetimeExtension``  ``[infrastructure.FlagLifetimeExtension]``: longer
+                                        lifetimes (rail file, road and bridge Weibull class
+                                        shift, also existing stock)
+``[end_of_life] FlagLifetimeExtension``  ``[end_of_life.FlagLifetimeExtension.infrastructure
+                                        .eol_reuse_rate_2060]``: reuse targets
+``[end_of_life] FlagRecycling``          ``[end_of_life.FlagRecycling.infrastructure
+                                        .eol_recycling_rate_2060]``: high-grade recycling targets
+======================================  ===================================================
+
+Reuse and recycling follow the shared end-of-life flags, as for the other sectors.
 """
 from __future__ import annotations
 
@@ -50,46 +58,71 @@ from imagematerials.infrastructure.physical import (
 _ANCHOR_CACHE: dict = {}
 
 
-def read_infrastructure_config(circular_economy_config: Optional[dict]) -> dict:
-    """Collect the ``[infrastructure]`` settings of the active circular-economy configs."""
-    cfg = circular_economy_config or {}
+# used when a scenario's circular_economy_data.toml has no [infrastructure.General] block
+GENERAL_DEFAULTS = {
+    'history_anchor_scenarios': ['SSP2', 'SSP2_baseline'],
+    'history_anchor_year': HISTORY_ANCHOR_YEAR,
+    'material_flow_smoothing': 5,
+    'permanent_agg_share': 0.8,
+    'eol_collection_rate': 0.99,
+    'eol_first_year': START_YEAR + 1,
+    'eol_base_year': 2025,
+    'eol_target_year': 2060,
+}
 
-    def sec(name):
-        return (cfg.get(name) or {}).get('infrastructure', {}) or {}
 
-    base = sec('base')
-    phys = PhysicalSettings(permanent_agg_share=float(base.get('permanent_agg_share', 0.8)))
-    if 'narrow_activity' in cfg and sec('narrow_activity').get('urban_area_file'):
-        phys.urban_area_file = sec('narrow_activity')['urban_area_file']
-    reuse_target, reuse_ramp = None, (2025, 2060)
-    if 'slow' in cfg and sec('slow'):
-        s = sec('slow')
-        phys.slowing_rail = bool(s.get('slowing_rail', False))
+def _flag(flags: Optional[dict], sector: str, name: str) -> bool:
+    return bool(((flags or {}).get(sector) or {}).get(name, False))
+
+
+def _block(data: dict, *keys, flag: str):
+    node = data
+    for k in keys:
+        if not isinstance(node, dict) or k not in node:
+            raise KeyError(f"{flag} is switched on, but circular_economy_data.toml has no "
+                           f"[{'.'.join(keys)}] block")
+        node = node[k]
+    return node
+
+
+def read_infrastructure_config(circular_economy_config: Optional[dict],
+                               resource_efficiency_flags: Optional[dict] = None) -> dict:
+    """Infrastructure settings from a scenario's circular-economy data and flags."""
+    data = circular_economy_config or {}
+    infra = data.get('infrastructure', {}) or {}
+    general = {**GENERAL_DEFAULTS, **(infra.get('General') or {})}
+    phys = PhysicalSettings(permanent_agg_share=float(general['permanent_agg_share']))
+    if _flag(resource_efficiency_flags, 'infrastructure', 'FlagUrbanDensity'):
+        d = _block(data, 'infrastructure', 'FlagUrbanDensity', flag='[infrastructure] FlagUrbanDensity')
+        phys.urban_area_file = d['urban_area_file']
+    if _flag(resource_efficiency_flags, 'infrastructure', 'FlagLifetimeExtension'):
+        s = _block(data, 'infrastructure', 'FlagLifetimeExtension', flag='[infrastructure] FlagLifetimeExtension')
+        phys.slowing_rail = bool(s.get('slowing_rail', True))
         phys.slow_rail_file = s.get('slow_rail_file', phys.slow_rail_file)
-        phys.slowing_road_class = bool(s.get('slowing_road_class', False))
-        phys.slowing_bridge_class = bool(s.get('slowing_bridge_class', False))
+        phys.slowing_road_class = bool(s.get('slowing_road_class', True))
+        phys.slowing_bridge_class = bool(s.get('slowing_bridge_class', True))
         phys.slowing_class_shift = int(s.get('slowing_class_shift', phys.slowing_class_shift))
-        phys.slowing_existing = bool(s.get('slowing_existing', False))
+        phys.slowing_existing = bool(s.get('slowing_existing', True))
         phys.lifetime_ramp_start = int(s.get('base_year', phys.lifetime_ramp_start))
         phys.lifetime_ramp_end = int(s.get('target_year', phys.lifetime_ramp_end))
-        if s.get('eol_reuse_rate_target'):
-            reuse_target = dict(s['eol_reuse_rate_target'])
-            reuse_ramp = (int(s.get('base_year', 2025)), int(s.get("target_year", 2060)))
-    recycling_target, recycling_ramp = None, (2025, 2060)
-    if 'close' in cfg and sec('close').get('eol_recycling_rate_target'):
-        c = sec('close')
-        recycling_target = dict(c['eol_recycling_rate_target'])
-        recycling_ramp = (int(c.get('base_year', 2025)), int(c.get("target_year", 2060)))
+    ramp = (int(general['eol_base_year']), int(general['eol_target_year']))
+    reuse_target = recycling_target = None
+    if _flag(resource_efficiency_flags, 'end_of_life', 'FlagLifetimeExtension'):
+        reuse_target = dict(_block(data, 'end_of_life', 'FlagLifetimeExtension', 'infrastructure',
+                                   'eol_reuse_rate_2060', flag='[end_of_life] FlagLifetimeExtension'))
+    if _flag(resource_efficiency_flags, 'end_of_life', 'FlagRecycling'):
+        recycling_target = dict(_block(data, 'end_of_life', 'FlagRecycling', 'infrastructure',
+                                       'eol_recycling_rate_2060', flag='[end_of_life] FlagRecycling'))
     return {
         'physical': phys,
-        'history_anchor_scenarios': list(base.get('history_anchor_scenarios', [])),
-        'history_anchor_year': int(base.get('history_anchor_year', HISTORY_ANCHOR_YEAR)),
-        'material_flow_smoothing': int(base.get('material_flow_smoothing', 5)),
+        'history_anchor_scenarios': list(general['history_anchor_scenarios']),
+        'history_anchor_year': int(general['history_anchor_year']),
+        'material_flow_smoothing': int(general['material_flow_smoothing']),
         'ce': {
-            'collection': float(base.get('eol_collection_rate', 0.99)),
-            'first_year': int(base.get('eol_first_year', START_YEAR + 1)),
-            'reuse_target': reuse_target, 'reuse_ramp': reuse_ramp,
-            'recycling_target': recycling_target, 'recycling_ramp': recycling_ramp,
+            'collection': float(general['eol_collection_rate']),
+            'first_year': int(general['eol_first_year']),
+            'reuse_target': reuse_target, 'reuse_ramp': ramp,
+            'recycling_target': recycling_target, 'recycling_ramp': ramp,
         },
     }
 
@@ -104,8 +137,8 @@ def _anchor_folder(image_dir: Path, candidates: list) -> Optional[Path]:
     avail = sorted(d.name for d in image_dir.parent.iterdir() if d.is_dir())
     raise FileNotFoundError(
         f"history anchoring: none of the IMAGE folders {candidates} exists next to {image_dir} "
-        f"(available: {avail}). Set [infrastructure] history_anchor_scenarios in the base "
-        f"circular-economy config, or [] to switch anchoring off.")
+        f"(available: {avail}). Set history_anchor_scenarios in [infrastructure.General] of "
+        f"circular_economy_data.toml, or [] to switch anchoring off.")
 
 
 def _baseline_anchor(anchor_dir: Path, data_dir: Path, phys: PhysicalSettings, year: int) -> dict:
@@ -129,7 +162,8 @@ def _data_files(image_dir: Path) -> Optional[dict]:
 
 
 def get_preprocessing_data_infrastructure(base_dir, climate_policy_config: dict,
-                                          circular_economy_config: Optional[dict] = None) -> dict:
+                                          circular_economy_config: Optional[dict] = None,
+                                          resource_efficiency_flags: Optional[dict] = None) -> dict:
     """Preprocessing data of the infrastructure sector.
 
     Parameters
@@ -140,11 +174,13 @@ def get_preprocessing_data_infrastructure(base_dir, climate_policy_config: dict,
         The IMAGE scenario config (``read_climate_policy_config``), with ``config_file_path``
         pointing to the IMAGE scenario folder.
     circular_economy_config
-        The circular-economy configs (``read_circular_economy_config``), keyed by strategy.
+        The scenario's circular-economy data (``read_circular_economy_data``).
+    resource_efficiency_flags
+        The scenario's flags (``read_resource_efficiency_flags``); None = no measures.
     """
     data_dir = Path(base_dir) / 'infrastructure' / 'standard_data'
     image_dir = Path(climate_policy_config['config_file_path'])
-    cfg = read_infrastructure_config(circular_economy_config)
+    cfg = read_infrastructure_config(circular_economy_config, resource_efficiency_flags)
     phys = cfg['physical']
 
     anchor_dir = _anchor_folder(image_dir, cfg['history_anchor_scenarios'])
@@ -225,19 +261,19 @@ def _to_arrays(res, phys: PhysicalSettings) -> dict:
             arr[:, :, k] = d.reindex(index=years, columns=order).fillna(0).to_numpy(dtype=float)
 
     regions = [code[n] for n in order]
-    c3 = {'Time': years, 'Region': regions, 'Type': types}
+    c3 = {'time': years, 'Region': regions, 'Type': types}
     return {
-        'stocks': xr.DataArray(stock, dims=('Time', 'Region', 'Type'), coords=c3,
+        'stocks': xr.DataArray(stock, dims=('time', 'Region', 'Type'), coords=c3,
                                attrs={'units': 'km2 (roads, parking) or km (bridges, tunnels, rail)'}),
-        'survival': xr.DataArray(surv, dims=('Type', 'Time', 'Cohort'),
-                                 coords={'Type': types, 'Time': years, 'Cohort': years}),
+        'survival': xr.DataArray(surv, dims=('Type', 'time', 'Cohort'),
+                                 coords={'Type': types, 'time': years, 'Cohort': years}),
         'material_intensities': xr.DataArray(
             mi, dims=('Cohort', 'Region', 'Type', 'material'),
             coords={'Cohort': years, 'Region': regions, 'Type': types, 'material': MATERIALS},
             attrs={'units': 'kg per km2 or per km'}),
-        'permanent_aggregate_stock': xr.DataArray(perm_stock, dims=('Time', 'Region', 'Type'), coords=c3,
+        'permanent_aggregate_stock': xr.DataArray(perm_stock, dims=('time', 'Region', 'Type'), coords=c3,
                                                   attrs={'units': 'kg'}),
-        'permanent_aggregate_inflow': xr.DataArray(perm_inflow, dims=('Time', 'Region', 'Type'), coords=c3,
+        'permanent_aggregate_inflow': xr.DataArray(perm_inflow, dims=('time', 'Region', 'Type'), coords=c3,
                                                    attrs={'units': 'kg'}),
     }
 

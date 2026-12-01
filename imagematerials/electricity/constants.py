@@ -128,8 +128,8 @@ EPG_SUB_TECHNOLOGIES = [
     "SPVR_CdTe",
     "SPVR_CIGS",
     "SPVR_a-Si",
-    "parabolic trough",
-    "solar tower",
+    "CSP_parabolic trough",
+    "CSP_solar tower",
     "WON_GB-DFIG",
     "WON_GB-PMSG",
     "WON_DD-PMSG",
@@ -137,12 +137,15 @@ EPG_SUB_TECHNOLOGIES = [
     "WOFF_GB-DFIG",
     "WOFF_GB-PMSG",
     "WOFF_DD-PMSG",
-    "WOFF_DD-EESG",
+    # "WOFF_DD-EESG",
     "WAVE_tech1",
     "HYD_tech1",
     "OREN_tech1",
     "GEO_tech1",
-    "H2P_tech1",
+    "H2P_PEMFC",
+    "H2P_SOFC",
+    "H2P_PAFC",
+    "H2P_turbine",
     "NUC_tech1",
     "FREE12_tech1",
     "ClST_tech1",
@@ -166,7 +169,10 @@ EPG_SUB_TECHNOLOGIES = [
     "NGCHPCS_tech1",
     "BioCHPCS_tech1",
     "GeoCHP_tech1",
-    "H2CHP_tech1"
+    "H2CHP_PEMFC",
+    "H2CHP_SOFC",
+    "H2CHP_PAFC",
+    "H2CHP_turbine"
 ]
 
 EPG_TECHNOLOGIES_FINAL = [
@@ -180,8 +186,8 @@ EPG_TECHNOLOGIES_FINAL = [
     "SPVR_CdTe",
     "SPVR_CIGS",
     "SPVR_a-Si",
-    "parabolic trough",
-    "solar tower",
+    "CSP_parabolic trough",
+    "CSP_solar tower",
     "WON_GB-DFIG",
     "WON_GB-PMSG",
     "WON_DD-PMSG",
@@ -189,12 +195,15 @@ EPG_TECHNOLOGIES_FINAL = [
     "WOFF_GB-DFIG",
     "WOFF_GB-PMSG",
     "WOFF_DD-PMSG",
-    "WOFF_DD-EESG",
+    # "WOFF_DD-EESG",
     "WAVE",
     "HYD",
     "OREN",
     "GEO",
-    "H2P",
+    "H2P_PEMFC",
+    "H2P_SOFC",
+    "H2P_PAFC",
+    "H2P_turbine",
     "NUC",
     "FREE12",
     "ClST",
@@ -218,7 +227,10 @@ EPG_TECHNOLOGIES_FINAL = [
     "NGCHPCS",
     "BioCHPCS",
     "GeoCHP",
-    "H2CHP"
+    "H2CHP_PEMFC",
+    "H2CHP_SOFC",
+    "H2CHP_PAFC",
+    "H2CHP_turbine"
 ]
 
 EPG_SUBTECH_TO_TECH = {
@@ -229,9 +241,9 @@ EPG_SUBTECH_TO_TECH = {
     "WOFF_GB-DFIG": ["WOFF"],
     "WOFF_GB-PMSG": ["WOFF"],
     "WOFF_DD-PMSG": ["WOFF"],
-    "WOFF_DD-EESG": ["WOFF"],
-    "parabolic trough": ["CSP"],
-    "solar tower": ["CSP"],
+    # "WOFF_DD-EESG": ["WOFF"],
+    "CSP_parabolic trough": ["CSP"],
+    "CSP_solar tower": ["CSP"],
     "SPV_c-Si": ["SPV"],
     "SPV_AsGa": ["SPV"],
     "SPV_CdTe": ["SPV"],
@@ -246,7 +258,10 @@ EPG_SUBTECH_TO_TECH = {
     "HYD_tech1": ["HYD"],
     "OREN_tech1": ["OREN"],
     "GEO_tech1": ["GEO"],
-    "H2P_tech1": ["H2P"],
+    "H2P_PEMFC": ["H2P"],
+    "H2P_SOFC": ["H2P"],
+    "H2P_PAFC": ["H2P"],
+    "H2P_turbine": ["H2P"],
     "NUC_tech1": ["NUC"],
     "FREE12_tech1": ["FREE12"],
     "ClST_tech1": ["ClST"],
@@ -270,7 +285,10 @@ EPG_SUBTECH_TO_TECH = {
     "NGCHPCS_tech1": ["NGCHPCS"],
     "BioCHPCS_tech1": ["BioCHPCS"],
     "GeoCHP_tech1": ["GeoCHP"],
-    "H2CHP_tech1": ["H2CHP"],
+    "H2CHP_PEMFC": ["H2CHP"],
+    "H2CHP_SOFC": ["H2CHP"],
+    "H2CHP_PAFC": ["H2CHP"],
+    "H2CHP_turbine": ["H2CHP"],
 }
 
 EPG_TECHNOLOGIES_VRE = [
@@ -332,7 +350,7 @@ LIGHT_COMMERCIAL_VEHICLE_SHARE = 0.04 # TODO: is this even used somewhere?
 BEV_CAPACITY_CURRENT  = 59.6    #kWh current battery capacity of full electric vehicles, see current_specs.xlsx
 PHEV_CAPACITY_CURRENT = 11.2    #kWh current battery capacity of plugin electric vehicles, see current_specs.xlsx
 
-EV_BATTERIES = ['NiMH', 'LMO', 'NMC', 'NCA', 'LFP', 'Lithium Sulfur', 'Lithium Ceramic', 'Lithium-air']
+# EV_BATTERIES see definition in imagematerials/vehicles/constants.py
 
 
 ####################################################################################################
@@ -359,11 +377,9 @@ PHS_KG_PERKWH = 26.8   # kg per kWh storage capacity (as weight addition to exis
 # ratio_btm_to_solar = 0.5 #0.5 MW power capacity per 1 MW Solar PV
 ratio_btm_to_solar = 2 #2 MWh energy capacity per 1 MW Solar PV
 
-TECH_STATIONARY_STORAGE = ["LFP", "NMC333", "NMC532", "NMC622", "NMC811", "NMC955", "Na-ion", 
-                                "flow-ZnBr", "flow-vanadium", "lead-acid"]
+TECH_STATIONARY_STORAGE = ["LFP", "Na-ion", "low-nickel", "high-nickel"] # "LFP", "NMC333", "NMC532", "NMC622", "NMC811", "NMC955", "Na-ion", "flow-ZnBr", "flow-vanadium", "lead-acid"
 
-TECH_STATIONARY_STORAGE_ALL = ["LFP", "NMC333", "NMC532", "NMC622", "NMC811", "NMC955", "Na-ion", 
-                                "flow-ZnBr", "flow-vanadium", "lead-acid", "PHS"]
+TECH_STATIONARY_STORAGE_ALL = ["LFP", "Na-ion", "low-nickel", "high-nickel", "PHS"]
 
 dict_storage_tech_to_groups  = {
     "nickel battery":           ["NiMH"],

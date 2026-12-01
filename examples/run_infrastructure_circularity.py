@@ -1,26 +1,32 @@
 """Run the infrastructure sector for the full set of circular-economy scenarios.
 
-Each scenario combines an IMAGE run (transport activity, GDP, population) with the
-circular-economy configs in data/raw/circular_economy_scenarios, exactly as in
-combined_scenarios.ipynb:
+Each scenario combines an IMAGE run (transport activity, GDP, population) with a
+circular-economy scenario folder in data/raw/circular_economy_scenarios (its
+resource_efficiency_flags.toml switches the measures on, circular_economy_data.toml holds
+their values):
 
-    base               IMAGE SSP2                      [base]
-    narrow_product     IMAGE SSP2_narrow_product       [base, narrow_product]
-    narrow_activity    IMAGE SSP2_narrow_activity      [base, narrow_activity]
-    narrow             IMAGE SSP2_narrow               [base, narrow_product, narrow_activity]
-    slow               IMAGE SSP2_slow                 [base, slow]
-    close              IMAGE SSP2_close                [base, close]
-    narrow_slow_close  IMAGE SSP2_narrow_slow_close    [base, narrow_product, narrow_activity, slow, close]
+    scenario           IMAGE run                       circular-economy folder
+    base               SSP2                            base
+    narrow_product     SSP2_narrow_product             narrow_product
+    narrow_activity    SSP2_narrow_activity            narrow_activity
+    narrow             SSP2_narrow                     narrow_activity (*)
+    slow               SSP2_slow                       slow
+    close              SSP2_close                      close
+    narrow_slow_close  SSP2_narrow_slow_close          full_ce
 
-For infrastructure: narrow_activity = denser cities, slow = longer lifetimes (also of
-existing infrastructure) and more reuse, close = more high-grade recycling. All strategies
-start in 2025 and reach their targets in 2060, as in the other sectors; before 2025 every
-scenario keeps the Baseline history.
+(*) narrow_product has no infrastructure lever, so for infrastructure 'narrow' is the IMAGE
+narrowing run with the narrow_activity measures (denser cities).
 
-The IMAGE scenario folders are not part of the public repository. Like the other examples
-(electricity, reporting, combined_scenarios) this script reads them from
-data/raw/IMAGE_CircoMod/<scenario>; place or link your copy there (the folder is in
-.gitignore), or point --image-root elsewhere. The narrowing folders may be named
+For infrastructure: denser cities ([infrastructure] FlagUrbanDensity), longer lifetimes, also
+of existing infrastructure ([infrastructure] FlagLifetimeExtension), more reuse
+([end_of_life] FlagLifetimeExtension) and more high-grade recycling ([end_of_life]
+FlagRecycling). All start in 2025 and reach their targets in 2060; before 2025 every scenario
+keeps the Baseline history.
+
+The IMAGE scenario folders are not part of the public repository. As in
+combined_scenarios.ipynb they are read from a 'data/IMAGE_CircoMod' folder next to the
+repository (../data/IMAGE_CircoMod seen from the repository root); place or link your copy
+there, or point --image-root elsewhere. The narrowing folders may be named
 SSP2_narrow_product / SSP2_narrow_activity or SSP2_narrow_prod / SSP2_narrow_act.
 
 usage:
@@ -37,14 +43,15 @@ from imagematerials.infrastructure.infrastructure import (export_infrastructure_
 
 REPO = Path(__file__).resolve().parents[1]
 RAW = REPO / "data" / "raw"
-SCENARIOS = {   # name -> (IMAGE folder name(s), first existing is used; circular-economy strategies)
-    "base": (["SSP2"], ["base"]),
-    "narrow_product": (["SSP2_narrow_product", "SSP2_narrow_prod"], ["base", "narrow_product"]),
-    "narrow_activity": (["SSP2_narrow_activity", "SSP2_narrow_act"], ["base", "narrow_activity"]),
-    "narrow": (["SSP2_narrow"], ["base", "narrow_product", "narrow_activity"]),
-    "slow": (["SSP2_slow"], ["base", "slow"]),
-    "close": (["SSP2_close"], ["base", "close"]),
-    "narrow_slow_close": (["SSP2_narrow_slow_close"], ["base", "narrow_product", "narrow_activity", "slow", "close"]),
+IMAGE_ROOT = REPO.parent / "data" / "IMAGE_CircoMod"
+SCENARIOS = {   # name -> (IMAGE folder name(s), first existing is used; circular-economy scenario folder)
+    "base": (["SSP2"], "base"),
+    "narrow_product": (["SSP2_narrow_product", "SSP2_narrow_prod"], "narrow_product"),
+    "narrow_activity": (["SSP2_narrow_activity", "SSP2_narrow_act"], "narrow_activity"),
+    "narrow": (["SSP2_narrow"], "narrow_activity"),
+    "slow": (["SSP2_slow"], "slow"),
+    "close": (["SSP2_close"], "close"),
+    "narrow_slow_close": (["SSP2_narrow_slow_close"], "full_ce"),
 }
 
 
@@ -60,7 +67,7 @@ def summarise(model, name, periods=((2025, 2060), (2025, 2100))):
     ce = model.infrastructure["ce_flows"]
     rows = []
     for y0, y1 in periods:
-        sel = ce.sel(Time=slice(y0, y1)).sum(("Time", "Region", "material")) / 1e12
+        sel = ce.sel(time=slice(y0, y1)).sum(("time", "Region", "material")) / 1e12
         row = {"scenario": name, "period": f"{y0}-{y1}"}
         for flow in ("demand", "eol_supply", "reuse", "recycled_local", "downcycled_in", "imported", "virgin"):
             row[f"{flow}_Gt"] = float(sel.sel(flow=flow))
@@ -70,17 +77,16 @@ def summarise(model, name, periods=((2025, 2060), (2025, 2100))):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    p.add_argument("--image-root", default=str(RAW / "IMAGE_CircoMod"), help="folder with the IMAGE scenario folders")
+    p.add_argument("--image-root", default=str(IMAGE_ROOT), help="folder with the IMAGE scenario folders")
     p.add_argument("--out", default=str(REPO / "data" / "output" / "infrastructure_circularity"))
     p.add_argument("--scenarios", default=",".join(SCENARIOS), help="comma separated subset")
     a = p.parse_args(argv)
     root, out = Path(a.image_root), Path(a.out)
     rows = []
     for name in a.scenarios.split(","):
-        folders, strategies = SCENARIOS[name]
+        folders, ce_folder = SCENARIOS[name]
         t0 = time.time()
-        sector = get_sector(RAW, image_folder(root, folders),
-                            {s: RAW / "circular_economy_scenarios" / s for s in strategies})
+        sector = get_sector(RAW, image_folder(root, folders), RAW / "circular_economy_scenarios" / ce_folder)
         model = run_infrastructure_simulation(sector)
         export_infrastructure_report(model, out / name)
         rows += summarise(model, name)

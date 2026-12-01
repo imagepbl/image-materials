@@ -89,37 +89,49 @@ infrastructure goes through these steps:
 Circular-economy scenarios
 --------------------------
 
-The levers are set in the ``[infrastructure]`` sections of
-``data/raw/circular_economy_scenarios/<strategy>/config.toml``:
+As for the other sectors, a scenario is a folder in ``data/raw/circular_economy_scenarios``:
+``resource_efficiency_flags.toml`` switches measures on and ``circular_economy_data.toml``
+holds their values. Infrastructure uses these flags and blocks:
 
 .. list-table::
    :header-rows: 1
 
-   * - Strategy
-     - Infrastructure lever
-   * - ``base``
-     - Settings of every run. ``history_anchor_scenarios``: the IMAGE folder(s), next to the
-       run's IMAGE folder, whose history (up to ``history_anchor_year``, 2024) every
-       scenario keeps, so that all strategies start in 2025. Also
+   * - Flag
+     - Data block and effect
+   * - (always)
+     - ``[infrastructure.General]``: ``history_anchor_scenarios`` names the IMAGE folder(s),
+       next to the run's IMAGE folder, whose history up to ``history_anchor_year`` (2024)
+       every scenario keeps, so that all strategies start in 2025. The block also holds
        ``material_flow_smoothing`` (5), ``permanent_agg_share`` (0.8),
-       ``eol_collection_rate`` (0.99) and ``eol_first_year`` (1972).
-   * - ``narrow_activity``
-     - ``urban_area_file``: denser cities from 2025, so less urban road, parking, bridge and
-       tunnel area per person. Lower transport activity comes from the IMAGE run.
-   * - ``narrow_product``
-     - None: TRIPI has no lightweighting lever. Infrastructure changes only through the
-       IMAGE inputs.
-   * - ``slow``
-     - Longer lifetimes between ``base_year`` and ``target_year`` (2025–2060, as in the
-       other sectors):
-       - rail lifetimes from ``slow_rail_file``;
+       ``eol_collection_rate`` (0.99), ``eol_first_year`` (1972) and the reuse and
+       recycling ramp ``eol_base_year`` / ``eol_target_year`` (2025–2060).
+   * - ``[infrastructure] FlagUrbanDensity``
+     - ``[infrastructure.FlagUrbanDensity]`` ``urban_area_file``: denser cities from 2025,
+       so less urban road, parking, bridge and tunnel area per person. Lower transport
+       activity comes from the IMAGE run.
+   * - ``[infrastructure] FlagLifetimeExtension``
+     - ``[infrastructure.FlagLifetimeExtension]``: longer lifetimes between ``base_year`` and
+       ``target_year`` (2025–2060):
+
+       - rail lifetimes come from ``slow_rail_file``;
        - road and bridge Weibull classes shift down by ``slowing_class_shift``;
        - with ``slowing_existing``, also for infrastructure built before 2025.
+   * - ``[end_of_life] FlagLifetimeExtension``
+     - Reuse rises to ``[end_of_life.FlagLifetimeExtension.infrastructure.eol_reuse_rate_2060]``
+       (the shared reuse flag of all sectors).
+   * - ``[end_of_life] FlagRecycling``
+     - The high-grade recycling share rises to
+       ``[end_of_life.FlagRecycling.infrastructure.eol_recycling_rate_2060]``; the rest is
+       downcycled (the shared recycling flag of all sectors).
 
-       Reuse rises to ``eol_reuse_rate_target``.
-   * - ``close``
-     - The high-grade recycling share rises to ``eol_recycling_rate_target`` between
-       ``base_year`` and ``target_year`` (2025–2060). The rest is downcycled.
+Which folders switch infrastructure levers on:
+- ``narrow_activity``: denser cities;
+- ``slow``: longer lifetimes and reuse;
+- ``close``: recycling;
+- ``full_ce``: all of these.
+
+``base``, ``narrow_product`` and ``no_base`` switch none on. TRIPI has no product-narrowing
+lever for infrastructure.
 
 The baseline end-of-life rates are in
 ``data/raw/infrastructure/standard_data/ce_rates.csv``. They are the IMAGE buildings rates
@@ -142,16 +154,19 @@ From IMAGE the sector reads ``trp_trvl_pkm.out``, ``trp_frgt_Tkm.out``, ``gdp_pc
 ``URBPOPTOT.out`` and ``RURPOPTOT.out``, from the IMAGE scenario folder of the run, like
 the other sectors.
 - The repository contains ``data/raw/image/SSP2_baseline``.
-- The circular-economy IMAGE runs are not public. As in the other examples, place or link
-  your copy at ``data/raw/IMAGE_CircoMod/<scenario>``; that folder is in ``.gitignore``.
+- The circular-economy IMAGE runs are not public. As in ``combined_scenarios.ipynb``, they
+  are read from a ``data/IMAGE_CircoMod`` folder next to the repository; place or link
+  your copy there.
 
 Running
 -------
 
 .. code-block:: python
 
+    ce_dir = base_dir / "circular_economy_scenarios" / "full_ce"
     sector = get_preprocessing_data("infrastructure", base_dir, climate_policy_scenario_dir,
-                                    circular_economy_scenario_dirs)
+                                    circular_economy_data_file=ce_dir,
+                                    resource_efficiency_flags_file=ce_dir)
     model = (ModelFactory([sector], prism.Timeline(1971, 2100, 1))
              .add(InfrastructureStocks, "infrastructure")
              .add(InfrastructureEndOfLife, "infrastructure")
@@ -176,7 +191,7 @@ Output
      - Dimensions
      - Content
    * - ``stock``, ``inflow``, ``outflow``, ``to_obsolete``
-     - Time, Region, Type
+     - time, Region, Type
      - Products, km² (roads, parking) or km. ``outflow`` excludes the transfer to the
        obsolete stock, which is ``to_obsolete``.
    * - ``inflow_materials``, ``outflow_by_cohort_materials``
@@ -184,10 +199,10 @@ Output
      - Material flows (kg). The inflow of obsolete types is 0: a transfer, not demand.
    * - ``inflow_materials_all``, ``outflow_materials_all``, ``stock_by_cohort_materials``,
        ``to_obsolete_materials``
-     - Time, Region, Type, material
+     - time, Region, Type, material
      - The same over the full period (kg).
    * - ``ce_flows``
-     - flow, Time, Region, material
+     - flow, time, Region, material
      - The end-of-life cascade (kg): demand, eol_supply, collected, reuse, recycled_local,
        downcycled_in, imported, virgin, stockpile, … (TRIPI names).
    * - ``sum_inflow``, ``sum_outflow``, ``reusable_materials``, ``recyclable_materials``,
@@ -214,7 +229,7 @@ Fixed here, marked ``FIXED`` in the code:
 Other differences:
 
 - **Strategy timing.** Strategies reach their targets in 2060, as in the other sectors;
-  TRIPI used 2050. Set ``target_year = 2050`` in the slow and close configs to match TRIPI.
+  TRIPI used 2050. To match TRIPI, set ``target_year = 2050`` in ``[infrastructure.FlagLifetimeExtension]`` and ``eol_target_year = 2050`` in ``[infrastructure.General]``.
 - **Rail electrification** is left out; in v2.321 it is a work-in-progress stub without
   output.
 - **Kept as in v2.321**, marked ``NOTE(v2.321)``: the high-speed-rail back-cast slope is

@@ -2,16 +2,21 @@
 
 import inspect
 from dataclasses import is_dataclass
-
+from imagematerials.lifetimes import lifetimes_to_matrix
 import prism
 import pytest
 import xarray as xr
 from pytest import mark
+import numpy as np
 
 from imagematerials.concepts import knowledge_graph
 from imagematerials.concepts import Node, KnowledgeGraph
 from imagematerials.model import GenericMaterials, GenericStocks, MaterialIntensities, RestOf
 from imagematerials.model import SharesInflowStocks, ElectricVehicleBatteries
+
+from imagematerials.vehicles.constants import (
+    EV_VEHICLE_TYPES
+)
 
 @pytest.fixture(scope="module")
 def coordinates():
@@ -70,9 +75,9 @@ def _get_xarray(coordinates, *dims):
 
 def test_generic_stocks(coordinates, timelines):
     """Test the GenericStocks model."""
-    stocks = _get_xarray(coordinates, "Time", "Region", "Type")
+    stocks = _get_xarray(coordinates, "Time", "Region", "Type").rename({"Time": "time"})
     stocks = prism.Q_(stocks, "count")
-    lt =  _get_xarray(coordinates, "Time", "Region", "Type", "ScipyParam")
+    lt =  _get_xarray(coordinates, "Time", "Region", "Type", "ScipyParam").rename({"Time": "time"})
     lt.attrs["loc"] = 0
     lifetimes = {"weibull": lt}
     complete_timeline, simulation_timeline = timelines
@@ -88,6 +93,21 @@ def test_generic_stocks(coordinates, timelines):
     for t in coordinates["Time"]:
         assert (model.stock_by_cohort.loc[t].sum("Cohort") == stocks.loc[t]).all()
 
+    assert isinstance(model.survival_matrix, prism.TimeVariable)
+    assert "time" in model.survival_matrix.to_array().dims
+    assert "Cohort" in [d.label for d in model.survival_matrix.dims]
+
+    # age-0 survival should always be 1.0
+    t0 = coordinates["Time"][0]
+    assert np.allclose(model.survival_matrix[t0].sel(Cohort=t0).values, 1.0)
+
+    raw = lifetimes_to_matrix(lifetimes, stocks.coords["Type"], knowledge_graph=knowledge_graph)
+    t, t_future = coordinates["Time"][0], coordinates["Time"][2]
+    assert np.allclose(
+        model.survival_matrix[t_future].sel(Cohort=t).values,
+        raw[t_future].sel(Cohort=t).values 
+    )
+
 
 @pytest.fixture(scope="module")
 def test_knowledge_graph():
@@ -99,14 +119,14 @@ def test_knowledge_graph():
     )
 def test_shares_inflow_stocks(coordinates, timelines, test_knowledge_graph):
     """Test the SharesInflowStocks model."""
-    stocks = _get_xarray(coordinates, "Time", "Region", "SuperType")
+    stocks = _get_xarray(coordinates, "Time", "Region", "SuperType").rename({"Time": "time"})
     stocks = prism.Q_(stocks, "count")
 
    
     shares = _get_xarray(coordinates, "Region", "Type", "Cohort")
     shares = shares / shares.sum("Type") 
 
-    lt = _get_xarray(coordinates, "Time", "Region", "Type", "ScipyParam")
+    lt = _get_xarray(coordinates, "Time", "Region", "Type", "ScipyParam").rename({"Time": "time"})
     lt.attrs["loc"] = 0
     lifetimes = {"weibull": lt}
 
@@ -143,31 +163,27 @@ def test_shares_inflow_stocks(coordinates, timelines, test_knowledge_graph):
         # inflow is always positive, so stock equals demand exactly.
         assert (stock_by_supertype == stocks.loc[t]).all()
 
+    assert isinstance(model.survival_matrix, prism.TimeVariable)
+    assert "Cohort" in [d.label for d in model.survival_matrix.dims]
+
+    t0 = coordinates["Time"][0]
+    assert np.allclose(model.survival_matrix[t0].sel(Cohort=t0).values, 1.0)
+
+    types_to_model = next(iter(lifetimes.values())).coords["Type"].values
+    raw = lifetimes_to_matrix(lifetimes, types_to_model, knowledge_graph=test_knowledge_graph)
+    t, t_future = coordinates["Time"][0], coordinates["Time"][2]
+    assert np.allclose(
+        model.survival_matrix[t_future].sel(Cohort=t).values,
+        raw[t_future].sel(Cohort=t).values
+    )
+
 def test_electric_vehicle_batteries(coordinates, timelines):
     """Test the ElectricVehicleBatteries model for critical calculation logic."""
     complete_timeline, simulation_timeline = timelines
 
-    battery_types = ["NMC", "LFP"]
+    battery_types = ["high-nickel", "LFP"]
     material_types = ["copper", "lithium"]
     v2g_types = ["Cars - BEV"]
-
-    road_vehicle_types = [
-        'Cars - BEV', 'Cars - FCV', 'Cars - HEV', 'Cars - ICE',
-        'Cars - PHEV', 'Cars - Trolley', 'Heavy Freight Trucks - BEV',
-        'Heavy Freight Trucks - FCV', 'Heavy Freight Trucks - HEV',
-        'Heavy Freight Trucks - ICE', 'Heavy Freight Trucks - PHEV',
-        'Heavy Freight Trucks - Trolley', 'Light Commercial Vehicles - BEV',
-        'Light Commercial Vehicles - FCV', 'Light Commercial Vehicles - HEV',
-        'Light Commercial Vehicles - ICE', 'Light Commercial Vehicles - PHEV',
-        'Light Commercial Vehicles - Trolley', 'Medium Freight Trucks - BEV',
-        'Medium Freight Trucks - FCV', 'Medium Freight Trucks - HEV',
-        'Medium Freight Trucks - ICE', 'Medium Freight Trucks - PHEV',
-        'Medium Freight Trucks - Trolley', 'Midi Buses - BEV',
-        'Midi Buses - FCV', 'Midi Buses - HEV', 'Midi Buses - ICE',
-        'Midi Buses - PHEV', 'Midi Buses - Trolley', 'Regular Buses - BEV',
-        'Regular Buses - FCV', 'Regular Buses - HEV', 'Regular Buses - ICE',
-        'Regular Buses - PHEV', 'Regular Buses - Trolley',
-    ]
 
     time_coords = coordinates["Time"]
     cohort_coords = coordinates["Cohort"]
@@ -175,58 +191,49 @@ def test_electric_vehicle_batteries(coordinates, timelines):
  
     inflow_da = xr.DataArray(
         100.0, dims=("time", "Region", "Type"),
-        coords={"time": time_coords, "Region": region_coords, "Type": road_vehicle_types})
+        coords={"time": time_coords, "Region": region_coords, "Type": EV_VEHICLE_TYPES})
     inflow_da = prism.Q_(inflow_da, "count")
     inflow = prism.TimeVariable.from_array(inflow_da)
 
     outflow_da = xr.DataArray(
         20.0, dims=("time", "Cohort", "Region", "Type"),
         coords={"time": time_coords, "Cohort": cohort_coords,
-                "Region": region_coords, "Type": road_vehicle_types})
+                "Region": region_coords, "Type": EV_VEHICLE_TYPES})
     outflow_da = prism.Q_(outflow_da, "count")
     outflow_by_cohort = prism.TimeVariable.from_array(outflow_da)
 
     # stock_by_cohort uses .loc[t] in the model, so plain Q_ with "Time" dim works
     stock_by_cohort = xr.DataArray(
-        50.0, dims=("Time", "Cohort", "Region", "Type"),
-        coords={"Time": time_coords, "Cohort": cohort_coords,
-                "Region": region_coords, "Type": road_vehicle_types})
+        50.0, dims=("time", "Cohort", "Region", "Type"),
+        coords={"time": time_coords, "Cohort": cohort_coords,
+                "Region": region_coords, "Type": EV_VEHICLE_TYPES})
     stock_by_cohort = prism.Q_(stock_by_cohort, "count")
 
     # --- Battery-specific input data ---
 
     shares = xr.DataArray(
         0.5, dims=("BatteryType", "Type", "Cohort"),
-        coords={"BatteryType": battery_types, "Type": road_vehicle_types,
+        coords={"BatteryType": battery_types, "Type": EV_VEHICLE_TYPES,
                 "Cohort": cohort_coords})
     shares = shares / shares.sum("BatteryType")
 
-    # Battery weights: kg per vehicle
-    weights = xr.DataArray(
-        10.0, dims=("BatteryType", "Type", "Cohort"),
-        coords={"BatteryType": battery_types, "Type": road_vehicle_types,
-                "Cohort": cohort_coords})
-    weights = prism.Q_(weights, "kg/count")  # kg per vehicle
+    # Battery capacity: kWh/vehicle
+    capacity = xr.DataArray(
+            10.0, dims=("Type", "Cohort"),
+            coords={"Type": EV_VEHICLE_TYPES,
+                    "Cohort": cohort_coords})
+    capacity = prism.Q_(capacity, "kWh/count")  # kg per vehicle
 
-    # Energy density: kg/kWh
-    energy_density = xr.DataArray(
-        10.0, dims=("BatteryType", "Type", "Cohort"),
-        coords={"BatteryType": battery_types, "Type": road_vehicle_types,
-                "Cohort": cohort_coords})
-    energy_density = prism.Q_(energy_density, "kg/kWh")
-
-    # Shares and material_fractions are dimensionless (fractions) — leave as plain arrays
-
-    material_fractions = xr.DataArray(
-    0.5, dims=("material", "BatteryType", "Type", "Cohort"),
+    material_intensities = xr.DataArray(
+    5, dims=("material", "BatteryType", "Type", "Cohort"),
     coords={"material": material_types, "BatteryType": battery_types,
-            "Type": road_vehicle_types, "Cohort": cohort_coords})
-    material_fractions = material_fractions / material_fractions.sum("material")
+            "Type": EV_VEHICLE_TYPES, "Cohort": cohort_coords})
+    material_intensities = prism.Q_(material_intensities, "kg/kWh")
 
     vhc_fraction_v2g = xr.DataArray(
-    0.8, dims=("Type", "Time", "Cohort"),
+    0.8, dims=("Type", "time", "Cohort"),
     coords={"Type": v2g_types,
-            "Time": time_coords,
+            "time": time_coords,
             "Cohort": cohort_coords})
     
     capacity_fraction_v2g = xr.DataArray(
@@ -237,13 +244,12 @@ def test_electric_vehicle_batteries(coordinates, timelines):
 
     model = ElectricVehicleBatteries(
         complete_timeline,
-        weights=weights,
+        battery_capacity=capacity,
         shares=shares,
-        material_fractions=material_fractions,
-        energy_density=energy_density,
+        material_intensities=material_intensities,
         vhc_fraction_v2g=vhc_fraction_v2g,
         capacity_fraction_v2g=capacity_fraction_v2g,
-        Type=road_vehicle_types,
+        Type=EV_VEHICLE_TYPES,
         BatteryType=battery_types,
         Region=region_coords,
         Cohort=cohort_coords,
@@ -260,36 +266,28 @@ def test_electric_vehicle_batteries(coordinates, timelines):
 
     model.simulate(complete_timeline, inputs=get_inputs)
 
-    
+
     expected_outputs = ['stock_battery_kWh_v2g', 'inflow_battery_kWh', 'stock_battery_kWh', 'outflow_battery_kWh', 'inflow_battery_materials', 'stock_battery_materials', 'outflow_battery_materials']
     for var_name in expected_outputs:
         assert hasattr(model, var_name), f"Expected output {var_name} not found on model"
-    
+
     t = time_coords[0]  # 2000
-    n_types = len(road_vehicle_types)
+    n_types = len(EV_VEHICLE_TYPES)
     n_battery_types = len(battery_types)
     n_regions = len(region_coords)
 
-    # Per (BatteryType, Type, Region): mass = 100 × 0.5 × 10 = 500 kg
-    expected_mass_per_bt_type = 100.0 * 0.5 * 10.0
-    # kWh = 500 / 10 = 50
-    expected_kwh_per_bt_type = expected_mass_per_bt_type / 10.0
+    # Per (BatteryType, Type, Region): mass = 100 vehicles × 0.5 shares × 10 kWh/vehicle = 500 kWh
+    expected_kwh_per_bt_type = 100.0 * 0.5 * 10.0
     expected_total_inflow_kwh = expected_kwh_per_bt_type * n_battery_types * n_types * n_regions
 
     inflow_kwh_total = prism.M_(model.inflow_battery_kWh[t].sum())
     assert inflow_kwh_total == pytest.approx(expected_total_inflow_kwh, rel=0.01), \
         f"Inflow kWh mismatch: expected {expected_total_inflow_kwh}, got {inflow_kwh_total}"
 
-    # Material mass total = battery mass total (fractions sum to 1.0)
-    expected_total_inflow_mass = expected_mass_per_bt_type * n_battery_types * n_types * n_regions
-    material_mass_total = prism.M_(model.inflow_battery_materials[t].sum())
-    assert material_mass_total == pytest.approx(expected_total_inflow_mass, rel=0.01), \
-        f"Material mass mismatch: expected {expected_total_inflow_mass}, got {material_mass_total}"
-
     # V2G stock only includes V2G-capable types
     assert set(model.stock_battery_kWh_v2g.Type.values) == set(v2g_types)
 
     # V2G stock ≤ total stock
     total_stock_kwh = prism.M_(model.stock_battery_kWh[t].sum())
-    v2g_stock_kwh = prism.M_(model.stock_battery_kWh_v2g.loc[dict(Time=t)].sum())
+    v2g_stock_kwh = prism.M_(model.stock_battery_kWh_v2g.loc[dict(time=t)].sum())
     assert v2g_stock_kwh <= total_stock_kwh

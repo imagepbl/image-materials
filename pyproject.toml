@@ -33,6 +33,7 @@ dependencies = [
     "scikit-learn",
     "pint-xarray>=0.6",
     "matplotlib",
+    "pyyaml",
     "openpyxl"      # infrastructure input files (.xlsx)
 ]
 

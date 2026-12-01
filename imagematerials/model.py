@@ -1,24 +1,25 @@
 
-from typing import Callable, ClassVar, Optional
-import pint_xarray
-from pint import UnitRegistry
-from pathlib import Path
 from importlib.resources import files
+from pathlib import Path
+from typing import Callable, ClassVar, Optional
 
+import numpy as np
+import pint_xarray
 import prism
 import xarray as xr
-import numpy as np
+from pint import UnitRegistry
 
 from imagematerials.concepts import KnowledgeGraph
+from imagematerials.lifetimes import lifetimes_to_matrix
 from imagematerials.maintenance import Maintenance
-from imagematerials.survival import ScipySurvival, SurvivalMatrix
+from imagematerials.vehicles.constants import EV_VEHICLE_TYPES
 
 REGION = prism.Dimension("Region")
 STOCK_TYPE = prism.Dimension("Type")
 STOCK_SUPERTYPE = prism.Dimension("SuperType")
 COHORT = prism.Dimension("Cohort")
 QUINTILE = prism.Dimension("Quintile")
-TIME = prism.Dimension("Time")
+TIME = prism.Dimension("time")
 MATERIAL_TYPE = prism.Dimension("material")
 BATTERY_TYPE = prism.Dimension("BatteryType")
 EOL_TYPE = prism.Dimension("eoltype")
@@ -87,13 +88,12 @@ class GenericStocks(prism.Model):
             The simulation timeline.
         """
   
-        survival = ScipySurvival(self.lifetimes, self.stocks.coords["Type"],
-                                 knowledge_graph=self.knowledge_graph)
-        self.survival_matrix = SurvivalMatrix(survival)
+        self.survival_matrix = lifetimes_to_matrix(self.lifetimes, self.stocks.coords["Type"],
+                                                   knowledge_graph=self.knowledge_graph)
         self.stock_by_cohort = xr.DataArray(
             0.0,
-            dims=("Time", "Cohort", "Region", "Type"),
-            coords={"Time": self.Time,
+            dims=("time", "Cohort", "Region", "Type"),
+            coords={"time": self.Time,
                     "Cohort": self.Cohort,
                     "Region": self.Region,
                     "Type": self.Type})
@@ -117,16 +117,22 @@ class GenericStocks(prism.Model):
         stock_demand = self.stocks
         # calculate missing stock to fulfill demand (input stock)
         stock_diff = stock_demand.loc[t] - self.stock_by_cohort.loc[t].sum("Cohort")
+
+        survival_now = self.survival_matrix[t]  
         # stock_diff cannot be negative (no negative inflow); when positive, divide by survival matrix in case there is a loss in the first year (inflow needs to be larger than input stock)
-        stock_diff = xr.where(stock_diff>0, stock_diff/self.survival_matrix[t, t].drop("Cohort"), 0)
+        stock_diff = xr.where(stock_diff > 0, stock_diff / survival_now.sel(Cohort=t), 0)
 
         self.inflow[t] = stock_diff
         # calculate future development of the current cohort (inflow at time t; t: = time from current time onwards, t = cohort of time t)
-        self.stock_by_cohort.loc[t:, t] = self.inflow[t] * self.survival_matrix[t:, t]
         # for t_future in stock_by_cohort[t].coords["Cohort"].loc[t_str:]:
             # t_future = int(t_future)
             # stock_by_cohort[t_future].loc[{"Cohort": t_str}] = inflow[t]*survival[t_future, t]
 
+        for t_future in self.stock_by_cohort.coords["time"].loc[t:].values:
+            t_future = int(t_future)
+            self.stock_by_cohort.loc[t_future, t] = (
+                self.inflow[t] * self.survival_matrix[t_future].sel(Cohort=t)
+            )
         # Prevent out of bounds error, assume first outflow to be 0.
         if t-1 < time.start:
             self.outflow_by_cohort[t] = prism.Q_(0.0, self.set_unit_flexible)
@@ -134,8 +140,7 @@ class GenericStocks(prism.Model):
             # for previous cohorts: calculate outflow by subtracting stocks of previous - current year
             self.outflow_by_cohort[t].loc[:, :, :t-1] = self.stock_by_cohort.loc[t-1, :t-1] - self.stock_by_cohort.loc[t, :t-1]
             # for current cohort: calculate outflow by inflow * (1-survival matrix) as stock at t-1 is not existent
-            self.outflow_by_cohort[t].loc[:, :, t] = self.inflow[t] * (1-self.survival_matrix[t, t])
-
+            self.outflow_by_cohort[t].loc[:, :, t] = self.inflow[t] * (1 - survival_now.sel(Cohort=t))
 
 @prism.interface
 class StocksQuintiles(prism.Model):
@@ -203,13 +208,12 @@ class StocksQuintiles(prism.Model):
             The simulation timeline.
         """
   
-        survival = ScipySurvival(self.lifetimes, self.stocks.coords["Type"],
-                                 knowledge_graph=self.knowledge_graph)
-        self.survival_matrix = SurvivalMatrix(survival)
+        self.survival_matrix = lifetimes_to_matrix(self.lifetimes, self.stocks.coords["Type"],
+                                                   knowledge_graph=self.knowledge_graph)
         self.stock_by_cohort = xr.DataArray(
             0.0,
-            dims=("Time", "Cohort", "Region", "Type", "Quintile"),
-            coords={"Time": self.Time,
+            dims=("time", "Cohort", "Region", "Type", "Quintile"),
+            coords={"time": self.Time,
                     "Cohort": self.Cohort,
                     "Region": self.Region,
                     "Type": self.Type,
@@ -234,12 +238,17 @@ class StocksQuintiles(prism.Model):
         stock_demand = self.stocks
         # calculate missing stock to fulfill demand (input stock)
         stock_diff = stock_demand.loc[t] - self.stock_by_cohort.loc[t].sum("Cohort")
+
+        survival_now = self.survival_matrix[t]
         # stock_diff cannot be negative (no negative inflow); when positive, divide by survival matrix in case there is a loss in the first year (inflow needs to be larger than input stock)
-        stock_diff = xr.where(stock_diff>0, stock_diff/self.survival_matrix[t, t].drop("Cohort"), 0)
+        stock_diff = xr.where(stock_diff > 0, stock_diff / survival_now.sel(Cohort=t), 0)
 
         self.inflow[t] = stock_diff
         # calculate future development of the current cohort (inflow at time t; t: = time from current time onwards, t = cohort of time t)
-        self.stock_by_cohort.loc[t:, t] = self.inflow[t] * self.survival_matrix[t:, t]
+        for t_future in self.stock_by_cohort.coords["time"].loc[t:].values:
+            t_future = int(t_future)
+            self.stock_by_cohort.loc[t_future, t] = self.inflow[t] * self.survival_matrix[t_future].sel(Cohort=t)
+
         # for t_future in stock_by_cohort[t].coords["Cohort"].loc[t_str:]:
             # t_future = int(t_future)
             # stock_by_cohort[t_future].loc[{"Cohort": t_str}] = inflow[t]*survival[t_future, t]
@@ -251,8 +260,7 @@ class StocksQuintiles(prism.Model):
             # for previous cohorts: calculate outflow by subtracting stocks of previous - current year
             self.outflow_by_cohort[t].loc[:, :, :, :t-1] = self.stock_by_cohort.loc[t-1, :t-1] - self.stock_by_cohort.loc[t, :t-1]
             # for current cohort: calculate outflow by inflow * (1-survival matrix) as stock at t-1 is not existent
-            self.outflow_by_cohort[t].loc[:, :, :, t] = self.inflow[t] * (1-self.survival_matrix[t, t])
-
+            self.outflow_by_cohort[t].loc[:, :, :, t] = self.inflow[t] * (1 - survival_now.sel(Cohort=t))
 
 @prism.interface
 class SharesInflowStocks(prism.Model):
@@ -271,7 +279,7 @@ class SharesInflowStocks(prism.Model):
         Defines the stock sub types (e.g., different storage sub types (NMC, LFP etc.)).
     Cohort : prism.Coords[COHORT]
         Defines the cohorts (e.g., different age groups of stock).
-    Time : prism.Coords[TIME]
+    time : prism.Coords[TIME]
         Defines the time steps for the stock simulation.
     lifetimes : xr.DataArray
         Expected lifetimes for each stock type.
@@ -327,13 +335,12 @@ class SharesInflowStocks(prism.Model):
 
         """
         types_to_model = next(iter(self.lifetimes.values())).coords["Type"].values
-        survival = ScipySurvival(self.lifetimes, types_to_model,
-                                 knowledge_graph=self.knowledge_graph)
-        self.survival_matrix = SurvivalMatrix(survival)
+        self.survival_matrix = lifetimes_to_matrix(self.lifetimes, types_to_model,
+                                                   knowledge_graph=self.knowledge_graph)
         self.stock_by_cohort = xr.DataArray(
             0.0,
-            dims=("Time", "Cohort", "Region", "Type"),
-            coords={"Time":     self.Time,
+            dims=("time", "Cohort", "Region", "Type"),
+            coords={"time":     self.Time,
                     "Cohort":   self.Cohort,
                     "Region":   self.Region,
                     "Type":     types_to_model})
@@ -366,12 +373,17 @@ class SharesInflowStocks(prism.Model):
         stock_diff = stock_demand.loc[t] - self.knowledge_graph.aggregate_sum(self.stock_by_cohort.loc[t].sum("Cohort"), self.stocks.coords["SuperType"].values, dim="Type").rename({"Type": "SuperType"}) # rename needed for the difference calculation - cannot subtract over different dims
         # calculate the inflow by sub-technology by rebroadcasting the stock_diff (by super-type) to sub-technologies according to their shares in the inflow
         inflow_tech = self.knowledge_graph.rebroadcast_xarray(stock_diff, self.stock_by_cohort.coords["Type"].values, dim="SuperType", shares=self.shares.sel(Cohort=t), dim_shares="Type").rename({"SuperType": "Type"})
+
+        survival_now = self.survival_matrix[t]
         # stock_diff cannot be negative (no negative inflow); when positive, divide by survival matrix in case there is a loss in the first year (inflow needs to be larger than input stock)
-        inflow_tech = xr.where(inflow_tech>0, inflow_tech/self.survival_matrix[t, t].drop("Cohort"), 0)
+        inflow_tech = xr.where(inflow_tech > 0, inflow_tech / survival_now.sel(Cohort=t), 0)
+
         self.inflow[t] = inflow_tech
 
         # calculate future development of the current cohort (inflow at time t; t: = time from current time onwards, t = cohort of time t)
-        self.stock_by_cohort.loc[t:, t] = self.inflow[t] * self.survival_matrix[t:, t]
+        for t_future in self.stock_by_cohort.coords["time"].loc[t:].values:
+            t_future = int(t_future)
+            self.stock_by_cohort.loc[t_future, t] = self.inflow[t] * self.survival_matrix[t_future].sel(Cohort=t)
 
         # Prevent out of bounds error, assume first outflow to be 0.
         if t-1 < time.start:
@@ -380,8 +392,7 @@ class SharesInflowStocks(prism.Model):
             # for previous cohorts: calculate outflow by subtracting stocks of previous - current year
             self.outflow_by_cohort[t].loc[:, :, :t-1] = self.stock_by_cohort.loc[t-1, :t-1] - self.stock_by_cohort.loc[t, :t-1]
             # for current cohort: calculate outflow by inflow * (1-survival matrix) as stock at t-1 is not existent
-            self.outflow_by_cohort[t].loc[:, :, t] = self.inflow[t] * (1-self.survival_matrix[t, t])
-
+            self.outflow_by_cohort[t].loc[:, :, t] = self.inflow[t] * (1 - survival_now.sel(Cohort=t))
 
 
 
@@ -444,8 +455,8 @@ class GenericMaterials(prism.Model):
             The simulation timeline.
         """
         self.stock_by_cohort_materials = xr.DataArray(
-            0.0, dims=("Time", "Region", "Type", "material"),
-            coords={"Time": self.Time,
+            0.0, dims=("time", "Region", "Type", "material"),
+            coords={"time": self.Time,
                     # "Cohort": coordinates["Time"].values,
                     "Region": self.Region,
                     "Type": self.Type,
@@ -537,8 +548,8 @@ class MaterialIntensities(prism.Model):
         """
         
         self.stock_by_cohort_materials = xr.DataArray(
-            0.0, dims=("Time", "Region", "Type", "material"),
-            coords={"Time": self.Time,
+            0.0, dims=("time", "Region", "Type", "material"),
+            coords={"time": self.Time,
                     # "Cohort": coordinates["Time"].values,
                     "Region": self.Region,
                     "Type": self.Type,
@@ -634,8 +645,8 @@ class MaterialIntensitiesQuintiles(prism.Model):
         """
         
         self.stock_by_cohort_materials = xr.DataArray(
-            0.0, dims=("Time", "Region", "Type", "Quintile", "material"),
-            coords={"Time": self.Time,
+            0.0, dims=("time", "Region", "Type", "Quintile", "material"),
+            coords={"time": self.Time,
                     # "Cohort": coordinates["Time"].values,
                     "Region": self.Region,
                     "Type": self.Type,
@@ -692,7 +703,7 @@ class GenericMainModel(prism.Model):
         The type of stock (e.g., vehicles).
     Cohort : prism.Coords
         Cohort groups within the stock.
-    Time : prism.Coords
+    time : prism.Coords
         Time steps in the simulation.
     material : prism.Coords
         Material type used in the model.
@@ -752,7 +763,7 @@ class GenericMainModel(prism.Model):
         # EV Battery materials
         if self.compute_battery_materials:
             self.battery_model = Battery(
-                self.complete_timeline, Region=self.Region, Type=self.Type, Cohort=self.Cohort, Time=self.Time, 
+                self.complete_timeline, Region=self.Region, Type=self.Type, Cohort=self.Cohort, Time=self.Time,
                 material=self.material, battery  = self.battery, battery_weights=self.prep_data["battery_weights"],
                 battery_material_fractions=self.prep_data["battery_materials"], battery_shares = self.prep_data["battery_shares"]
             )
@@ -927,7 +938,7 @@ class EndOfLife(prism.Model):
                 sum_outflow = sum_outflow.reindex(material=target_mats, fill_value=0)
                 # --- harmonize coordinates ---
                 coords = {"Type": supertype, "material": target_mats, "Region": sum_outflow.coords["Region"]}    
-                input_coords = {"Time":t, "Type":supertype} 
+                input_coords = {"time":t, "Type":supertype} 
                 
                 # store sum outflow
                 self.sum_outflow[t].loc[coords] = sum_outflow
@@ -974,7 +985,7 @@ class EndOfLife(prism.Model):
                 sum_inflow = sum_inflow.reindex_like(collection, fill_value=0)
             
                 coords = {"Type": supertype, "material": sum_inflow.coords["material"], "Region": sum_inflow.coords["Region"]}
-                input_coords = {"Time":t, "Type":supertype}
+                input_coords = {"time":t, "Type":supertype}
 
                 self.sum_inflow[t].loc[coords] = sum_inflow
 
@@ -1034,9 +1045,9 @@ class RestOf(prism.Model):
 
         if t > 1970:
             # extract coefficients for all regions/materials
-            a = gompertz_coefs.sel(coef='a', Time = t)
-            b = gompertz_coefs.sel(coef='b', Time = t)
-            c = gompertz_coefs.sel(coef='c', Time = t)
+            a = gompertz_coefs.sel(coef='a', time = t)
+            b = gompertz_coefs.sel(coef='b', time = t)
+            c = gompertz_coefs.sel(coef='c', time = t)
             # calculate per capita inflow for the rest of the world based on gompertz function with gdp per capita as input
             self.inflow_per_capita_rest = (a * np.exp(-b * np.exp(-c * gdp_per_capita.loc[t])))
             self.inflow_per_capita_rest = prism.Q_(self.inflow_per_capita_rest, "t/person")
@@ -1055,7 +1066,7 @@ class RestOf(prism.Model):
 
             # Smoothly transition from the last available historic value to modeled values.
             # This avoids an abrupt jump in the first years after historic observations end.
-            current_historic_value = historic_diff_consumption_total.sel(Time=t)
+            current_historic_value = historic_diff_consumption_total.sel(time=t)
             # Identify where this timestep still has real historical observations.
             current_valid_historic_mask = ~np.isnan(current_historic_value)
             # Update cache only where historic data exists; otherwise keep previous cache.
@@ -1092,7 +1103,7 @@ class RestOf(prism.Model):
 
             # 3) Final precedence rule: whenever real historic data exists at this year,
             # overwrite modeled values for those points.
-            historic_at_t = historic_diff_consumption_total.sel(Time=t)
+            historic_at_t = historic_diff_consumption_total.sel(time=t)
             real_historic_data_mask = ~np.isnan(historic_at_t)
             self.inflow_materials.loc[t] = xr.where(
                 real_historic_data_mask, # mask for True or False
@@ -1165,8 +1176,8 @@ class EvBatteryLinkModule(prism.Model):
         """
         self.stocks = xr.DataArray(
             0.0,
-            dims=("Time", "Region", "SuperType"),
-            coords={"Time":     self.Time,
+            dims=("time", "Region", "SuperType"),
+            coords={"time":     self.Time,
                     "Region":   self.Region,
                     "SuperType":   self.stocks_non_phs.coords["SuperType"]})
         self.stocks = prism.Q_(self.stocks, self.set_unit_flexible)
@@ -1191,24 +1202,22 @@ class EvBatteryLinkModule(prism.Model):
         stock_ev_storage = self.stock_battery_kWh_v2g.loc[t].sum(["BatteryType","Type"]) # stock_ev_storage has dims ('Region',)
         self.stocks.loc[t] = (self.stocks_non_phs.loc[t] - stock_ev_storage).clip(min=prism.Q_(0,self.set_unit_flexible)) # clip: cannot be negative
 
-
 @prism.interface
 class ElectricVehicleBatteries(prism.Model):
-    """ Calculates ev battery energy capacity and ev battery materials per battery type for inflow, stock, outflow
+    """Calculates EV battery energy capacity and EV battery materials per battery type for inflow, stock, outflow
     in electric vehicles. Calculates also the battery stock that is available for V2G (vehicle to grid) applications.
 
     Notes
     -----
         Assumption: battery lifetime = vehicle lifetime (no explicit battery stock calculation)
-    """
 
+    """
     # Input data
-    weights:             xr.DataArray
-    shares:              xr.DataArray
-    material_fractions:  xr.DataArray
-    energy_density:      xr.DataArray
-    vhc_fraction_v2g:    xr.DataArray
-    capacity_fraction_v2g: xr.DataArray
+    shares:                 xr.DataArray
+    battery_capacity:       xr.DataArray
+    material_intensities:   xr.DataArray
+    vhc_fraction_v2g:       xr.DataArray
+    capacity_fraction_v2g:  xr.DataArray
     
 
     # Dimensions
@@ -1220,7 +1229,7 @@ class ElectricVehicleBatteries(prism.Model):
     Time:         prism.Coords[TIME]
 
     # Data dependencies
-    input_data: tuple[str] = ("shares", "weights", "material_fractions", "energy_density", "vhc_fraction_v2g", "capacity_fraction_v2g", # input from battery preprocessing
+    input_data: tuple[str] = ("shares", "material_intensities", "battery_capacity", "vhc_fraction_v2g", "capacity_fraction_v2g", # "weights", "energy_density", # input from battery preprocessing
                               "stock_by_cohort", "inflow", "outflow_by_cohort") # input from vehicle stock module
     output_data: tuple[str] = ("stock_battery_kWh_v2g", #"outflow_battery_kWh_v2g",#"inflow_battery_kWh_v2g",
                                "inflow_battery_kWh","stock_battery_kWh","outflow_battery_kWh",
@@ -1250,35 +1259,20 @@ class ElectricVehicleBatteries(prism.Model):
         -----
         - V2G-capable vehicle types are derived from ``self.vhc_fraction_v2g``.
         - Only road vehicle types are considered in the battery-related calculations.
+
         """
         # vhc_fraction_v2g only contains Types that are V2G capable (e.g. "Cars - BEV")
         self._types_v2g = self.vhc_fraction_v2g.Type
-        # TODO: this is not ideal (hardcoding road vehicle types) -> improve!
-        self.ROAD_VEHICLE_TYPES = ['Cars - BEV', 'Cars - FCV', 'Cars - HEV', 'Cars - ICE', 
-       'Cars - PHEV', 'Cars - Trolley', 'Heavy Freight Trucks - BEV',
-       'Heavy Freight Trucks - FCV', 'Heavy Freight Trucks - HEV',
-       'Heavy Freight Trucks - ICE', 'Heavy Freight Trucks - PHEV',
-       'Heavy Freight Trucks - Trolley', 'Light Commercial Vehicles - BEV',
-       'Light Commercial Vehicles - FCV', 'Light Commercial Vehicles - HEV',
-       'Light Commercial Vehicles - ICE', 'Light Commercial Vehicles - PHEV',
-       'Light Commercial Vehicles - Trolley', 'Medium Freight Trucks - BEV',
-       'Medium Freight Trucks - FCV', 'Medium Freight Trucks - HEV',
-       'Medium Freight Trucks - ICE', 'Medium Freight Trucks - PHEV',
-       'Medium Freight Trucks - Trolley', 'Midi Buses - BEV',
-       'Midi Buses - FCV', 'Midi Buses - HEV', 'Midi Buses - ICE',
-       'Midi Buses - PHEV', 'Midi Buses - Trolley', 'Regular Buses - BEV',
-       'Regular Buses - FCV', 'Regular Buses - HEV', 'Regular Buses - ICE',
-       'Regular Buses - PHEV', 'Regular Buses - Trolley']
+        self.EV_VEHICLE_TYPES = EV_VEHICLE_TYPES
 
         self.stock_battery_kWh_v2g = xr.DataArray(
             0.0,
-            dims=("Time", "Type", "BatteryType", "Region"), 
-            coords={"Time":         self.Time,
+            dims=("time", "Type", "BatteryType", "Region"), 
+            coords={"time":         self.Time,
                     "BatteryType":  self.BatteryType,
                     "Type":         self._types_v2g,
                     "Region":       self.Region})
         self.stock_battery_kWh_v2g = prism.Q_(self.stock_battery_kWh_v2g, "kWh")
-
         
     def compute_values(self, 
                        time: prism.Time, 
@@ -1290,12 +1284,9 @@ class ElectricVehicleBatteries(prism.Model):
         current simulation time step.
 
         For each time step, this method calculates:
-        1. Battery mass inflow, stock, and outflow (kg)
-        2. Battery material inflow, stock, and outflow (kg) based on material
-        composition
-        3. Battery energy capacity inflow, stock, and outflow (kWh) using energy
-        density
-        4. V2G-capable battery energy capacity stock (kWh)
+        1. Battery energy capacity inflow, stock, and outflow (kg)
+        2. Battery material inflow, stock, and outflow (kg) based on material composition
+        3. V2G-capable battery energy capacity stock (kWh)
 
         Parameters
         ----------
@@ -1313,38 +1304,36 @@ class ElectricVehicleBatteries(prism.Model):
         -----
         - Battery mass is calculated using vehicle inflow/stock/outflow together
         with battery shares and battery weights.
-        - Material flows are derived from battery mass using material fractions.
-        - Energy capacity (kWh) is obtained by dividing battery mass by the
-        battery energy density since energy density is in units of kg/kWh.
+        - Energy capacity (kWh) is obtained by multiplying battery mass with the
+        battery energy density.
+        - Material flows are derived from battery mass using material intensities.
         - V2G-capable battery stock is computed using the fraction of vehicles
         that support V2G and the share of battery capacity available for grid
         services.
+
         """
-         
         t, dt = time.t, time.dt
 
         # select road vehicles only, as only these have batteries
-        inflow_t  = inflow[t].sel(Type=self.ROAD_VEHICLE_TYPES)
-        stock_t   = stock_by_cohort.loc[t].sel(Type=self.ROAD_VEHICLE_TYPES)
-        outflow_t = outflow_by_cohort[t].sel(Type=self.ROAD_VEHICLE_TYPES)
+        inflow_t  = inflow[t].sel(Type=self.EV_VEHICLE_TYPES)
+        stock_t   = stock_by_cohort.loc[t].sel(Type=self.EV_VEHICLE_TYPES)
+        outflow_t = outflow_by_cohort[t].sel(Type=self.EV_VEHICLE_TYPES)
 
-        # 1. Calculate battery mass inflow, stock, outflow (kg)
-        inflow_battery_kg  = inflow_t * self.shares.sel(Cohort = t) * self.weights.sel(Cohort = t)
-        stock_battery_kg   = (stock_t * self.shares * self.weights)
-        outflow_battery_kg = (outflow_t * self.shares * self.weights)    
+        # 1. Calculate battery energy capacity inflow, stock, outflow (kWh)
+        self.inflow_battery_kWh[t]  = inflow_t * self.shares.sel(Cohort = t) * self.battery_capacity.sel(Cohort = t)
+        self.stock_battery_kWh[t]   = (stock_t * self.shares * self.battery_capacity)
+        self.outflow_battery_kWh[t] = (outflow_t * self.shares * self.battery_capacity)   
 
         # 2. Calculate battery materials (copper, ..) inflow, stock, outflow (kg)
-        self.inflow_battery_materials[t]  = (inflow_battery_kg * self.material_fractions.sel(Cohort = t))
-        self.stock_battery_materials[t]   = (stock_battery_kg * self.material_fractions).sum(["Cohort"])
-        self.outflow_battery_materials[t] = (outflow_battery_kg * self.material_fractions).sum(["Cohort"])
+        self.inflow_battery_materials[t]  = (self.inflow_battery_kWh[t] * self.material_intensities.sel(Cohort = t))
+        self.stock_battery_materials[t]   = (self.stock_battery_kWh[t] * self.material_intensities).sum(["Cohort"])
+        self.outflow_battery_materials[t] = (self.outflow_battery_kWh[t] * self.material_intensities).sum(["Cohort"])
 
-        # 3. Calculate battery energy capacity inflow, stock, outflow (kWh)
-        self.inflow_battery_kWh[t]  = inflow_battery_kg / self.energy_density.sel(Cohort = t)
-        self.stock_battery_kWh[t]   = stock_battery_kg / self.energy_density
-        self.outflow_battery_kWh[t] = outflow_battery_kg / self.energy_density
-
-        # 4. Calculate V2G capable battery energy capacity stock (kWh) (to calculate "Other storage" only the V2G battery stock is needed)
+        # 3. Calculate V2G capable battery energy capacity stock (kWh) (to calculate "Other storage" only the V2G battery stock is needed)
         stock_v2g = self.stock_battery_kWh[t].sel(Type=self._types_v2g) * self.vhc_fraction_v2g
-        self.stock_battery_kWh_v2g.loc[dict(Time=t, Type=self._types_v2g)]  = (stock_v2g.sel(Time=t).drop_vars("Time") * self.capacity_fraction_v2g).sum(["Cohort"])
+        self.stock_battery_kWh_v2g.loc[dict(time=t, Type=self._types_v2g)]  = (stock_v2g.sel(time=t).drop_vars("time") * self.capacity_fraction_v2g).sum(["Cohort"])
 
-        
+
+@prism.interface
+class Appliances(prism.Model):
+    pass

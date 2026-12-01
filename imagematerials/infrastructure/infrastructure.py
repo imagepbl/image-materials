@@ -3,13 +3,17 @@
 
 Inside the combined model the sector is added like the others::
 
-    sec = get_preprocessing_data("infrastructure", base_dir, climate_dir, ce_dirs)
+    sec = get_preprocessing_data("infrastructure", base_dir, climate_dir,
+                                 circular_economy_data_file=ce_dir, resource_efficiency_flags_file=ce_dir)
     factory.add(InfrastructureStocks, "infrastructure").add(InfrastructureEndOfLife, "infrastructure")
 
 This module runs it on its own and exports the results::
 
     python -m imagematerials.infrastructure.infrastructure \
         --image data/raw/image/SSP2_baseline --ce base --out output/infrastructure
+
+``--ce`` is a scenario folder in data/raw/circular_economy_scenarios (base, narrow_activity,
+slow, close, full_ce, ...), with its resource_efficiency_flags.toml and circular_economy_data.toml.
 """
 import argparse
 import warnings
@@ -25,7 +29,8 @@ from imagematerials.factory import ModelFactory, Sector
 from imagematerials.infrastructure.constants import END_YEAR, FIRST_YEAR_GRID, element_group
 from imagematerials.infrastructure.model import InfrastructureEndOfLife, InfrastructureStocks
 from imagematerials.infrastructure.preprocessing import get_preprocessing_data_infrastructure
-from imagematerials.util import read_circular_economy_config, read_climate_policy_config
+from imagematerials.util import (read_circular_economy_data, read_climate_policy_config,
+                                 read_resource_efficiency_flags)
 
 REPO = Path(__file__).resolve().parents[2]
 DATA_RAW = REPO / "data" / "raw"
@@ -33,16 +38,18 @@ DATA_RAW = REPO / "data" / "raw"
 
 def get_sector(base_dir: Path = DATA_RAW,
                climate_policy_scenario_dir: Optional[Path] = None,
-               circular_economy_scenario_dirs: Optional[dict] = None) -> Sector:
-    """Preprocess the infrastructure sector for one IMAGE scenario and set of CE strategies."""
+               circular_economy_scenario_dir: Optional[Path] = None) -> Sector:
+    """Preprocess the infrastructure sector for one IMAGE scenario and one circular-economy
+    scenario folder (with resource_efficiency_flags.toml and circular_economy_data.toml)."""
     base_dir = Path(base_dir)
     if climate_policy_scenario_dir is None:
         climate_policy_scenario_dir = base_dir / "image" / "SSP2_baseline"
-    if circular_economy_scenario_dirs is None:
-        circular_economy_scenario_dirs = {"base": base_dir / "circular_economy_scenarios" / "base"}
+    if circular_economy_scenario_dir is None:
+        circular_economy_scenario_dir = base_dir / "circular_economy_scenarios" / "base"
     prep = get_preprocessing_data_infrastructure(
         base_dir, read_climate_policy_config(climate_policy_scenario_dir),
-        read_circular_economy_config(circular_economy_scenario_dirs))
+        read_circular_economy_data(circular_economy_scenario_dir),
+        read_resource_efficiency_flags(circular_economy_scenario_dir))
     return Sector("infrastructure", prep)
 
 
@@ -76,17 +83,17 @@ def results_dataset(data: dict, year_start: int = 1971) -> xr.Dataset:
     Products are in km2 (roads, parking) or km (bridges, tunnels, rail), see the variable
     attribute ``unit_by_type``; materials and end-of-life flows in kg.
     """
-    years = [y for y in data["stock"].coords["Time"].values if y >= year_start]
+    years = [y for y in data["stock"].coords["time"].values if y >= year_start]
     ds = xr.Dataset({
-        "product_stock": data["stock"].sel(Time=years),
-        "product_inflow": data["inflow"].sel(Time=years),
-        "product_outflow": data["outflow"].sel(Time=years),
-        "product_to_obsolete": data["to_obsolete"].sel(Time=years),
-        "material_stock": _plain(data["stock_by_cohort_materials"]).sel(Time=years),
-        "material_inflow": data["inflow_materials_all"].sel(Time=years),
-        "material_outflow": data["outflow_materials_all"].sel(Time=years),
-        "material_to_obsolete": _plain(data["to_obsolete_materials"]).sel(Time=years),
-        "eol_flows": data["ce_flows"].sel(Time=[y for y in years if y in data["ce_flows"].Time]),
+        "product_stock": data["stock"].sel(time=years),
+        "product_inflow": data["inflow"].sel(time=years),
+        "product_outflow": data["outflow"].sel(time=years),
+        "product_to_obsolete": data["to_obsolete"].sel(time=years),
+        "material_stock": _plain(data["stock_by_cohort_materials"]).sel(time=years),
+        "material_inflow": data["inflow_materials_all"].sel(time=years),
+        "material_outflow": data["outflow_materials_all"].sel(time=years),
+        "material_to_obsolete": _plain(data["to_obsolete_materials"]).sel(time=years),
+        "eol_flows": data["ce_flows"].sel(time=[y for y in years if y in data["ce_flows"].time]),
     })
     unit_by_type = data["infrastructure_settings"]["unit_by_type"]
     for v in ("product_stock", "product_inflow", "product_outflow", "product_to_obsolete"):
@@ -140,13 +147,13 @@ def main(argv=None):
     p = argparse.ArgumentParser(description="Run the infrastructure sector on its own.")
     p.add_argument("--data", default=str(DATA_RAW), help="data/raw folder")
     p.add_argument("--image", default=str(DATA_RAW / "image" / "SSP2_baseline"), help="IMAGE scenario folder")
-    p.add_argument("--ce", default="base", help="circular-economy strategies, comma separated (e.g. base,slow)")
+    p.add_argument("--ce", default="base",
+                   help="circular-economy scenario folder in data/raw/circular_economy_scenarios (e.g. slow, full_ce)")
     p.add_argument("--out", default=str(REPO / "data" / "output" / "infrastructure"), help="output folder")
     a = p.parse_args(argv)
     base = Path(a.data)
-    ce = {s: base / "circular_economy_scenarios" / s for s in a.ce.split(",") if s}
     model = run_infrastructure_simulation(base_dir=base, climate_policy_scenario_dir=Path(a.image),
-                                          circular_economy_scenario_dirs=ce)
+                                          circular_economy_scenario_dir=base / "circular_economy_scenarios" / a.ce)
     print(f"written: {export_infrastructure_report(model, a.out)}")
 
 
