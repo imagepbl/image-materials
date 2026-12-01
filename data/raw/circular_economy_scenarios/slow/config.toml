@@ -131,3 +131,29 @@ wood = 0.455
 copper = 0.33
 glass = 0.68
 aluminium = 0.345
+
+[infrastructure]
+base_year = 2025
+target_year = 2060
+slowing_rail = true                    # rail, rail bridge and urban rail lifetimes from slow_rail_file
+slow_rail_file = "operational_lifetime_slow.csv"
+slowing_road_class = true              # road Weibull class i moves to class i - slowing_class_shift by target_year
+slowing_bridge_class = true            # the same for bridges and tunnels
+slowing_class_shift = 2
+slowing_existing = true                # the longer lifetime also applies to infrastructure built before base_year
+
+# reuse share of the collected material, reached in target_year (TRIPI closing values;
+# the baseline values are in data/raw/infrastructure/standard_data/ce_rates.csv)
+[infrastructure.eol_reuse_rate_target]
+steel = 0.1788
+copper = 0.33
+aluminium = 0.345
+concrete = 0.21
+wood = 0.3663
+stone = 0.21
+brick = 0.6
+asphalt = 0.0
+aggregate = 0.0
+zinc = 0.02
+bronze = 0.03
+plastics = 0.02

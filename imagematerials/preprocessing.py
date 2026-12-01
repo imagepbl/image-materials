@@ -12,6 +12,7 @@ from imagematerials.electricity.preprocessing.generation import get_preprocessin
 from imagematerials.electricity.preprocessing.grid import get_preprocessing_data_grid as prep_elc_grid
 from imagematerials.electricity.preprocessing.storage import get_preprocessing_data_stor as prep_elc_stor
 from imagematerials.vehicles.preprocessing.battery import get_preprocessing_data_evbattery as prep_battery
+from imagematerials.infrastructure.preprocessing import get_preprocessing_data_infrastructure as prep_infra
 
 
 from imagematerials.factory import Sector
@@ -69,6 +70,16 @@ def _get_buildings_prep_data(base_dir, climate_policy_scenario_dir, circular_eco
     circular_economy_config = read_circular_economy_config(circular_economy_scenario_dirs)
     prep_data = prep_bld(base_dir, climate_policy_config, circular_economy_config)
     return prep_data
+
+
+def _get_infrastructure_prep_data(base_dir, climate_policy_scenario_dir, circular_economy_scenario_dirs):
+    climate_policy_config = read_climate_policy_config(climate_policy_scenario_dir)
+    circular_economy_config = read_circular_economy_config(circular_economy_scenario_dirs)
+    return prep_infra(base_dir, climate_policy_config, circular_economy_config)
+
+
+def _get_infrastructure_sector(prep_data):
+    return Sector("infrastructure", prep_data)
 
 
 def _get_rest_prep_data(base_dir, climate_policy_scenario_dir, scenario_name):
@@ -186,6 +197,13 @@ def get_preprocessing_data(
         pass
     elif climate_policy_scenario_dir is None and circular_economy_scenario_dirs is not None:
         raise ValueError("if circular_economy_scenario_dirs is set, climate_policy_scenario_dir has to be set too")
+
+    if sector == "infrastructure":
+        if cache:
+            raise ValueError("caching of the preprocessing data is not supported for infrastructure "
+                             "(it takes well under a minute)")
+        return _get_infrastructure_sector(_get_infrastructure_prep_data(
+            base_dir, climate_policy_scenario_dir, circular_economy_scenario_dirs))
 
     if cache is False or not Path(cache).is_file():
         if sector == "vehicles":

@@ -37,3 +37,18 @@ USA = 62.8
 [buildings.commercial.2060.useful_floor_pc]
 "Central Europe" = 41.2
 "Western Europe" = 14.1
+
+
+# -------------------------------------------------------------------------------------
+# Infrastructure (TRIPI v2.321). Settings that hold in every run; the strategy configs
+# (narrow_activity, narrow_product, slow, close) switch the levers on.
+[infrastructure]
+# IMAGE folder(s), next to the run's IMAGE folder, whose history up to history_anchor_year
+# every scenario keeps (TRIPI v2.321 clean 2025 start). The first one that exists is used;
+# an empty list switches the anchoring off.
+history_anchor_scenarios = ["SSP2", "SSP2_baseline"]
+history_anchor_year = 2024
+material_flow_smoothing = 5     # trailing moving average of material flows in years (TRIPI); 1 = annual values
+permanent_agg_share = 0.8       # share of road aggregate that is permanent base, never replaced
+eol_collection_rate = 0.99      # share of end-of-life material collected
+eol_first_year = 1972           # first year of the end-of-life cascade

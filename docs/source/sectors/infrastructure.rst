@@ -2,233 +2,229 @@
 Infrastructure
 ==============
 
-The infrastructure module of IMAGE Materials models the stocks and material flows
-associated with **transport infrastructure**: roads (urban and rural, paved and unpaved,
-classified by hierarchy), bridges, tunnels, parking, and rail (conventional rail, urban
-rail, and high-speed rail). It follows the same dynamic stock modelling pattern as the
-buildings and vehicles sectors: exogenous physical demand is combined with lifetime
-distributions and material intensities to produce annual inflows, outflows and in-use
-stocks of materials per region and infrastructure type.
+The infrastructure sector models the in-use stock of **transport infrastructure** and the
+materials in it: roads (urban and rural, eight road types, paved and unpaved), parking,
+road bridges and tunnels, rail, high-speed rail and urban rail. It is the TRIPI model
+(van Engelenburg et al.), version 2.321, ported to IMAGE-Materials. With the same settings
+the port reproduces TRIPI v2.321 to machine precision (relative differences below 1e-12)
+for all stocks, flows and end-of-life results, in the Baseline and in the circular-economy
+scenarios, apart from two v2.321 issues fixed here (see *Differences from TRIPI v2.321*).
 
-The sector is implemented in :mod:`imagematerials.infrastructure`, with two primary
-entry points:
+It lives in :mod:`imagematerials.infrastructure`:
 
-- :func:`run_infrastructure_simulation` — builds the :class:`Sector`, assembles a
-  :class:`GenericStocks → MaterialIntensities <imagematerials.factory.ModelFactory>`
-  pipeline and runs the simulation.
-- :func:`export_infrastructure_report` — optional standalone reporting step that writes
-  the sector outputs to NetCDF and a wide-format Excel report. Not required for
-  integration with other sectors. FOR TESTING PURPOSES
+- ``physical.py``: from IMAGE drivers to the physical stock of every element
+- ``dsm.py``: survival tables and the stock-driven model (reference implementation)
+- ``model.py``: the prism models :class:`InfrastructureStocks` and
+  :class:`InfrastructureEndOfLife`
+- ``ce.py``: the end-of-life cascade and its rates
+- ``preprocessing.py``: reads the data and the scenario configs
+- ``infrastructure.py``: stand-alone run and report
 
 Scope
-------------------
+-----
 
-The infrastructure module represents the physical transportation infrastructure, and the materials embedded in it. Concretely it covers:
+- **Roads**: area (km²) per region, urban or rural, road type (motorway, primary,
+  secondary, tertiary, local, cycle, pedestrian, informal) and paved or unpaved.
+  Unpaved motorways are not modelled.
+- **Parking**: urban and rural, paved and unpaved (km²).
+- **Road bridges and tunnels**: per road type, urban and rural (km).
+- **Rail**: rail network, rail bridges and tunnels, high-speed rail (a share of the rail
+  network) and urban rail (km).
+- **Obsolete (hibernating) stock**: when the modelled demand for an element falls, the
+  element is not demolished but transferred to an obsolete counterpart
+  (``obsolete_<element>``) with a very long lifetime.
+- Not included: signs, barriers, earthworks, stations and other auxiliary infrastructure.
 
-- **Roads**, classified by hierarchy (motorway, primary, secondary, tertiary, residential),
-  by urban/rural context, and by paving status (paved/unpaved). Bridges and tunnels of
-  each road class are tracked separately because of their distinctive material intensities
-  and lifetimes.
-- **Parking** area associated with road networks.
-- **Rail**, including conventional rail, urban rail (metro/tram), and high-speed rail
-  (HSR), each with their own bridges and tunnels.
-  
-- **Excluded**, road signings, barriers, earthworks, bus stops and stations, rail stops and stations, rail auxiliary infrastructure.
+Materials: aggregate, asphalt, concrete, stone, wood, steel, copper, zinc, plastics,
+brick, aluminium, bronze.
 
-For each infrastructure type the module produces, by region and year:
+Method
+------
 
-- **Physical stocks, inflows and outflows** (area in km² for roads and parking or km for rail).
-- **Material stocks, inflows and outflows** for twelve materials:
-  asphalt, concrete, steel, brick, stone, wood, aggregate, copper, zinc,
-  plastics, aluminium, and bronze.
+**Drivers.** Passenger-km and tonne-km from IMAGE are converted to road vehicle-km
+(cars, buses, trucks) and rail vehicle-km. GDP is split over urban and rural residents
+(with a floor of 75 % of the earlier peak per capita), and road vehicle-km over urban and
+rural areas with the GDP-based regressions of TRIPI. Population density comes from the
+urban and rural population and the urban share of land (functional urban areas, smoothed).
 
-The module is not a transport demand model: it uses service-demand signals
-(vehicle-kilometres, GDP, population density) loaded upstream by from IMAGE, IMAGE-Timer and other sources and translates
-them into physical infrastructure and its material footprint.
+**Road area** per person follows regressions on population density, vehicle-km and GDP per
+capita, calibrated per region to the 2024 road area. Area is not removed when demand
+falls; the difference becomes obsolete stock. Road area is split over road types by HDI
+and over paved and unpaved by GDP per capita (the paved share never falls back), and
+smoothed over five years.
 
+**Parking** follows a regression on road area per person, calibrated to 2024. **Bridges
+and tunnels** are fixed 2024 ratios to road area, split over road types by regional
+shares. **Rail** length follows rail vehicle-km with a growth-dependent elasticity, a
+build backlog and a sticky decline; high-speed rail is a share of it (from vehicle-km,
+back-cast for Japan, Western Europe, Korea and China); urban rail follows HDI and urban
+density.
 
-Data Input
-------------------
+**Stock model.** Each element has a lifetime distribution: Weibull road and bridge classes,
+and a folded normal for rail (standard deviation 0.2 × mean). Inflow and outflow follow
+from the stock with the stock-driven model. When the stock falls faster than retirements,
+every cohort loses the same share (negative-inflow correction). The history starts in
+1911.
 
-The infrastructure module takes two kinds of input: **scenario drivers** produced by
-IMAGE, and **external intensity - lifetimes - paving - type - indicators** provided as bundled data files.
+**Materials.** Material intensities per element, region and construction year:
+- roads come from the paving material shares and the intensities per road class;
+- parking uses the intensities of local roads;
+- bridges, tunnels and rail use their own tables.
 
-**Scenario drivers (per region, per year):**
+Of the road aggregate, 80 % is permanent base: it enters inflow and stock but never
+leaves, and it stays when a road is upgraded or abandoned. Like the other stocks it has a
+historic tail from 1911. Material flows are reported as a trailing five-year moving
+average, as in TRIPI.
 
-- Vehicle-kilometres (VKM) from the IMAGE TIMER-TRAVEL transport model — the main
-  driver of road network demand.
-- GDP per capita — used in regressions that determine road-class shares and
-  paving shares.
-- Population and urban population — used to split the network into urban and rural
-  components.
-- Human Development Index (HDI) — used to allocate road area across the road-class
-  hierarchy.
-- Urban area - used to calculate population density for urban and rural areas.
+**End of life.** Per region and year, the end-of-life material of the in-service
+infrastructure goes through these steps:
+1. It is collected (99 %).
+2. The collected material is reused, recycled into the same material, downcycled or
+   leaves the system. These rates are applied in this order, each on what is left.
+3. Concrete, brick, stone and asphalt rubble is downcycled into road-base aggregate.
+4. Secondary material is used against the region's own demand first.
+5. Surplus metal goes to a world pool; other surplus material is stockpiled.
+6. Virgin material is the demand that remains.
 
-**External parameters:**
+Circular-economy scenarios
+--------------------------
 
-- Historical rail network length (km) by region and rail type, used to anchor the
-  rail stock trajectory before the model takes over.
-- Material intensity tables (``Materials-paving.xlsx`` for roads; ``Materials_infra.xlsx``
-  and ``Materials_infra_bt.xlsx`` for rail, bridges and tunnels) giving
-  kg-per-km² for each combination of infrastructure type, material, and region.
-- Lifetime distribution parameters:
-    - Weibull shape/scale parameters for roads, road obsolete types, bridges,
-      tunnels and parking.
-    - Folded-normal parameters for rail, urban rail, HSR and rail bridges/tunnels.
+The levers are set in the ``[infrastructure]`` sections of
+``data/raw/circular_economy_scenarios/<strategy>/config.toml``:
 
-All scenario inputs are read as xarray DataArrays indexed by ``Region`` and ``Time``;
-static parameters are read from Excel files in ``data/raw/infrastructure/``. 
+.. list-table::
+   :header-rows: 1
 
+   * - Strategy
+     - Infrastructure lever
+   * - ``base``
+     - Settings of every run. ``history_anchor_scenarios``: the IMAGE folder(s), next to the
+       run's IMAGE folder, whose history (up to ``history_anchor_year``, 2024) every
+       scenario keeps, so that all strategies start in 2025. Also
+       ``material_flow_smoothing`` (5), ``permanent_agg_share`` (0.8),
+       ``eol_collection_rate`` (0.99) and ``eol_first_year`` (1972).
+   * - ``narrow_activity``
+     - ``urban_area_file``: denser cities from 2025, so less urban road, parking, bridge and
+       tunnel area per person. Lower transport activity comes from the IMAGE run.
+   * - ``narrow_product``
+     - None: TRIPI has no lightweighting lever. Infrastructure changes only through the
+       IMAGE inputs.
+   * - ``slow``
+     - Longer lifetimes between ``base_year`` and ``target_year`` (2025–2060, as in the
+       other sectors):
+       - rail lifetimes from ``slow_rail_file``;
+       - road and bridge Weibull classes shift down by ``slowing_class_shift``;
+       - with ``slowing_existing``, also for infrastructure built before 2025.
 
-Preprocessing Structure
------------------------
+       Reuse rises to ``eol_reuse_rate_target``.
+   * - ``close``
+     - The high-grade recycling share rises to ``eol_recycling_rate_target`` between
+       ``base_year`` and ``target_year`` (2025–2060). The rest is downcycled.
 
-Preprocessing is implemented in :mod:`imagematerials.infrastructure.preprocessing` and
-exposed through the single function
-:func:`get_preprocessing_data_infrastructure(path_base, scenario)`. It turns raw data
-files into the dictionary that the model pipeline consumes.
+The baseline end-of-life rates are in
+``data/raw/infrastructure/standard_data/ce_rates.csv``. They are the IMAGE buildings rates
+for steel, copper, aluminium, concrete and wood, and TRIPI values for the other materials.
 
-The preprocessing proceeds in the following stages:
+Data
+----
 
-1. **Driver development.** Load VKM, GDP, population and HDI, harmonise them to
-   the shared region and time coordinates defined in
-   :mod:`imagematerials.constants`, and interpolate any gaps.
+``data/raw/infrastructure/standard_data`` holds the TRIPI v2.321 inputs:
+- 2024 calibration data;
+- HDI (Kedi et al. 2024);
+- urban area (base and dense);
+- road type and paving distributions;
+- material intensities and paving shares;
+- historic rail length;
+- lifetimes;
+- the end-of-life rates.
 
-2. **Network sizing.** Apply elasticity/regression relationships to derive total road
-   area (km²) from the demand drivers, separately for urban and rural segments.
-   Allocate total road area across the road-class hierarchy as a function of HDI, and
-   apply paving shares as a function of GDP.
+From IMAGE the sector reads ``trp_trvl_pkm.out``, ``trp_frgt_Tkm.out``, ``gdp_pc.scn``,
+``URBPOPTOT.out`` and ``RURPOPTOT.out``, from the IMAGE scenario folder of the run, like
+the other sectors.
+- The repository contains ``data/raw/image/SSP2_baseline``.
+- The circular-economy IMAGE runs are not public. As in the other examples, place or link
+  your copy at ``data/raw/IMAGE_CircoMod/<scenario>``; that folder is in ``.gitignore``.
 
-3. **Bridges, tunnels and rail.** Bridges and tunnels are computed as ratios of the
-   road network area per class. Rail stocks are derived from historical length series
-   and projected forward using scenario drivers using IMAGE-timer Rail VKM development.
+Running
+-------
 
-4. **Type consolidation.** The sector distinguishes *active* types (used in current
-   simulations) from *obsolete* types (kept for mass-balance with legacy data). An
-   obsolete-to-active type map is built so that legacy inflows can be reconciled with
-   active-type outflows in the reporting step.
-	TO BE ADDED - obsolete stocks processing
+.. code-block:: python
 
-5. **Material intensities.** Construct an ``xr.DataArray`` of kg/km² indexed by
-   ``(Type, material, Region, Cohort)``. Apply the **80/20 permanent-aggregate split**:
-   80% of the aggregate material intensity is held as permanent, non-replaceable
-   subgrade, while 20% flows through the dynamic stock model like other materials.
+    sector = get_preprocessing_data("infrastructure", base_dir, climate_policy_scenario_dir,
+                                    circular_economy_scenario_dirs)
+    model = (ModelFactory([sector], prism.Timeline(1971, 2100, 1))
+             .add(InfrastructureStocks, "infrastructure")
+             .add(InfrastructureEndOfLife, "infrastructure")
+             .finish())
+    model.simulate(prism.Timeline(1971, 2100, 1))
 
-6. **Lifetimes.** Assemble Weibull and folded-normal parameter arrays suitable for
-   :class:`imagematerials.survival.ScipySurvival`.
-
-7. **Dictionary.** Return a dictionary with the following keys:
-
-   +---------------------------+------------------------------------------+--------------+
-   | Key                       | Dimensions                               | Unit         |
-   +===========================+==========================================+==============+
-   | ``stocks``                | ``(Type, Time, Region)``                 | km² or km    |
-   +---------------------------+------------------------------------------+--------------+
-   | ``material_intensities``  | ``(Type, material, Region, Cohort)``     | kg / km²     |
-   +---------------------------+------------------------------------------+--------------+
-   | ``lifetimes``             | nested dict of parameter DataArrays      | —            |
-   +---------------------------+------------------------------------------+--------------+
-   | ``active_types``          | list[str]                                | —            |
-   +---------------------------+------------------------------------------+--------------+
-   | ``obsolete_types``        | list[str]                                | —            |
-   +---------------------------+------------------------------------------+--------------+
-   | ``obsolete_to_active_map``| dict[str, str]                           | —            |
-   +---------------------------+------------------------------------------+--------------+
-   | ``permanent_aggregate_mi``| ``(Type, Region)``                       | kg / km²     |
-   +---------------------------+------------------------------------------+--------------+
-   | ``knowledge_graph``       | :class:`KnowledgeGraph`                  | —            |
-   +---------------------------+------------------------------------------+--------------+
+Other ways to run it:
+- ``examples/infrastructure.ipynb`` runs one scenario;
+- ``examples/run_infrastructure_circularity.py`` runs the full set of strategies;
+- ``examples/combined_scenarios.ipynb`` runs it together with the other sectors;
+- ``python -m imagematerials.infrastructure.infrastructure`` runs and exports one scenario.
 
 Output
----------------
+------
 
-The simulation produces time-varying outputs via the :class:`GenericStocks` and
-:class:`MaterialIntensities` submodels attached to the infrastructure sector. Once
-``main_model_factory.simulate(...)`` has run, they are available either as
-``prism.TimeVariable`` objects on the submodels, or as ``xr.DataArray`` via the
-sector's ``all_data`` dictionary (``main_model_factory.infrastructure.get(...)``).
+``model.infrastructure`` (the sector's data):
 
-**Physical flows (km² / year) for road infrastructure and (km / year) for rail infrastructure, from GenericStocks:**
+.. list-table::
+   :header-rows: 1
 
-- ``inflow`` — new infrastructure built each year by Type and Region.
-- ``outflow_by_cohort`` — infrastructure retiring each year, broken down by the
-  year it was built.
-- ``stock_by_cohort`` — in-use stock, broken down by cohort.
+   * - Variable
+     - Dimensions
+     - Content
+   * - ``stock``, ``inflow``, ``outflow``, ``to_obsolete``
+     - Time, Region, Type
+     - Products, km² (roads, parking) or km. ``outflow`` excludes the transfer to the
+       obsolete stock, which is ``to_obsolete``.
+   * - ``inflow_materials``, ``outflow_by_cohort_materials``
+     - TimeVariable [Region, Type, material]
+     - Material flows (kg). The inflow of obsolete types is 0: a transfer, not demand.
+   * - ``inflow_materials_all``, ``outflow_materials_all``, ``stock_by_cohort_materials``,
+       ``to_obsolete_materials``
+     - Time, Region, Type, material
+     - The same over the full period (kg).
+   * - ``ce_flows``
+     - flow, Time, Region, material
+     - The end-of-life cascade (kg): demand, eol_supply, collected, reuse, recycled_local,
+       downcycled_in, imported, virgin, stockpile, … (TRIPI names).
+   * - ``sum_inflow``, ``sum_outflow``, ``reusable_materials``, ``recyclable_materials``,
+       ``losses_materials``, ``virgin_materials``
+     - TimeVariable [Region, material]
+     - The same results under the names of the shared end-of-life model.
 
-**Material flows (kg / year), from MaterialIntensities:**
+Differences from TRIPI v2.321
+-----------------------------
 
-- ``inflow_materials`` — material demand for new construction.
-- ``outflow_by_cohort_materials`` — material leaving the in-use stock.
-- ``stock_by_cohort_materials`` — material embedded in the in-use stock.
+Fixed here, marked ``FIXED`` in the code:
 
-All outputs are indexed by ``Region``, ``Type``, ``material`` (where applicable),
-``Time`` and — for cohort-resolved quantities — ``Cohort``. This matches the coordinate
-conventions used by the buildings and vehicles sectors so that cross-sector
-aggregation (e.g. :class:`SumMaterials` in ``run_integrated.py``) can combine them.
+- **Steel of roads and parking.** v2.321 adds the road ``metal`` intensity to steel twice;
+  here it is added once. This lowers infrastructure steel by about 2 % (roads and
+  parking are about 4 % of infrastructure steel in v2.321).
+- **Permanent road-base aggregate.**
+  - Where a road type has zero area (e.g. unpaved primary roads once all are paved), its
+    intensity is 0/0. v2.321 then reports the permanent stock as 0, although nothing
+    flows out. Here such cells add no base, so the stock keeps its earlier level.
+  - v2.321 books the whole 1971 permanent stock as 1971 inflow. Here it gets the same
+    historic tail as the other stocks, so 1971 has no spike. The end-of-life results
+    start in 1972 and are not affected by this.
 
-**Dimensions**
+Other differences:
 
-- ``Region`` (26): the IMAGE world regions.
-- ``Type`` (73): the active infrastructure types — all road classes (urban/rural ×
-  paved/unpaved × motorway/primary/secondary/tertiary/residential/cycle), bridges
-  and tunnels per road class, parking, and the rail types
-  (``total_rail``, ``urban_rail``, ``HST``, ``rail_bridge``, ``rail_tunnel``).
-- ``material`` (12): ``aggregate``, ``asphalt``, ``concrete``, ``steel``,
-  ``brick``, ``stone``, ``wood``, ``copper``, ``zinc``, ``plastics``, ``aluminium``,
-  ``bronze``.
-- ``Time`` (130): simulation years from ``YEAR_START`` (1971) to ``YEAR_END`` (2100)
-  inclusive, as defined in :mod:`imagematerials.constants`.
-
-**Data variables**
-
-+------------------------+--------------------------------------+-----------+
-| Variable               | Meaning                              | Unit      |
-+========================+======================================+===========+
-| ``physical_inflow``    | New network built each year          | km² / yr  |
-+------------------------+--------------------------------------+-----------+
-| ``physical_outflow``   | Network retiring each year           | km² / yr  |
-+------------------------+--------------------------------------+-----------+
-| ``physical_stock``     | In-use network stock                 | km²       |
-+------------------------+--------------------------------------+-----------+
-| ``physical_expansion`` | Net change in stock                  | km² / yr  |
-|                        | (``inflow − outflow``)               |           |
-+------------------------+--------------------------------------+-----------+
-| ``material_inflow``    | Material demand for new construction | kg / yr   |
-+------------------------+--------------------------------------+-----------+
-| ``material_outflow``   | Material leaving the in-use stock    | kg / yr   |
-+------------------------+--------------------------------------+-----------+
-| ``material_stock``     | Material embedded in the in-use      | kg        |
-|                        | stock                                |           |
-+------------------------+--------------------------------------+-----------+
-| ``material_expansion`` | Net change in material stock         | kg / yr   |
-+------------------------+--------------------------------------+-----------+
-
-Both the mass-balance correction (obsolete-type inflows subtracted from
-active-type outflows) and the permanent-aggregate add-back (the 80% subgrade
-component re-introduced into material stocks and inflows) have already been
-applied to the exported arrays, so downstream consumers can use the values
-directly without further post-processing.
-
+- **Strategy timing.** Strategies reach their targets in 2060, as in the other sectors;
+  TRIPI used 2050. Set ``target_year = 2050`` in the slow and close configs to match TRIPI.
+- **Rail electrification** is left out; in v2.321 it is a work-in-progress stub without
+  output.
+- **Kept as in v2.321**, marked ``NOTE(v2.321)``: the high-speed-rail back-cast slope is
+  fitted on all years from 2010.
 
 References
----------------
+----------
 
-Data sources and scientific background for the infrastructure module:
-
-- **IMAGE-Timer.** Girod, B., van Vuuren, D. P., & de Vries, B. (2013).
-  *Influence of travel behavior on global CO₂ emissions*. Transportation Research
-  Part A: Policy and Practice, 50, 183–197. Subsequent updates by Edelenbosch et al.
-  provide the VKM inputs used here.
-
-- **Material intensities and infrastructure assumptions.** van Engelenburg, M.,
-  Deetman, S., Fishman, T., Behrens, P., & van der Voet, E. (2024).
-  *TRIPI: A global dataset and codebase of the total resources in physical
-  infrastructure encompassing road, rail, and parking*.
-  Data in Brief, 54, 110387.
-
-- **Full methodology and regression description.** van Engelenburg, M., Berrill, P.,
-  Deetman, S., Fishman, T., Behrens, P., & van der Voet, E. (in prep., 2026).
-  *Global urban and rural demand of resources in transportation infrastructure*.
-
-
+- van Engelenburg, M., Deetman, S., Fishman, T., Behrens, P., & van der Voet, E. (2024).
+  TRIPI: A global dataset and codebase of the total resources in physical infrastructure
+  encompassing road, rail, and parking. *Data in Brief*, 54, 110387.
+- Girod, B., van Vuuren, D. P., & de Vries, B. (2013). Influence of travel behavior on global
+  CO₂ emissions. *Transportation Research Part A*, 50, 183–197.

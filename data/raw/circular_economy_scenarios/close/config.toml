@@ -35,3 +35,25 @@ copper = 0.91
 glass = 0.95
 aluminium = 0.95
 wood = 0.30
+
+[infrastructure]
+base_year = 2025
+target_year = 2060
+
+# share of the collected, not reused material that is recycled into the same material,
+# reached in target_year (the rest is downcycled: rubble into road base, metals, wood and
+# plastics out of the infrastructure system). TRIPI closing values; the baseline values
+# are in data/raw/infrastructure/standard_data/ce_rates.csv
+[infrastructure.eol_recycling_rate_target]
+steel = 0.9167
+copper = 0.9221
+aluminium = 0.951
+concrete = 0.37
+wood = 0.3
+stone = 0.37
+brick = 0.37
+asphalt = 0.909
+aggregate = 0.768
+zinc = 1.0
+bronze = 1.0
+plastics = 0.85

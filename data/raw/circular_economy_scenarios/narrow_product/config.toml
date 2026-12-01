@@ -175,3 +175,7 @@ implementation_rate = 'linear'
 [electricity.grid_add.weight_change_pc]
 'Transformers' = -10
 'Substations' = -10
+
+[infrastructure]
+# Narrowing (product): TRIPI has no lightweighting lever for infrastructure, so this
+# strategy changes infrastructure only through the IMAGE inputs of the run.

@@ -200,3 +200,7 @@ data/raw/image/SSP2_climate_policy_overshoot/EnergyFlows/
 data/raw/image/SSP2_climate_policy_overshoot/EnergyServices/
 data/raw/image/SSP2_resource_efficiency/EnergyFlows/
 data/raw/image/SSP2_resource_efficiency/EnergyServices/
+
+# IMAGE scenario data that may not be redistributed (removed before going public, #538).
+# Place or link your own copy here; the examples read data/raw/IMAGE_CircoMod/<scenario>.
+data/raw/IMAGE_CircoMod/

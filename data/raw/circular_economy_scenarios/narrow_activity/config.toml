@@ -63,3 +63,10 @@ USA = -35.0
 
 
 
+
+
+[infrastructure]
+# Narrowing (activity): denser cities (urban area of SSP4-dense from 2025), so less urban
+# road, parking, bridge and tunnel area per person. Transport activity itself comes from
+# the IMAGE scenario folder of the run.
+urban_area_file = "urban-area_ssp4_dense_c25.xlsx"
