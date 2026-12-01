@@ -12,10 +12,11 @@ from pint import UnitRegistry
 from imagematerials.concepts import KnowledgeGraph
 from imagematerials.lifetimes import lifetimes_to_matrix
 from imagematerials.maintenance import Maintenance
-from imagematerials.vehicles.constants import EV_VEHICLE_TYPES, VEHICLES_PASSENGER_TYPES, VEHICLES_FREIGHT_TYPES
+from imagematerials.vehicles.constants import EV_VEHICLE_TYPES, EV_BATTERY_TYPES, VEHICLES_PASSENGER_TYPES, VEHICLES_FREIGHT_TYPES
 from imagematerials.buildings.constants import BUILDINGS_COMMERCIAL_TYPES, BUILDINGS_URBAN_TYPES, BUILDINGS_RURAL_TYPES
 from imagematerials.electricity.constants import ELECTRICITY_STATIONARY_STORAGE_TYPES_ALL, EPG_TECHNOLOGIES_FINAL, ELECTRICITY_GRID_TYPES
 from imagematerials.hydrogen.constants import HYDROGEN_PRODUCTION_TYPES
+from imagematerials.fossil_fuels.constants import FF_TECHNOLOGIES
 
 REGION = prism.Dimension("Region")
 STOCK_TYPE = prism.Dimension("Type")
@@ -842,8 +843,10 @@ class EndOfLife(prism.Model):
     material: prism.Coords[MATERIAL_TYPE]
 
     # Data dependencies
-    input_data: tuple[str] = ("collection", "reuse", "recycling", "inflow_materials", "outflow_by_cohort_materials") # outflow_by_cohort_materials currently summed over cohorts
-    output_data: tuple[str] = ("sum_outflow","sum_inflow", "collected_materials","reusable_materials", "recyclable_materials","losses_materials", "virgin_materials")
+    input_data: tuple[str] = ("collection", "reuse", "recycling", "inflow_materials", "inflow_battery_materials",
+                              "outflow_by_cohort_materials", "outflow_battery_materials") # outflow_by_cohort_materials currently summed over cohorts
+    output_data: tuple[str] = ("sum_outflow","sum_inflow", "collected_materials","reusable_materials", 
+                               "recyclable_materials","losses_materials", "virgin_materials")
 
     # Output data
     sum_outflow: prism.TimeVariable[REGION, STOCK_TYPE, MATERIAL_TYPE, "kg"] = prism.export()
@@ -858,7 +861,7 @@ class EndOfLife(prism.Model):
     def compute_initial_values(self, timeline: prism.Timeline):
         pass
 
-    def compute_values(self, time: prism.Time, inflow_materials, outflow_by_cohort_materials, collection, reuse, recycling):
+    def compute_values(self, time: prism.Time, inflow_materials, inflow_battery_materials, outflow_by_cohort_materials, outflow_battery_materials, collection, reuse, recycling):
         """Computes reused material within sector and recyclable material from each sector/type, 
         given collection, reuse and recycling rates at each time step 
 
@@ -879,6 +882,17 @@ class EndOfLife(prism.Model):
 
         """
         t, dt = time.t, time.dt
+
+        # standardize battery inflow/outflow (Type are the vehicle types, which are not needed here 
+        # -  sum over them, while BatteryType needs to be renamed to Type for the following steps to work)
+        outflow_battery_t = outflow_battery_materials[0].to_array().sel(time=t).sum("Type").rename({"BatteryType": "Type"})
+        inflow_battery_t = inflow_battery_materials[0].to_array().sel(time=t).sum("Type").rename({"BatteryType": "Type"})
+        #  select current time step for all other outflows (by cohort) and append battery outflow to the list
+        outflow_t_all = [o[t] for o in outflow_by_cohort_materials]
+        outflow_t_all.append(outflow_battery_t)
+        inflow_t_all = [i[t] for i in inflow_materials]
+        inflow_t_all.append(inflow_battery_t)     
+
         type_dict = {
             "passenger": VEHICLES_PASSENGER_TYPES,
             "freight": VEHICLES_FREIGHT_TYPES,
@@ -891,14 +905,15 @@ class EndOfLife(prism.Model):
             "grid": ELECTRICITY_GRID_TYPES,
             "storage": ELECTRICITY_STATIONARY_STORAGE_TYPES_ALL,
 
-            # "fossil_fuel_infrastructure": 
+            "ev_battery": EV_BATTERY_TYPES,
+
+            "fossil_fuel_infrastructure": FF_TECHNOLOGIES,
 
             "hydrogen": HYDROGEN_PRODUCTION_TYPES,
-            }
+        }
 
         self.sum_outflow[t] = prism.Q_(0.0, 'kg')
-        for outflow in outflow_by_cohort_materials:
-            outflow_t = outflow[t] 
+        for outflow_t in outflow_t_all:
 
             # sum over subtypes to supertypes
             for supertype, subtypes in type_dict.items():
@@ -947,8 +962,8 @@ class EndOfLife(prism.Model):
                 self.losses_materials[t].loc[coords] = losses_materials
         
         # calculate virgin materials needed (based on recyclables and reusables, fix this in hybrid version)
-        for inflow in inflow_materials:
-            inflow_t = inflow[t]
+        for inflow_t in inflow_t_all:
+
             for supertype, subtypes in type_dict.items():                   # sum over subtypes to supertypes
                 available = set(map(str, inflow_t.coords["Type"].values))   # available subtypes in inflow
                 present = [st for st in subtypes if st in available]        # present subtypes in inflow (defined above)
