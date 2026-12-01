@@ -915,6 +915,9 @@ class EndOfLife(prism.Model):
         self.sum_outflow[t] = prism.Q_(0.0, 'kg')
         for outflow_t in outflow_t_all:
 
+            # convert to kg for all outflows (to ensure consistent units and no silent unit conversion errors)
+            outflow_t = outflow_t.pint.to("kg")
+
             # sum over subtypes to supertypes
             for supertype, subtypes in type_dict.items():
                 available = set(outflow_t.coords["Type"].values)                        # available subtypes in outflow 
@@ -963,6 +966,9 @@ class EndOfLife(prism.Model):
         
         # calculate virgin materials needed (based on recyclables and reusables, fix this in hybrid version)
         for inflow_t in inflow_t_all:
+
+            # convert to kg for all inflows (to ensure consistent units and no silent unit conversion errors)
+            inflow_t = inflow_t.pint.to("kg")
 
             for supertype, subtypes in type_dict.items():                   # sum over subtypes to supertypes
                 available = set(map(str, inflow_t.coords["Type"].values))   # available subtypes in inflow
