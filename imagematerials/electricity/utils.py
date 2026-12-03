@@ -20,6 +20,9 @@ from imagematerials.concepts import (
 from imagematerials.constants import (
     IMAGE_REGIONS,
 )
+from imagematerials.vehicles.constants import (
+    VEHICLES_SUBTYPES_TO_TYPES
+)
 from imagematerials.electricity.constants import (
     EPG_TECHNOLOGIES_VRE,
     EPG_SUBTECH_TO_TECH,
@@ -1468,11 +1471,9 @@ def apply_ce_measures_to_elc(arr: xr.DataArray,
         # If CE measures are only specified for aggregated grid items, expand to all relevant types
         if data_sector == 'electricity grid':
             change = expand_change_dict_for_grid_items(change)
-        elif data_sector is not None:
-            raise ValueError(f"Unknown data_sector: '{data_sector}'. Supported types are 'electricity grid' or None.")
 
         # map parent-tech changes onto subtechs actually present
-        change = expand_change_dict_for_subtech(change, result[type_dim].values)
+        change = expand_change_dict_for_subtech(change, available_types=result[type_dim].values, data_sector=data_sector)
 
         # If data_type is 'lifetime', we need to determine which distribution parameter to modify
         if data_type == "lifetime":
@@ -1605,6 +1606,7 @@ def expand_change_dict_for_subtech(change: dict,
     # Registry of per-sector subtech->parent mappings. Extend as new sectors are added.
     sector_subtech = {
         "electricity generation": EPG_SUBTECH_TO_TECH,
+        "vehicles": VEHICLES_SUBTYPES_TO_TYPES,
         # expand if relevant
     }
 
