@@ -7,6 +7,8 @@ from imagematerials.util import flag_enabled
 from imagematerials.util import dataset_to_array
 from imagematerials.vehicles.constants import (
     maintenance_lifetime_per_mode,
+    FIRST_YEAR,
+    END_YEAR
 )
 from imagematerials.vehicles.modelling_functions import interpolate
 from imagematerials.vehicles.preprocessing.util import xarray_conversion
@@ -97,7 +99,49 @@ def get_material_fractions(data_path):
         (material_fractions_simple, material_fractions_typical), dim="Type"
     )
 
+def get_material_intensities(data_path, circular_economy_config: dict,
+                            resource_efficiency_flags: dict = None):
+    # Material intenisties in kg/vehicle
+    material_intensities: pd.DataFrame = pd.read_csv(
+            data_path.joinpath("material_intensities_all.csv"),
+            index_col=["Cohort", "Type"],
+        )
+    material_intensities_xr: xr.DataArray = (
+        material_intensities["value"]
+        .to_xarray()          # dims: (Type, Cohort)
+    )
+    material_intensities_xr = prism.Q_(material_intensities_xr, "kg/count")
+    material_intensities_xr = interpolate_xr(material_intensities_xr, FIRST_YEAR, END_YEAR)
+    
+    # Apply lightweighting if the flag is enabled
+    if flag_enabled(resource_efficiency_flags, "vehicles", "FlagLightweighting"):
+        print("Implementing FlagLightweighting for Vehicles (lightweighting) - MI")
+        config = circular_economy_config['vehicles']['FlagLightweighting']
 
+        # Verify both are defined, otherwise raise error
+        if not ('weight_change_pc' in config.get('road', {}) and
+                'weight_change_pc' in config.get('non-road', {})):
+            raise ValueError("Both 'road' and 'non-road' weight_change_pc must be defined "
+                                "in vehicles.FlagLightweighting")
+
+        target_year = config['target_year']
+        base_year = config['base_year']
+        non_road_weight_change_pc = config['non-road']['weight_change_pc']
+        road_weight_change_pc = config['road']['weight_change_pc']
+        implementation_rate = config['implementation_rate']
+
+        combined_weight_change = {**non_road_weight_change_pc, **road_weight_change_pc}
+
+        material_intensities = apply_ce_measures_to_elc(
+            material_intensities,
+            base_year           = base_year,
+            target_year         = target_year,
+            change              = combined_weight_change,
+            implementation_rate = implementation_rate,
+            data_sector = "vehicles"
+        )
+
+    return material_intensities
 
 def get_material_intensities_test(data_path, circular_economy_config: dict,
                             resource_efficiency_flags: dict = None):
