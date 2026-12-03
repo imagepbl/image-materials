@@ -484,15 +484,15 @@ glass = 0.95
 aluminium = 0.95
 wood = 0.3
 # -----------------------------------------------------------------------------------------
-# Infrastructure (TRIPI v2.321). [infrastructure.General] holds in every run; the flag blocks
+# Infrastructure. [infrastructure.General] holds in every run; the flag blocks
 # are used when the flag of the same name is switched on in resource_efficiency_flags.toml.
 [infrastructure.General]
 # IMAGE folder(s), next to the run's IMAGE folder, whose history up to history_anchor_year
-# every scenario keeps (TRIPI v2.321 clean 2025 start); the first that exists is used.
+# every scenario keeps; the first that exists is used.
 # An empty list switches the anchoring off.
 history_anchor_scenarios = ["SSP2", "SSP2_baseline"]
 history_anchor_year = 2024
-material_flow_smoothing = 5     # trailing moving average of material flows in years (TRIPI); 1 = annual
+material_flow_smoothing = 5     # trailing moving average of material flows in years; 1 = annual
 permanent_agg_share = 0.8       # share of road aggregate that is permanent base, never replaced
 eol_collection_rate = 0.99      # share of end-of-life material collected
 eol_first_year = 1972           # first year of the end-of-life cascade
@@ -515,7 +515,7 @@ slowing_bridge_class = true            # the same for bridges and tunnels
 slowing_class_shift = 2
 slowing_existing = true                # the longer lifetime also applies to infrastructure built before base_year
 
-# reuse share of collected infrastructure material (TRIPI closing values; baseline values in
+# reuse share of collected infrastructure material (baseline values in
 # data/raw/infrastructure/standard_data/ce_rates.csv)
 [end_of_life.FlagLifetimeExtension.infrastructure.eol_reuse_rate_2060]
 steel = 0.1788

@@ -1,21 +1,21 @@
-"""Prism models of the infrastructure sector (TRIPI v2.321).
+"""Prism models of the infrastructure sector.
 
 InfrastructureStocks
-    Stock-driven model with TRIPI's negative-inflow correction, precomputed survival
+    Stock-driven model with negative-inflow correction, precomputed survival
     tables (cohort- or period-based) and cohort-specific material intensities. Material
     flows are computed in the same step, so stock and outflow by cohort never have to be
-    stored for all years. Like TRIPI it
+    stored for all years. The model
       * nets the transfer of in-service infrastructure to the obsolete (hibernating)
         stock out of the in-service outflow (``to_obsolete``),
       * adds the permanent road-base aggregate (80 % of road aggregate, never replaced)
         to the material stock and inflow of the roads,
       * optionally reports material flows as a trailing moving average
-        (``material_flow_smoothing``; 5 years in TRIPI, 1 = annual values).
+        (``material_flow_smoothing``; default 5 years, 1 = annual values).
     The infrastructure history starts in 1911; if the factory timeline starts later, the
     years before its start are computed in the first time step.
 
 InfrastructureEndOfLife
-    The TRIPI end-of-life cascade (collection, reuse, recycling, downcycling of rubble
+    The end-of-life cascade (collection, reuse, recycling, downcycling of rubble
     into road base, metal trade pool, stockpile) on the in-service demand and
     end-of-life supply of each year and region.
 """
@@ -81,7 +81,7 @@ class InfrastructureStocks(prism.Model):
         self._target = self.stocks.transpose(*dims3).to_numpy().astype(float)
         self._sf = self.survival.transpose("Type", "time", "Cohort").to_numpy().astype(float)
         mi = self.material_intensities.transpose("Cohort", "Region", "Type", "material").to_numpy()
-        self._mi = np.nan_to_num(np.asarray(mi, dtype=float))   # TRIPI skips missing intensities
+        self._mi = np.nan_to_num(np.asarray(mi, dtype=float))   # Skip missing intensities
         agg = mats.index('aggregate')
         nT, nR, nK, nM = len(years), len(regions), len(types), len(mats)
         self._perm_stock = np.zeros((nT, nR, nK, nM))
@@ -156,7 +156,7 @@ class InfrastructureStocks(prism.Model):
         self.stock.values[ti] = s_all.sum(axis=0)
         gross_out = o_all.sum(axis=0)
 
-        # material flows: trailing mean as in TRIPI, transfer to obsolete netted out
+        # material flows: trailing mean, transfer to obsolete netted out
         lo = max(0, ti - self._window + 1)
         m_in = self._raw["in"][lo:ti + 1].mean(axis=0)
         m_out = self._raw["out"][lo:ti + 1].mean(axis=0)
@@ -192,7 +192,7 @@ class InfrastructureStocks(prism.Model):
 
 @prism.interface
 class InfrastructureEndOfLife(prism.Model):
-    """TRIPI end-of-life cascade for the in-service infrastructure of each region."""
+    """End-of-life cascade for the in-service infrastructure of each region."""
 
     Region: prism.Coords[REGION]
     Time: prism.Coords[TIME]

@@ -1,10 +1,4 @@
-"""Constants of the infrastructure sector (TRIPI v2.321).
-
-Element names follow the TRIPI material detail output
-(``road_materials_output_kt_detail.xlsx``), so results can be compared one to one
-with TRIPI runs and earlier deliveries. Obsolete (hibernating) counterparts are
-named ``obsolete_<element>``.
-"""
+"""Transport infrastructure elements, material names and model years."""
 
 FIRST_YEAR_GRID = 1911   # first constructed highway: start of the stock tail
 START_YEAR = 1971        # first year of the IMAGE data / of reporting
@@ -60,10 +54,9 @@ RAIL_OBSOLETE = {   # obsolete element -> (active element, lifetime row, materia
 }
 RAIL_STDEV_MULT = 0.2     # folded-normal standard deviation as a fraction of the mean lifetime
 
-# Materials in the order of the TRIPI material intensity tables, with IMAGE-Materials names
+# Materials in the order of the material intensity tables, with IMAGE-Materials names
 MATERIALS = ['aggregate', 'asphalt', 'concrete', 'stone', 'wood', 'steel', 'copper', 'zinc',
              'plastics', 'brick', 'aluminium', 'bronze']
-TRIPI_MATERIAL_NAME = {'brick': 'bricks'}
 
 # element groups used for reporting
 ELEMENT_GROUPS = ['roads', 'parking', 'bridges', 'tunnels', 'rail']

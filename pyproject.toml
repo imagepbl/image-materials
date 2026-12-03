@@ -50,8 +50,7 @@ test = [
     "pytest-cov",
     "ruff",
     "mypy",
-    "types-tqdm",
-    "ruff"
+    "types-tqdm"
     ]
 
 docs = [

@@ -4,16 +4,14 @@ Infrastructure
 
 The infrastructure sector models the in-use stock of **transport infrastructure** and the
 materials in it: roads (urban and rural, eight road types, paved and unpaved), parking,
-road bridges and tunnels, rail, high-speed rail and urban rail. It is the TRIPI model
-(van Engelenburg et al.), version 2.321, ported to IMAGE-Materials. With the same settings
-the port reproduces TRIPI v2.321 to machine precision (relative differences below 1e-12)
-for all stocks, flows and end-of-life results, in the Baseline and in the circular-economy
-scenarios, apart from two v2.321 issues fixed here (see *Differences from TRIPI v2.321*).
+road bridges and tunnels, rail, high-speed rail and urban rail. This sector is based on
+`TRIPI <https://github.com/MvEngelenburg/TRIPI/tree/main>`_, where updates to the
+transport infrastructure model are published.
 
 It lives in :mod:`imagematerials.infrastructure`:
 
 - ``physical.py``: from IMAGE drivers to the physical stock of every element
-- ``dsm.py``: survival tables and the stock-driven model (reference implementation)
+- ``dsm.py``: survival tables for construction cohorts
 - ``model.py``: the prism models :class:`InfrastructureStocks` and
   :class:`InfrastructureEndOfLife`
 - ``ce.py``: the end-of-life cascade and its rates
@@ -74,7 +72,7 @@ every cohort loses the same share (negative-inflow correction). The history star
 Of the road aggregate, 80 % is permanent base: it enters inflow and stock but never
 leaves, and it stays when a road is upgraded or abandoned. Like the other stocks it has a
 historic tail from 1911. Material flows are reported as a trailing five-year moving
-average, as in TRIPI.
+average.
 
 **End of life.** Per region and year, the end-of-life material of the in-service
 infrastructure goes through these steps:
@@ -125,7 +123,7 @@ holds their values. Infrastructure uses these flags and blocks:
        downcycled (the shared recycling flag of all sectors).
 
 Which folders switch infrastructure levers on:
-- ``narrow_activity``: denser cities;
+- ``narrow_activity`` and ``narrow``: denser cities;
 - ``slow``: longer lifetimes and reuse;
 - ``close``: recycling;
 - ``full_ce``: all of these.
@@ -140,7 +138,7 @@ for steel, copper, aluminium, concrete and wood, and TRIPI values for the other 
 Data
 ----
 
-``data/raw/infrastructure/standard_data`` holds the TRIPI v2.321 inputs:
+``data/raw/infrastructure/standard_data`` holds the infrastructure inputs:
 - 2024 calibration data;
 - HDI (Kedi et al. 2024);
 - urban area (base and dense);
@@ -204,36 +202,43 @@ Output
    * - ``ce_flows``
      - flow, time, Region, material
      - The end-of-life cascade (kg): demand, eol_supply, collected, reuse, recycled_local,
-       downcycled_in, imported, virgin, stockpile, … (TRIPI names).
+       downcycled_in, imported, virgin, stockpile_addition and stockpile_cumulative.
    * - ``sum_inflow``, ``sum_outflow``, ``reusable_materials``, ``recyclable_materials``,
        ``losses_materials``, ``virgin_materials``
      - TimeVariable [Region, material]
      - The same results under the names of the shared end-of-life model.
 
-Differences from TRIPI v2.321
------------------------------
+Combined scenarios
+------------------
 
-Fixed here, marked ``FIXED`` in the code:
+The combined scenario notebook uses the rest-of fit in
+``data/raw/rest-of/gompertz_values/with_infrastructure``. Runs without infrastructure
+use the original fit. To rebuild the combined fit from the repository root, run
+``python -m examples.fit_rest_with_infrastructure``.
 
-- **Steel of roads and parking.** v2.321 adds the road ``metal`` intensity to steel twice;
-  here it is added once. This lowers infrastructure steel by about 2 % (roads and
-  parking are about 4 % of infrastructure steel in v2.321).
-- **Permanent road-base aggregate.**
-  - Where a road type has zero area (e.g. unpaved primary roads once all are paved), its
-    intensity is 0/0. v2.321 then reports the permanent stock as 0, although nothing
-    flows out. Here such cells add no base, so the stock keeps its earlier level.
-  - v2.321 books the whole 1971 permanent stock as 1971 inflow. Here it gets the same
-    historic tail as the other stocks, so 1971 has no spike. The end-of-life results
-    start in 1972 and are not affected by this.
+The fit adds baseline infrastructure inflows to the existing bottom-up CSVs in a
+temporary directory before subtracting them from historical consumption. Steel,
+aluminium and copper enter directly. Concrete contributes 12% cement and 2.04%
+sand by mass. Road aggregate enters the sand, gravel and crushed rock category
+one for one. Clay and limestone retain their existing treatment. The efficiency
+scenario retains the original relative change in the Gompertz saturation parameter
+where available. All scenarios use the same historical fit so reductions in
+infrastructure demand remain visible in the combined results.
 
-Other differences:
+The fitting routines exclude negative historical residuals. With the bundled
+baseline, adding infrastructure excludes 120 more observations for sand, gravel
+and crushed rock, 19 for steel, 16 for cement and 4 for copper. These gaps
+indicate where modelled demand exceeds the historical consumption estimate.
 
-- **Strategy timing.** Strategies reach their targets in 2060, as in the other sectors;
-  TRIPI used 2050. To match TRIPI, set ``target_year = 2050`` in ``[infrastructure.FlagLifetimeExtension]`` and ``eol_target_year = 2050`` in ``[infrastructure.General]``.
-- **Rail electrification** is left out; in v2.321 it is a work-in-progress stub without
-  output.
-- **Kept as in v2.321**, marked ``NOTE(v2.321)``: the high-speed-rail back-cast slope is
-  fitted on all years from 2010.
+The plots sum material quantities in megatonnes after aggregating each sector's
+types and income groups. Only inflows include rest-of demand. Physical lengths
+and areas remain separate. TIMER deducts the reuse actually used by infrastructure.
+
+Infrastructure has its own end-of-life calculation. The combined report adds its
+outputs once, after applying the sector-specific recovery rates. Cross-sector use
+of surplus materials is a future modelling option and is currently disabled.
+The flow ``available_other_sectors`` reports potential supply. It does not reduce
+virgin demand in any other sector.
 
 References
 ----------

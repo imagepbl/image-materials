@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Stand-alone run and report of the infrastructure sector (TRIPI v2.321).
+"""Stand-alone run and report of the infrastructure sector.
 
 Inside the combined model the sector is added like the others::
 
@@ -16,7 +16,6 @@ This module runs it on its own and exports the results::
 slow, close, full_ce, ...), with its resource_efficiency_flags.toml and circular_economy_data.toml.
 """
 import argparse
-import warnings
 from pathlib import Path
 from typing import Optional
 
@@ -66,9 +65,7 @@ def run_infrastructure_simulation(sector: Optional[Sector] = None, year_start: i
              .add(InfrastructureStocks, "infrastructure")
              .add(InfrastructureEndOfLife, "infrastructure")
              .finish())
-    with warnings.catch_warnings():
-        warnings.filterwarnings("ignore")
-        model.simulate(timeline)
+    model.simulate(timeline)
     return model
 
 
@@ -101,7 +98,7 @@ def results_dataset(data: dict, year_start: int = 1971) -> xr.Dataset:
     for v in ("material_stock", "material_inflow", "material_outflow", "material_to_obsolete", "eol_flows"):
         ds[v].attrs = {"units": "kg"}
     ds.attrs = {
-        "model": "TRIPI v2.321 infrastructure module of IMAGE-Materials",
+        "model": "IMAGE-Materials transport infrastructure",
         "scenario": data["infrastructure_settings"]["scenario"],
         "history_anchor": str(data["infrastructure_settings"]["history_anchor"]),
         "unit_by_type": "; ".join(f"{k}={v}" for k, v in unit_by_type.items()),

@@ -1,25 +1,11 @@
-"""Circular-economy (end-of-life) cascade of the infrastructure sector.
-
-``ce_cascade`` and ``ce_check_balance`` are copied verbatim from TRIPI
-(``ELMA/ce_core.py`` v1.0, itself a verbatim copy of infra_materials-v2.315 lines
-4630-4832, used unchanged by v2.316-v2.321), so this module does exactly the model's
-arithmetic.
-
-The rates (:func:`cascade_parameters`) are the fixed, spatially uniform rates of
-``ce_driver_rates.FIXED_RATES`` in TRIPI (IMAGE buildings end-of-life data for steel,
-copper, aluminium, concrete and wood; own values for asphalt, aggregate, bricks, stone,
-zinc, bronze and plastics), read from ``ce_rates.csv``. Following the IMAGE-Materials
-grouping of circular strategies, the 'slow' scenario moves the reuse share and the
-'close' scenario moves the high-grade recycling share from their baseline to their
-target values (a linear ramp between the configured base and target years).
-"""
+"""Collection, reuse, recycling, downcycling and trade of infrastructure materials."""
 import numpy as np
 
 def ce_cascade(demand, eol, par, global_trade=True, drawdown=False, mode='parallel'):
-    """Circular-economy cascade. PURE FUNCTION - no globals, no I/O.
+    """Circular-economy cascade.
 
     demand, eol : {material: (n_years, n_regions) float array}, kg
-    par         : output of read_ce_parameters (rates broadcast over years)
+    par         : output of cascade_parameters (rates broadcast over years)
     returns     : (flows, diag) with flows = {label: {material: array}}
 
     Cascade order, per region and year:
@@ -28,10 +14,7 @@ def ce_cascade(demand, eol, par, global_trade=True, drawdown=False, mode='parall
          mode='parallel'   : the four rates are shares of the collected mass.
          mode='sequential' : the rates are conditional and applied in R-ladder
                              order, each on what the previous step left.
-         Both reduce to the same downstream arithmetic - only the four
-         effective shares of `collected` differ - so 'parallel' stays
-         bit-identical to v2.307.
-      2. place secondary material against the region's OWN demand in value
+      2. place secondary material against the region's own demand in value
          order: reuse -> local recycling -> downcycled material arriving from
          other materials, each capped by the demand still unmet
       3. tradeable ('global') surplus is offered on a world pool and allocated
@@ -41,7 +24,7 @@ def ce_cascade(demand, eol, par, global_trade=True, drawdown=False, mode='parall
     """
     mats = list(demand)
     shape = demand[mats[0]].shape
-    # v2.310: rates may be (n_years,) - broadcast over regions - or already
+    # Rates may be (n_years,) - broadcast over regions - or already
     # (n_years, n_regions) when they are derived per region from the drivers.
     def col(v):
         a = np.asarray(v, dtype=float)
@@ -221,7 +204,7 @@ def ce_check_balance(f, par, atol=1.0):
 
 
 # ----------------------------------------------------------------------------
-# rates (TRIPI ce_driver_rates.cascade_parameters with fixed rates)
+# End-of-life rates
 # ----------------------------------------------------------------------------
 def ramp(years, start_year, end_year):
     """0 before start_year, 1 after end_year, linear in between."""

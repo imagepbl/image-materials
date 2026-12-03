@@ -1,33 +1,4 @@
-# -*- coding: utf-8 -*-
-"""Preprocessing of the infrastructure sector (TRIPI v2.321).
-
-:func:`get_preprocessing_data_infrastructure` reads the IMAGE scenario (passenger-km,
-tonne-km, GDP per capita, urban and rural population), the infrastructure data in
-``data/raw/infrastructure/standard_data`` and the circular-economy flags and data of the
-scenario, and returns the dictionary that
-:class:`~imagematerials.infrastructure.model.InfrastructureStocks` and
-:class:`~imagematerials.infrastructure.model.InfrastructureEndOfLife` consume.
-
-Circular-economy levers (``data/raw/circular_economy_scenarios/<scenario>/``):
-
-======================================  ===================================================
-flag (resource_efficiency_flags.toml)   data (circular_economy_data.toml)
-======================================  ===================================================
-always used                             ``[infrastructure.General]``: history anchoring,
-                                        material-flow smoothing, permanent aggregate share,
-                                        end-of-life collection, first year and ramp years
-``[infrastructure] FlagUrbanDensity``   ``[infrastructure.FlagUrbanDensity]``: denser cities
-``[infrastructure] FlagLifetimeExtension``  ``[infrastructure.FlagLifetimeExtension]``: longer
-                                        lifetimes (rail file, road and bridge Weibull class
-                                        shift, also existing stock)
-``[end_of_life] FlagLifetimeExtension``  ``[end_of_life.FlagLifetimeExtension.infrastructure
-                                        .eol_reuse_rate_2060]``: reuse targets
-``[end_of_life] FlagRecycling``          ``[end_of_life.FlagRecycling.infrastructure
-                                        .eol_recycling_rate_2060]``: high-grade recycling targets
-======================================  ===================================================
-
-Reuse and recycling follow the shared end-of-life flags, as for the other sectors.
-"""
+"""Prepare physical stocks, lifetimes and recovery rates from IMAGE and scenario data."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -212,7 +183,7 @@ def get_preprocessing_data_infrastructure(base_dir, climate_policy_config: dict,
 def _to_arrays(res, phys: PhysicalSettings) -> dict:
     """Convert the physical result to the arrays of the sector (IMAGE region codes)."""
     years = list(range(FIRST_YEAR_GRID, END_YEAR + 1))
-    order = list(res.image_order)                   # TRIPI region names in IMAGE region order
+    order = list(res.image_order)                   # Region names in IMAGE region order
     if len(order) != len(IMAGE_REGIONS):
         raise ValueError(f"expected {len(IMAGE_REGIONS)} IMAGE regions, got {len(order)}")
     code = dict(zip(order, IMAGE_REGIONS))

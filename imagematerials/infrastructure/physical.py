@@ -1,29 +1,4 @@
-# -*- coding: utf-8 -*-
-"""Physical transport-infrastructure stocks (TRIPI v2.321).
-
-Port of the physical part of ``infra_materials-v2.321-anchor.py`` (TRIPI, van Engelenburg
-et al.): from IMAGE drivers (passenger-km, tonne-km, GDP per capita, urban and rural
-population) and external data to the in-use stock of every infrastructure element per
-IMAGE region and year (km2 for roads and parking, km for bridges, tunnels and rail),
-plus the material intensities, lifetimes and permanent road-base aggregate that the
-stock model needs.
-
-The computation follows v2.321 step by step, including its rounding-sensitive details
-(binning of HDI and GDP, the 5-year smoothing of road areas, the obsolete-stock rules
-and the float32 interpolation of the rail material intensities), so that results can be
-checked against TRIPI to machine precision. Two v2.321 issues are fixed and marked
-``FIXED``: the doubled steel of roads and parking, and the permanent road-base aggregate
-stock (no false drops, no 1971 spike). Other places where v2.321 behaves in a way that
-may not be intended are kept as they are and marked ``NOTE(v2.321)``.
-
-Circular-economy levers enter through :class:`PhysicalSettings`:
-  * narrowing (density): another urban-area file (``urban_area_file``)
-  * slowing: rail lifetime file, road and bridge Weibull class shift, and the
-    extension of the lifetime of existing infrastructure, all ramped from
-    ``lifetime_ramp_start`` to ``lifetime_ramp_end``
-The history of a scenario can be anchored to the Baseline (:class:`HistoryAnchor`),
-as in v2.321, so that all levers start in 2025.
-"""
+"""Transport networks, lifetimes and material intensities by IMAGE region and year."""
 from __future__ import annotations
 
 import math
@@ -68,7 +43,7 @@ IMAGE_FILES = {
 
 @dataclass
 class PhysicalSettings:
-    """Settings of the physical model; the defaults are the Baseline of v2.321."""
+    """Settings of the physical model; defaults describe the baseline."""
 
     urban_area_file: str = 'urban-area.xlsx'
     slowing_rail: bool = False
@@ -86,7 +61,7 @@ class PhysicalSettings:
 
 
 class HistoryAnchor:
-    """Baseline-anchored history (v2.321 ``history_anchor``).
+    """Baseline-anchored history.
 
     In 'write' mode the series of every step that uses future data are stored. In
     'read' mode those series are replaced by the stored (Baseline) values for all years
@@ -144,7 +119,7 @@ class HistoryAnchor:
         return pd.Series(vals, index=out.index, name=out.name)
 
     def in_place(self, name, df, **kw):
-        """Anchor a DataFrame in place (as v2.321 does for frames referenced elsewhere)."""
+        """Anchor a DataFrame in place."""
         r = self(name, df, **kw)
         if r is not df:
             df.iloc[:, :] = r.values
@@ -189,7 +164,7 @@ def read_image_inputs(image_dir: Path, data_files: Optional[dict] = None) -> dic
 
 
 def hdi_file(data_dir: Path, scenario: str) -> Path:
-    """HDI file of the scenario, else of its SSP family, else the un-suffixed file (v2.307)."""
+    """HDI file of the scenario, else of its SSP family, else the un-suffixed file."""
     cands = [f'HDI-kedi-et-al-2024-{scenario}.xlsx']
     fam = re.match(r'(SSP\d)', scenario)
     if fam and fam.group(1) != scenario:
@@ -233,12 +208,10 @@ def read_static_inputs(data_dir: Path, scenario: str, settings: PhysicalSettings
 
 
 # --------------------------------------------------------------------------------------
-# helpers ported from v2.321
+# Stock and interpolation helpers
 # --------------------------------------------------------------------------------------
 def _sticky(df: pd.DataFrame, n_rows: Optional[int] = None, columns=None) -> pd.DataFrame:
-    """Decline prevention: a value below the previous year's is raised to it (v2.321 loop,
-    including its behaviour around NaN). ``n_rows``/``columns`` restrict the loop as in
-    v2.321, where high-speed rail is processed over the rows and columns of rail."""
+    """Prevent declines over the selected rows and columns."""
     out = df.copy()
     a = out.to_numpy(dtype=float, copy=True)
     n = a.shape[0] if n_rows is None else n_rows
@@ -252,7 +225,7 @@ def _sticky(df: pd.DataFrame, n_rows: Optional[int] = None, columns=None) -> pd.
 
 
 def _apply_obsolete_rule(series: pd.Series) -> pd.Series:
-    """Zero everything up to the last zero before the final non-zero block (v2.321)."""
+    """Zero everything up to the last zero before the final non-zero block."""
     processed = series.copy()
     n = len(series)
     last_start = -1
@@ -292,7 +265,7 @@ def _min_positive(cap: pd.DataFrame) -> pd.Series:
 
 
 def _bin_lookup(values: pd.DataFrame, table: pd.DataFrame, columns, bins, labels) -> dict:
-    """v2.321 lookup: values are binned with right-closed bins, the table rows with
+    """Values are binned with right-closed bins, the table rows with
     left-closed bins, and each value takes the FIRST table row in its bin."""
     tab_bins = pd.cut(table.index, bins=bins, labels=labels, right=False)
     ranges = values.apply(lambda col: pd.cut(col, bins=bins, labels=labels, right=True))
@@ -313,7 +286,7 @@ def _bin_lookup(values: pd.DataFrame, table: pd.DataFrame, columns, bins, labels
 
 
 def _stock_tail(df: pd.DataFrame, int_index: bool = True) -> pd.DataFrame:
-    """Historic tail: 0 in 1911, linear to the first modelled year (v2.321 stock_tail)."""
+    """Historic tail: 0 in 1911, linear to the first modelled year."""
     g = df.copy()
     if int_index:
         g.index = pd.Index(pd.to_numeric(g.index, errors='coerce').astype('Int64'))
@@ -332,7 +305,7 @@ def _dynamic_series(start, target, index, start_year=2025, end_year=2050) -> pd.
 
 def _interpolate_mi(df: pd.DataFrame) -> pd.DataFrame:
     """Per (region, key) linear interpolation over the years with limit_direction='both'
-    (v2.321 ``groupby(level=[1, 2]).apply(...)``; written out so it does not depend on
+    (``groupby(level=[1, 2]).apply(...)``; written out so it does not depend on
     the pandas version)."""
     arr = df.to_numpy(dtype=float, copy=True)
     years = df.index.get_level_values(0)
@@ -361,7 +334,7 @@ def _interpolate_mi(df: pd.DataFrame) -> pd.DataFrame:
 class PhysicalResult:
     """Everything the stock model needs, keyed by element name."""
 
-    regions: list                                       # region names, sorted (as in the TRIPI frames)
+    regions: list                                       # region names, sorted
     image_order: list = field(default_factory=list)     # the same names in IMAGE region order (1..26)
     stocks: dict = field(default_factory=dict)          # element -> DataFrame (1911..2100 x regions)
     obsolete_of: dict = field(default_factory=dict)     # active element -> obsolete element
@@ -373,7 +346,7 @@ class PhysicalResult:
 
 def build_physical(image: dict, static: dict, settings: PhysicalSettings,
                    anchor: Optional[HistoryAnchor] = None) -> PhysicalResult:
-    """Compute the physical stocks, lifetimes and material intensities (v2.321)."""
+    """Compute the physical stocks, lifetimes and material intensities."""
     A = anchor if anchor is not None else None
 
     def anc(name, obj, **kw):
@@ -570,7 +543,7 @@ def build_physical(image: dict, static: dict, settings: PhysicalSettings,
     adjusted_urban_road_area = adjusted_urban_road_area - obsolete_road_urban_area
 
     # ---------------------------------------------------------------- parking
-    # NOTE(v2.321): parking follows the regression road area per capita BEFORE the 2024
+    # parking follows the regression road area per capita BEFORE the 2024
     # calibration and the decline rule (no obsolete parking).
     rural_parking_cap = rural_road_cap.map(lambda x: 0.0137 * x - 0.000000008)
     urban_parking_cap = urban_road_cap.map(lambda x: 0.1143 * x - 0.000000002)
@@ -606,15 +579,15 @@ def build_physical(image: dict, static: dict, settings: PhysicalSettings,
         ext = pd.DataFrame(table).reindex(new_GDP).interpolate(method="linear")
         gbins = np.arange(0, top, 1000)
         glabels = [f"{round(gbins[i], 1)}-{round(gbins[i + 1] - 1000, 2)}" for i in range(len(gbins) - 1)]
-        # urban and rural paving ratchet on the high-water mark GDP per capita (v2.302),
-        # clipped to the last bin (v2.304)
+        # urban and rural paving ratchet on the high-water mark GDP per capita,
+        # clipped to the last bin
         gmax = gdp.cummax().clip(upper=gbins[-1])
         cols = [c for c in ext.columns if 'Paved' in c]
         paved_share[loc] = _bin_lookup(gmax, ext, cols, gbins, glabels)
 
     adj_area = {'urban': adjusted_urban_road_area, 'rural': adjusted_rural_road_area}
     obs_area = {'urban': obsolete_road_urban_area, 'rural': obsolete_road_rural_area}
-    road_frames = {}   # v2.321 names, in the order of its smoothing list
+    road_frames = {}
     order = []
     for kind in ('active', 'obsolete'):
         for loc, short in (('urban', 'u'), ('rural', 'r')):
@@ -638,7 +611,7 @@ def build_physical(image: dict, static: dict, settings: PhysicalSettings,
             A.in_place(f'roadarea_{k}', road_frames[name], fade=2)
 
     # ---------------------------------------------------------------- urban rail
-    # NOTE(v2.321): 2.718**x is used instead of exp(x)
+    # 2.718**x is used instead of exp(x)
     urban_rail_cap = 2.718 ** -2.048095 * (sorted_IMAGE_hdi ** 8.0777) / (sorted_urban_pop_density ** 0.5885)
     actual_urban_rail_2024 = data_2024.loc['urban_rail']
     urban_rail_adj = actual_urban_rail_2024 / (urban_rail_cap.loc[2024] * (sorted_urban_population_2024 * 1000000))
@@ -660,6 +633,8 @@ def build_physical(image: dict, static: dict, settings: PhysicalSettings,
     HST_share = (sorted_vkm_HST_rail_tot / sorted_vkm_rail_tot).fillna(0)
     rail_lengths_df = static['rail_lengths'].copy()
     rail_lengths_df.columns = rail_lengths_df.columns.astype(str)
+    # Preallocate annual columns to avoid fragmenting the DataFrame.
+    rail_lengths_df = rail_lengths_df.reindex(columns=[str(y) for y in range(1970, END_YEAR + 1)])
     backlog = pd.Series(0.0, index=rail_lengths_df.index)
     for year in range(2024, 2101):
         ys, ps = str(year), str(year - 1)
@@ -733,7 +708,7 @@ def build_physical(image: dict, static: dict, settings: PhysicalSettings,
             out.loc[pre.astype(int), region] = np.clip(anchor_val - slope * (anchor_year - pre), min_value, None)
         return out
 
-    # NOTE(v2.321): the slope of the high-speed-rail backcast is fitted on all years from
+    # the slope of the high-speed-rail backcast is fitted on all years from
     # 2010, including projections.
     HST_share_adj = backcast_linear(HST_share, 'Japan', 2010)
     HST_share_adj = backcast_linear(HST_share_adj, 'Western Europe', 2010, start_year=1980)
@@ -746,7 +721,7 @@ def build_physical(image: dict, static: dict, settings: PhysicalSettings,
     adjusted_rail_length = _sticky(rail_length)
     obsolete_rail_length = adjusted_rail_length - rail_length
     adjusted_HST_length = _sticky(HST_length, n_rows=len(rail_length), columns=list(rail_length.columns))
-    # NOTE(v2.321): the second pass of the obsolete rule covers every obsolete frame that
+    # the second pass of the obsolete rule covers every obsolete frame that
     # exists at this point: the road totals, all 64 road-type obsolete frames and rail.
     second_pass = dict(obs_tot)
     second_pass.update({n: road_frames[n] for n in order if '_obsolete_' in n})
@@ -896,7 +871,7 @@ def build_physical(image: dict, static: dict, settings: PhysicalSettings,
 
 def _road_material_intensity(static, road_frames, settings):
     """Road, parking, bridge and tunnel material intensities per cohort, region and
-    element key (v2.321 'MATERIALS-Intensity calculation'), and the permanent road-base
+    element key, and the permanent road-base
     aggregate per road key."""
     mat_int = static['mat_int']
     shares = {}
@@ -914,7 +889,7 @@ def _road_material_intensity(static, road_frames, settings):
                     continue
                 mapping[f'{short}_area_{pav}_{rt}'] = shares[f'm_{rt[:3]}_{loc}_{p3}']
 
-    # area x material share, per material (v2.321 multiply_area_with_material)
+    # area x material share, per material
     material_dict = {}
     for area_name, mdf in mapping.items():
         area_df = road_frames[area_name]
@@ -941,7 +916,7 @@ def _road_material_intensity(static, road_frames, settings):
             f = mi_row(rc, material)
             if f.empty:
                 continue
-            # NOTE(v2.321): multiplied by position (region columns of the intensity table)
+            # multiplied by position (region columns of the intensity table)
             result[material][key] = df.multiply(f.drop(columns='material').values, axis=1)
     factors = {'brick': 0.0381, 'stone': 0.2705, 'concrete': 0.6913}
     for key, df in material_dict.get('pavingstone', {}).items():
@@ -1005,14 +980,7 @@ def _road_material_intensity(static, road_frames, settings):
     permanent_aggregates = combined_mi['aggregate'] * share * 1000000
     combined_mi['aggregate'] = combined_mi['aggregate'] * (1 - share)
 
-    # Permanent road-base aggregate: road area x permanent intensity, never decreasing (the base
-    # stays when a road is upgraded or abandoned); its inflow is its increase. Two fixes relative
-    # to v2.321:
-    #  * where a road type has zero area its intensity is 0/0 = NaN. v2.321 then breaks the
-    #    ratchet and reports a stock of 0 without any outflow (and can miscount the inflow after
-    #    the gap). Such cells add no base here, so the stock keeps its earlier maximum.
-    #  * v2.321 books the whole 1971 stock as 1971 inflow. Here the stock gets the same historic
-    #    tail as every other stock (0 in 1911, linear to 1971), so 1971 has no spike.
+    # Road base stays in place after upgrades or abandonment. Zero area adds no base.
     permanent = {}
     present = set(permanent_aggregates.index.get_level_values(2))
     for key in mapping:
@@ -1035,8 +1003,7 @@ def _road_material_intensity(static, road_frames, settings):
     combined_mi_bt = pd.concat([combined_mi, static['materials_infra_bt']]).fillna(0)
     combined_mi_bt['bricks'] += combined_mi_bt['brick']
     combined_mi_bt = combined_mi_bt.drop(columns=['brick'])
-    # FIXED (vs v2.321): v2.321 adds 'metal' to 'steel' twice, doubling the steel of roads and
-    # parking; here it is added once.
+    # Count the metal fraction of paving as steel once.
     combined_mi_bt['steel'] = combined_mi_bt.get('steel', 0) + combined_mi_bt.get('metal', 0)
     combined_mi_bt = combined_mi_bt.drop(columns=['metal'])
     full_index = pd.MultiIndex.from_product(
@@ -1048,7 +1015,7 @@ def _road_material_intensity(static, road_frames, settings):
 
 
 def _rail_material_intensity(static) -> dict:
-    """Rail material intensity per cohort (v2.321: 1911 = 2000 values, linear 2000-2050,
+    """Rail material intensity per cohort (1911 = 2000 values, linear 2000-2050,
     in float32 precision)."""
     mi = static['materials_infra']
     idx = pd.IndexSlice

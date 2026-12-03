@@ -9,13 +9,10 @@ their values):
     base               SSP2                            base
     narrow_product     SSP2_narrow_product             narrow_product
     narrow_activity    SSP2_narrow_activity            narrow_activity
-    narrow             SSP2_narrow                     narrow_activity (*)
+    narrow             SSP2_narrow                     narrow
     slow               SSP2_slow                       slow
     close              SSP2_close                      close
     narrow_slow_close  SSP2_narrow_slow_close          full_ce
-
-(*) narrow_product has no infrastructure lever, so for infrastructure 'narrow' is the IMAGE
-narrowing run with the narrow_activity measures (denser cities).
 
 For infrastructure: denser cities ([infrastructure] FlagUrbanDensity), longer lifetimes, also
 of existing infrastructure ([infrastructure] FlagLifetimeExtension), more reuse
@@ -48,7 +45,7 @@ SCENARIOS = {   # name -> (IMAGE folder name(s), first existing is used; circula
     "base": (["SSP2"], "base"),
     "narrow_product": (["SSP2_narrow_product", "SSP2_narrow_prod"], "narrow_product"),
     "narrow_activity": (["SSP2_narrow_activity", "SSP2_narrow_act"], "narrow_activity"),
-    "narrow": (["SSP2_narrow"], "narrow_activity"),
+    "narrow": (["SSP2_narrow"], "narrow"),
     "slow": (["SSP2_slow"], "slow"),
     "close": (["SSP2_close"], "close"),
     "narrow_slow_close": (["SSP2_narrow_slow_close"], "full_ce"),
