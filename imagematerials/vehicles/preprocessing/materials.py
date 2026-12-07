@@ -101,18 +101,44 @@ def get_material_fractions(data_path):
 
 def get_material_intensities(data_path, circular_economy_config: dict,
                             resource_efficiency_flags: dict = None):
-    # Material intenisties in kg/vehicle
+    # Material intensities in kg/vehicle: road vehicles/air/rail/bicycle + ships (separate file)
     material_intensities: pd.DataFrame = pd.read_csv(
-            data_path.joinpath("material_intensities_all.csv"),
-            index_col=["Cohort", "Type"],
-        )
-    material_intensities_xr: xr.DataArray = (
-        material_intensities["value"]
-        .to_xarray()          # dims: (Type, Cohort)
+        data_path.joinpath("vehicles_material_intensities_long.csv")
     )
+    material_intensities_ships: pd.DataFrame = pd.read_csv(
+        data_path.joinpath("ships_material_intensities_long.csv")
+    )
+
+    # "cars" + "BEV" -> "cars - BEV"; no sub_technology -> just the technology
+    sub = material_intensities["sub_technology"].fillna("")
+    material_intensities["Type"] = material_intensities["technology"].where(
+        sub == "", material_intensities["technology"] + " - " + sub
+    )
+    sub = material_intensities_ships["sub_technology"].fillna("")
+    material_intensities_ships["Type"] = material_intensities_ships["technology"].where(
+        sub == "", material_intensities_ships["technology"] + " - " + sub
+    )
+
+    material_intensities = material_intensities.rename(columns={"Time": "Cohort"}).set_index(
+        ["Cohort", "Type", "material"]
+    )
+    material_intensities_ships = material_intensities_ships.rename(columns={"Time": "Cohort"}).set_index(
+        ["Cohort", "Type", "material"]
+    )
+
+    material_intensities_xr: xr.DataArray = material_intensities["value"].to_xarray()
     material_intensities_xr = prism.Q_(material_intensities_xr, "kg/count")
     material_intensities_xr = interpolate_xr(material_intensities_xr, FIRST_YEAR, END_YEAR)
-    
+
+    material_intensities_ships_xr: xr.DataArray = material_intensities_ships["value"].to_xarray()
+    material_intensities_ships_xr = prism.Q_(material_intensities_ships_xr, "kg/count")
+    material_intensities_ships_xr = interpolate_xr(material_intensities_ships_xr, FIRST_YEAR, END_YEAR)
+
+    # both are on the same yearly axis now, so merging along Type adds no NaN years
+    material_intensities_xr = xr.concat(
+        [material_intensities_xr, material_intensities_ships_xr], dim="Type"
+    )
+
     # Apply lightweighting if the flag is enabled
     if flag_enabled(resource_efficiency_flags, "vehicles", "FlagLightweighting"):
         print("Implementing FlagLightweighting for Vehicles (lightweighting) - MI")
@@ -132,8 +158,8 @@ def get_material_intensities(data_path, circular_economy_config: dict,
 
         combined_weight_change = {**non_road_weight_change_pc, **road_weight_change_pc}
 
-        material_intensities = apply_ce_measures_to_elc(
-            material_intensities,
+        material_intensities_xr = apply_ce_measures_to_elc(
+            material_intensities_xr,
             base_year           = base_year,
             target_year         = target_year,
             change              = combined_weight_change,
@@ -141,7 +167,7 @@ def get_material_intensities(data_path, circular_economy_config: dict,
             data_sector = "vehicles"
         )
 
-    return material_intensities
+    return material_intensities_xr
 
 def get_material_intensities_test(data_path, circular_economy_config: dict,
                             resource_efficiency_flags: dict = None):

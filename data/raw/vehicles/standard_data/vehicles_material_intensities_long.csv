@@ -1,335 +1,1234 @@
 Time,unit,Region,sector,technology,sub_technology,material,value,min,max
-2020,kg/count,World,vehicles,cars,ICE,steel,870.3369092426666,860,891.010727728
-2020,kg/count,World,vehicles,cars,ICE,aluminium,145.37830096666667,136.1349029,150
-2020,kg/count,World,vehicles,cars,ICE,copper,21.983064568333333,20,25.949193705000003
-2020,kg/count,World,vehicles,cars,ICE,plastics,175.44050216399998,175.44050216399998,175.44050216399998
-2020,kg/count,World,vehicles,cars,ICE,glass,37.44909241,37.44909241,37.44909241
-2020,kg/count,World,vehicles,cars,ICE,rubber,43.989013815999996,43.989013815999996,43.989013815999996
-2020,kg/count,World,vehicles,cars,ICE,lead,11.257242134,11.257242134,11.257242134
-2020,kg/count,World,vehicles,cars,ICE,cobalt,0.0332524,0.028,0.039
-2020,kg/count,World,vehicles,cars,ICE,neodymium,0.065,0.028,0.21
-2020,kg/count,World,vehicles,cars,ICE,lithium,0.005533333333333334,0.0014,0.01
-2020,kg/count,World,vehicles,cars,ICE,manganese,10.6,6,10.6
-2020,kg/count,World,vehicles,cars,ICE,platinum,0.0030181481481481474,0.0001,0.0081
-2020,kg/count,World,vehicles,cars,ICE,magnesium,6,3,9
-2020,kg/count,World,vehicles,cars,ICE,molybdenum,0.305,0.305,0.63
-2020,kg/count,World,vehicles,cars,ICE,niobium,0.128,0.063,0.128
-2020,kg/count,World,vehicles,cars,ICE,silver,0.012,0.012,0.03
-2020,kg/count,World,vehicles,cars,ICE,tantalum,0.007933333333333332,0.0058,0.011
-2020,kg/count,World,vehicles,cars,ICE,palladium,0.0042,0.0012,0.006
-2020,kg/count,World,vehicles,cars,ICE,dysprosium,0.007,0.00083,0.027
-2020,kg/count,World,vehicles,cars,ICE,praseodymium,0.00297,0.0008100000000000001,0.0056
-2020,kg/count,World,vehicles,cars,ICE,samarium,0.00053,0.00043,0.00073
-2020,kg/count,World,vehicles,cars,ICE,cerium,0.020999999999999998,0.00029,0.037
-2020,kg/count,World,vehicles,cars,ICE,gallium,0.0003533333333333334,8e-05,0.0005600000000000001
-2020,kg/count,World,vehicles,cars,ICE,indium,0.00019333333333333333,5e-05,0.00038
-2020,kg/count,World,vehicles,cars,ICE,yttrium,0.0001566666666666667,2e-05,0.00023
-2020,kg/count,World,vehicles,cars,ICE,lanthanum,0.0325,0,0.035
-2020,kg/count,World,vehicles,cars,ICE,erbium,0.00011999999999999999,0,0.00017999999999999998
-2020,kg/count,World,vehicles,cars,ICE,ytterbium,0.00010666666666666668,0,0.00016
-2020,kg/count,World,vehicles,cars,ICE,rhodium,0.4,0,0.8
-2020,kg/count,World,vehicles,cars,ICE,silicon,13.3,13.3,13.3
-2020,kg/count,World,vehicles,cars,HEV,steel,891.63082416,860,923.2616483200001
-2020,kg/count,World,vehicles,cars,HEV,aluminium,160.53121299999998,141.062426,180
-2020,kg/count,World,vehicles,cars,HEV,copper,27.44422385,26.888447700000004,28
-2020,kg/count,World,vehicles,cars,HEV,plastics,181.79072616,181.79072616,181.79072616
-2020,kg/count,World,vehicles,cars,HEV,glass,38.8045954,38.8045954,38.8045954
-2020,kg/count,World,vehicles,cars,HEV,wood,0,0,0
-2020,kg/count,World,vehicles,cars,HEV,rubber,45.581235039999996,45.581235039999996,45.581235039999996
-2020,kg/count,World,vehicles,cars,HEV,lead,11.664707960000001,11.664707960000001,11.664707960000001
-2020,kg/count,World,vehicles,cars,HEV,cobalt,0.034456,0.034456,0.034456
-2020,kg/count,World,vehicles,cars,HEV,neodymium,0.207,0.207,0.53188
-2020,kg/count,World,vehicles,cars,HEV,lithium,0.005533333333333334,0.0014,0.01
-2020,kg/count,World,vehicles,cars,HEV,manganese,10.8,10.8,10.8
-2020,kg/count,World,vehicles,cars,HEV,platinum,0.0030181481481481474,0.0001,0.0081
-2020,kg/count,World,vehicles,cars,HEV,magnesium,6.1,6.1,6.1
-2020,kg/count,World,vehicles,cars,HEV,molybdenum,0.305,0.305,0.305
-2020,kg/count,World,vehicles,cars,HEV,niobium,0.128,0.10914,0.128
-2020,kg/count,World,vehicles,cars,HEV,silver,0.013,0.013,0.013
-2020,kg/count,World,vehicles,cars,HEV,tantalum,0.01083,0.01083,0.01083
-2020,kg/count,World,vehicles,cars,HEV,palladium,0.0053,0.00181,0.0053
-2020,kg/count,World,vehicles,cars,HEV,dysprosium,0.095,0.095,0.12966
-2020,kg/count,World,vehicles,cars,HEV,praseodymium,0.00401,0.00401,0.00401
-2020,kg/count,World,vehicles,cars,HEV,samarium,0.0014,0.0014,0.0014
-2020,kg/count,World,vehicles,cars,HEV,cerium,0.03,0.00031,0.03
-2020,kg/count,World,vehicles,cars,HEV,gallium,0.00057,0.00057,0.00057
-2020,kg/count,World,vehicles,cars,HEV,indium,8e-05,8e-05,8e-05
-2020,kg/count,World,vehicles,cars,HEV,yttrium,0.00023,0.00023,0.00023
-2020,kg/count,World,vehicles,cars,HEV,lanthanum,0.029,0.006679999999999999,0.029
-2020,kg/count,World,vehicles,cars,HEV,erbium,0.00017999999999999998,0.00017999999999999998,0.00017999999999999998
-2020,kg/count,World,vehicles,cars,HEV,ytterbium,0.00016,0.00016,0.00016
-2020,kg/count,World,vehicles,cars,HEV,rhodium,0.63,0.63,0.63
-2020,kg/count,World,vehicles,cars,HEV,silicon,14.1,14.1,14.1
-2020,kg/count,World,vehicles,cars,PHEV,steel,838.2454389165,828.2896770349329,858.1569626796345
-2020,kg/count,World,vehicles,cars,PHEV,aluminium,218.637021439,204.7357101165187,225.58767710024063
-2020,kg/count,World,vehicles,cars,PHEV,copper,80.6097430685,73.33803966951774,95.15314986646452
-2020,kg/count,World,vehicles,cars,PHEV,plastics,173.64439765,173.64439765,173.64439765
-2020,kg/count,World,vehicles,cars,PHEV,glass,41.123685799,41.123685799,41.123685799
-2020,kg/count,World,vehicles,cars,PHEV,wood,12.734386203000001,12.734386203000001,12.734386203000001
-2020,kg/count,World,vehicles,cars,PHEV,rubber,40.255489873,40.255489873,40.255489873
-2020,kg/count,World,vehicles,cars,PHEV,lead,2.48767167,2.48767167,2.48767167
-2020,kg/count,World,vehicles,cars,PHEV,cobalt,0.030762,0.025902972417028547,0.03607914015228976
-2020,kg/count,World,vehicles,cars,PHEV,neodymium,0.24,0.10338461538461535,0.7753846153846152
-2020,kg/count,World,vehicles,cars,PHEV,lithium,0.005533333333333334,0.0014000000000000002,0.01
-2020,kg/count,World,vehicles,cars,PHEV,manganese,11,6.2264150943396235,11
-2020,kg/count,World,vehicles,cars,PHEV,platinum,0.0030181481481481474,0.0001,0.0081
-2020,kg/count,World,vehicles,cars,PHEV,magnesium,6.4,3.2,9.600000000000001
-2020,kg/count,World,vehicles,cars,PHEV,molybdenum,0.305,0.305,0.63
-2020,kg/count,World,vehicles,cars,PHEV,niobium,0.128,0.063,0.128
-2020,kg/count,World,vehicles,cars,PHEV,silver,0.015,0.015,0.03749999999999999
-2020,kg/count,World,vehicles,cars,PHEV,tantalum,0.01083,0.007917731092436976,0.015016386554621848
-2020,kg/count,World,vehicles,cars,PHEV,palladium,0.0054,0.0015428571428571427,0.007714285714285715
-2020,kg/count,World,vehicles,cars,PHEV,dysprosium,0.115,0.013635714285714279,0.44357142857142856
-2020,kg/count,World,vehicles,cars,PHEV,praseodymium,0.00401,0.0010936363636363635,0.00756094276094276
-2020,kg/count,World,vehicles,cars,PHEV,samarium,0.0014,0.0011358490566037737,0.0019283018867924527
-2020,kg/count,World,vehicles,cars,PHEV,cerium,0.03,0.0004142857142857108,0.05285714285714285
-2020,kg/count,World,vehicles,cars,PHEV,gallium,0.00057,0.00012905660377358485,0.0009033962264150942
-2020,kg/count,World,vehicles,cars,PHEV,indium,8e-05,2.068965517241379e-05,0.00015724137931034485
-2020,kg/count,World,vehicles,cars,PHEV,yttrium,0.00023,2.9361702127659553e-05,0.0003376595744680851
-2020,kg/count,World,vehicles,cars,PHEV,lanthanum,0.028,0,0.030153846153846156
-2020,kg/count,World,vehicles,cars,PHEV,erbium,0.00017999999999999998,0,0.00026999999999999995
-2020,kg/count,World,vehicles,cars,PHEV,ytterbium,0.00016,0,0.00024
-2020,kg/count,World,vehicles,cars,PHEV,rhodium,0.63,0,1.26
-2020,kg/count,World,vehicles,cars,PHEV,silicon,14.1,14.1,14.1
-2020,kg/count,World,vehicles,cars,BEV,steel,815.42830456,805.743539627449,834.7978344251022
-2020,kg/count,World,vehicles,cars,BEV,aluminium,267.17738896,250.18979903668557,275.67118392165713
-2020,kg/count,World,vehicles,cars,BEV,copper,88.50798583999999,80.52379190797265,104.4763737040547
-2020,kg/count,World,vehicles,cars,BEV,plastics,178.82629599999999,178.82629599999999,178.82629599999999
-2020,kg/count,World,vehicles,cars,BEV,glass,42.35089936,42.35089936,42.35089936
-2020,kg/count,World,vehicles,cars,BEV,wood,13.114405920000001,13.114405920000001,13.114405920000001
-2020,kg/count,World,vehicles,cars,BEV,rubber,41.456794720000005,41.456794720000005,41.456794720000005
-2020,kg/count,World,vehicles,cars,BEV,lead,2.5619088000000003,2.5619088000000003,2.5619088000000003
-2020,kg/count,World,vehicles,cars,BEV,cobalt,0.03168,0.026675969253347125,0.03715581431716207
-2020,kg/count,World,vehicles,cars,BEV,neodymium,0.23,0.09907692307692306,0.743076923076923
-2020,kg/count,World,vehicles,cars,BEV,lithium,0.005533333333333334,0.0014000000000000002,0.01
-2020,kg/count,World,vehicles,cars,BEV,manganese,9.2,5.2075471698113205,9.2
-2020,kg/count,World,vehicles,cars,BEV,magnesium,3.2,1.6,4.800000000000001
-2020,kg/count,World,vehicles,cars,BEV,molybdenum,0.305,0.305,0.63
-2020,kg/count,World,vehicles,cars,BEV,niobium,0.128,0.063,0.128
-2020,kg/count,World,vehicles,cars,BEV,silver,0.01775,0.01775,0.04437499999999999
-2020,kg/count,World,vehicles,cars,BEV,tantalum,0.01083,0.007917731092436976,0.015016386554621848
-2020,kg/count,World,vehicles,cars,BEV,palladium,0.0006,0.0001714285714285714,0.0008571428571428571
-2020,kg/count,World,vehicles,cars,BEV,dysprosium,0.10825,0.012835357142857134,0.4175357142857143
-2020,kg/count,World,vehicles,cars,BEV,praseodymium,0.09,0.024545454545454537,0.16969696969696968
-2020,kg/count,World,vehicles,cars,BEV,samarium,0.0014,0.0011358490566037737,0.0019283018867924527
-2020,kg/count,World,vehicles,cars,BEV,cerium,0,0,0
-2020,kg/count,World,vehicles,cars,BEV,gallium,0.00057,0.00012905660377358485,0.0009033962264150942
-2020,kg/count,World,vehicles,cars,BEV,indium,8e-05,2.068965517241379e-05,0.00015724137931034485
-2020,kg/count,World,vehicles,cars,BEV,yttrium,0.00023,2.9361702127659553e-05,0.0003376595744680851
-2020,kg/count,World,vehicles,cars,BEV,lanthanum,0.022,0,0.023692307692307693
-2020,kg/count,World,vehicles,cars,BEV,erbium,0.00017999999999999998,0,0.00026999999999999995
-2020,kg/count,World,vehicles,cars,BEV,ytterbium,0.00016,0,0.00024
-2020,kg/count,World,vehicles,cars,BEV,terbium,0.015,0.015,0.015
-2020,kg/count,World,vehicles,cars,BEV,silicon,14.1,14.1,14.1
-2020,kg/count,World,vehicles,cars,FCV,steel,523.239183152,517.0247208087269,535.6681078385463
-2020,kg/count,World,vehicles,cars,FCV,aluminium,289.80168215599997,271.37560143593623,299.01472251603184
-2020,kg/count,World,vehicles,cars,FCV,copper,15.712139870000001,14.294767520842734,18.54688456831454
-2020,kg/count,World,vehicles,cars,FCV,plastics,98.263221588,98.263221588,98.263221588
-2020,kg/count,World,vehicles,cars,FCV,glass,34.915865474,34.915865474,34.915865474
-2020,kg/count,World,vehicles,cars,FCV,rubber,49.879807488000004,49.879807488000004,49.879807488000004
-2020,kg/count,World,vehicles,cars,FCV,lead,2.493990142,2.493990142,2.493990142
-2020,kg/count,World,vehicles,cars,FCV,cobalt,0.030909199999999998,0.0260269213650744,0.036251783329925055
-2020,kg/count,World,vehicles,cars,FCV,neodymium,0.065,0.027999999999999997,0.21
-2020,kg/count,World,vehicles,cars,FCV,lithium,0.005533333333333334,0.0014000000000000002,0.01
-2020,kg/count,World,vehicles,cars,FCV,manganese,10.6,6,10.6
-2020,kg/count,World,vehicles,cars,FCV,magnesium,6,3,9
-2020,kg/count,World,vehicles,cars,FCV,molybdenum,0.305,0.305,0.63
-2020,kg/count,World,vehicles,cars,FCV,niobium,0.128,0.063,0.128
-2020,kg/count,World,vehicles,cars,FCV,silver,0.012,0.012,0.03
-2020,kg/count,World,vehicles,cars,FCV,tantalum,0.007933333333333332,0.0058,0.011
-2020,kg/count,World,vehicles,cars,FCV,palladium,0.0042,0.0011999999999999997,0.006
-2020,kg/count,World,vehicles,cars,FCV,dysprosium,0.007,0.00083,0.027
-2020,kg/count,World,vehicles,cars,FCV,praseodymium,0.00297,0.00081,0.0056
-2020,kg/count,World,vehicles,cars,FCV,samarium,0.00053,0.00043,0.00073
-2020,kg/count,World,vehicles,cars,FCV,cerium,0.020999999999999998,0.0002899999999999986,0.037
-2020,kg/count,World,vehicles,cars,FCV,gallium,0.0003533333333333334,7.999999999999999e-05,0.0005600000000000001
-2020,kg/count,World,vehicles,cars,FCV,indium,0.00019333333333333333,4.9999999999999996e-05,0.00038
-2020,kg/count,World,vehicles,cars,FCV,yttrium,0.0001566666666666667,1.9999999999999998e-05,0.00023
-2020,kg/count,World,vehicles,cars,FCV,lanthanum,0.0325,0,0.035
-2020,kg/count,World,vehicles,cars,FCV,erbium,0.00011999999999999999,0,0.00017999999999999998
-2020,kg/count,World,vehicles,cars,FCV,ytterbium,0.00010666666666666668,0,0.00016
-2020,kg/count,World,vehicles,cars,FCV,rhodium,0.4,0,0.8
-2020,kg/count,World,vehicles,cars,FCV,silicon,13.3,13.3,13.3
-2020,kg/count,World,vehicles,LCV,ICE,steel,1133.568,1120.1047199621728,1160.4945600756548
-2020,kg/count,World,vehicles,LCV,ICE,aluminium,105.408,98.70598121911878,108.7590093904406
-2020,kg/count,World,vehicles,LCV,ICE,copper,17.28,15.721192963142991,20.397614073714024
-2020,kg/count,World,vehicles,LCV,ICE,plastics,186.624,186.624,186.624
-2020,kg/count,World,vehicles,LCV,ICE,glass,10.368,10.368,10.368
-2020,kg/count,World,vehicles,LCV,ICE,rubber,51.839999999999996,51.839999999999996,51.839999999999996
-2020,kg/count,World,vehicles,LCV,HEV,steel,1133.568,1120.1047199621728,1160.4945600756548
-2020,kg/count,World,vehicles,LCV,HEV,aluminium,105.408,98.70598121911878,108.7590093904406
-2020,kg/count,World,vehicles,LCV,HEV,copper,17.28,15.721192963142991,20.397614073714024
-2020,kg/count,World,vehicles,LCV,HEV,plastics,186.624,186.624,186.624
-2020,kg/count,World,vehicles,LCV,HEV,glass,10.368,10.368,10.368
-2020,kg/count,World,vehicles,LCV,HEV,rubber,51.839999999999996,51.839999999999996,51.839999999999996
-2020,kg/count,World,vehicles,LCV,PHEV,steel,1133.568,1120.1047199621728,1160.4945600756548
-2020,kg/count,World,vehicles,LCV,PHEV,aluminium,105.408,98.70598121911878,108.7590093904406
-2020,kg/count,World,vehicles,LCV,PHEV,copper,17.28,15.721192963142991,20.397614073714024
-2020,kg/count,World,vehicles,LCV,PHEV,plastics,186.624,186.624,186.624
-2020,kg/count,World,vehicles,LCV,PHEV,glass,10.368,10.368,10.368
-2020,kg/count,World,vehicles,LCV,PHEV,rubber,51.839999999999996,51.839999999999996,51.839999999999996
-2020,kg/count,World,vehicles,LCV,BEV,steel,1133.568,1120.1047199621728,1160.4945600756548
-2020,kg/count,World,vehicles,LCV,BEV,aluminium,105.408,98.70598121911878,108.7590093904406
-2020,kg/count,World,vehicles,LCV,BEV,copper,17.28,15.721192963142991,20.397614073714024
-2020,kg/count,World,vehicles,LCV,BEV,plastics,186.624,186.624,186.624
-2020,kg/count,World,vehicles,LCV,BEV,glass,10.368,10.368,10.368
-2020,kg/count,World,vehicles,LCV,BEV,rubber,51.839999999999996,51.839999999999996,51.839999999999996
-2020,kg/count,World,vehicles,LCV,FCV,steel,1133.568,1120.1047199621728,1160.4945600756548
-2020,kg/count,World,vehicles,LCV,FCV,aluminium,105.408,98.70598121911878,108.7590093904406
-2020,kg/count,World,vehicles,LCV,FCV,copper,17.28,15.721192963142991,20.397614073714024
-2020,kg/count,World,vehicles,LCV,FCV,plastics,186.624,186.624,186.624
-2020,kg/count,World,vehicles,LCV,FCV,glass,10.368,10.368,10.368
-2020,kg/count,World,vehicles,LCV,FCV,rubber,51.839999999999996,51.839999999999996,51.839999999999996
-2020,kg/count,World,vehicles,MFT,ICE,steel,5283.018,5220.272094347333,5408.509811305335
-2020,kg/count,World,vehicles,MFT,ICE,aluminium,74.06099999999999,69.35207645595358,76.41546177202319
-2020,kg/count,World,vehicles,MFT,ICE,copper,24.687,22.460016821823555,29.140966356352898
-2020,kg/count,World,vehicles,MFT,ICE,plastics,1612.884,1612.884,1612.884
-2020,kg/count,World,vehicles,MFT,ICE,glass,57.603,57.603,57.603
-2020,kg/count,World,vehicles,MFT,ICE,rubber,893.032,893.032,893.032
-2020,kg/count,World,vehicles,MFT,ICE,lead,0,0,0
-2020,kg/count,World,vehicles,MFT,HEV,steel,5283.018,5220.272094347333,5408.509811305335
-2020,kg/count,World,vehicles,MFT,HEV,aluminium,74.06099999999999,69.35207645595358,76.41546177202319
-2020,kg/count,World,vehicles,MFT,HEV,copper,24.687,22.460016821823555,29.140966356352898
-2020,kg/count,World,vehicles,MFT,HEV,plastics,1612.884,1612.884,1612.884
-2020,kg/count,World,vehicles,MFT,HEV,glass,111.629,111.629,111.629
-2020,kg/count,World,vehicles,MFT,HEV,rubber,893.032,893.032,893.032
-2020,kg/count,World,vehicles,MFT,HEV,lead,0,0,0
-2020,kg/count,World,vehicles,MFT,PHEV,steel,5283.018,5220.272094347333,5408.509811305335
-2020,kg/count,World,vehicles,MFT,PHEV,aluminium,74.06099999999999,69.35207645595358,76.41546177202319
-2020,kg/count,World,vehicles,MFT,PHEV,copper,24.687,22.460016821823555,29.140966356352898
-2020,kg/count,World,vehicles,MFT,PHEV,plastics,3125.612,3125.612,3125.612
-2020,kg/count,World,vehicles,MFT,PHEV,glass,111.629,111.629,111.629
-2020,kg/count,World,vehicles,MFT,PHEV,rubber,893.032,893.032,893.032
-2020,kg/count,World,vehicles,MFT,PHEV,lead,0,0,0
-2020,kg/count,World,vehicles,MFT,BEV,steel,5283.018,5220.272094347333,5408.509811305335
-2020,kg/count,World,vehicles,MFT,BEV,aluminium,74.06099999999999,69.35207645595358,76.41546177202319
-2020,kg/count,World,vehicles,MFT,BEV,copper,47.841,43.52532364292383,56.47235271415234
-2020,kg/count,World,vehicles,MFT,BEV,plastics,3125.612,3125.612,3125.612
-2020,kg/count,World,vehicles,MFT,BEV,glass,111.629,111.629,111.629
-2020,kg/count,World,vehicles,MFT,BEV,rubber,410.144,410.144,410.144
-2020,kg/count,World,vehicles,MFT,BEV,lead,0,0,0
-2020,kg/count,World,vehicles,MFT,FCV,steel,5283.018,5220.272094347333,5408.509811305335
-2020,kg/count,World,vehicles,MFT,FCV,aluminium,143.523,134.39756510427657,148.0857174478617
-2020,kg/count,World,vehicles,MFT,FCV,copper,47.841,43.52532364292383,56.47235271415234
-2020,kg/count,World,vehicles,MFT,FCV,plastics,3125.612,3125.612,3125.612
-2020,kg/count,World,vehicles,MFT,FCV,glass,111.629,111.629,111.629
-2020,kg/count,World,vehicles,MFT,FCV,rubber,410.144,410.144,410.144
-2020,kg/count,World,vehicles,MFT,FCV,lead,0,0,0
-2020,kg/count,World,vehicles,HFT,ICE,steel,11784.833,11644.865651876176,12064.767696247654
-2020,kg/count,World,vehicles,HFT,ICE,aluminium,574.092,537.5902604171063,592.3428697914468
-2020,kg/count,World,vehicles,HFT,ICE,copper,79.735,72.54220607153972,94.12058785692057
-2020,kg/count,World,vehicles,HFT,ICE,plastics,893.032,893.032,893.032
-2020,kg/count,World,vehicles,HFT,ICE,glass,47.841,47.841,47.841
-2020,kg/count,World,vehicles,HFT,ICE,rubber,424.79200000000003,424.79200000000003,424.79200000000003
-2020,kg/count,World,vehicles,HFT,ICE,lead,0,0,0
-2020,kg/count,World,vehicles,HFT,HEV,steel,11784.833,11644.865651876176,12064.767696247654
-2020,kg/count,World,vehicles,HFT,HEV,aluminium,574.092,537.5902604171063,592.3428697914468
-2020,kg/count,World,vehicles,HFT,HEV,copper,79.735,72.54220607153972,94.12058785692057
-2020,kg/count,World,vehicles,HFT,HEV,plastics,893.032,893.032,893.032
-2020,kg/count,World,vehicles,HFT,HEV,glass,21.972,21.972,21.972
-2020,kg/count,World,vehicles,HFT,HEV,rubber,424.79200000000003,424.79200000000003,424.79200000000003
-2020,kg/count,World,vehicles,HFT,HEV,lead,0,0,0
-2020,kg/count,World,vehicles,HFT,PHEV,steel,11784.833,11644.865651876176,12064.767696247654
-2020,kg/count,World,vehicles,HFT,PHEV,aluminium,574.092,537.5902604171063,592.3428697914468
-2020,kg/count,World,vehicles,HFT,PHEV,copper,79.735,72.54220607153972,94.12058785692057
-2020,kg/count,World,vehicles,HFT,PHEV,plastics,410.144,410.144,410.144
-2020,kg/count,World,vehicles,HFT,PHEV,glass,21.972,21.972,21.972
-2020,kg/count,World,vehicles,HFT,PHEV,rubber,424.79200000000003,424.79200000000003,424.79200000000003
-2020,kg/count,World,vehicles,HFT,PHEV,lead,0,0,0
-2020,kg/count,World,vehicles,HFT,BEV,steel,11784.833,11644.865651876176,12064.767696247654
-2020,kg/count,World,vehicles,HFT,BEV,aluminium,574.092,537.5902604171063,592.3428697914468
-2020,kg/count,World,vehicles,HFT,BEV,copper,36.62,33.316555920734736,43.22688815853052
-2020,kg/count,World,vehicles,HFT,BEV,plastics,410.144,410.144,410.144
-2020,kg/count,World,vehicles,HFT,BEV,glass,21.972,21.972,21.972
-2020,kg/count,World,vehicles,HFT,BEV,rubber,861.59,861.59,861.59
-2020,kg/count,World,vehicles,HFT,BEV,lead,0,0,0
-2020,kg/count,World,vehicles,HFT,FCV,steel,11784.833,11644.865651876176,12064.767696247654
-2020,kg/count,World,vehicles,HFT,FCV,aluminium,263.664,246.8997972844351,272.0461013577824
-2020,kg/count,World,vehicles,HFT,FCV,copper,36.62,33.316555920734736,43.22688815853052
-2020,kg/count,World,vehicles,HFT,FCV,plastics,410.144,410.144,410.144
-2020,kg/count,World,vehicles,HFT,FCV,glass,21.972,21.972,21.972
-2020,kg/count,World,vehicles,HFT,FCV,rubber,861.59,861.59,861.59
-2020,kg/count,World,vehicles,HFT,FCV,lead,0,0,0
-2020,kg/count,World,vehicles,midi_bus,ICE,steel,2334.1587999999997,2306.4362164609806,2389.6039670780387
-2020,kg/count,World,vehicles,midi_bus,ICE,aluminium,2674.7248,2504.661276896547,2759.756561551726
-2020,kg/count,World,vehicles,midi_bus,ICE,copper,18.31,16.658277960367368,21.61344407926526
-2020,kg/count,World,vehicles,midi_bus,ICE,plastics,1092.0084000000002,1092.0084000000002,1092.0084000000002
-2020,kg/count,World,vehicles,midi_bus,ICE,glass,333.9744,333.9744,333.9744
-2020,kg/count,World,vehicles,midi_bus,ICE,rubber,389.201,389.201,389.201
-2020,kg/count,World,vehicles,midi_bus,ICE,lead,0,0,0
-2020,kg/count,World,vehicles,midi_bus,HEV,steel,2334.1587999999997,2306.4362164609806,2389.6039670780387
-2020,kg/count,World,vehicles,midi_bus,HEV,aluminium,2674.7248,2504.661276896547,2759.756561551726
-2020,kg/count,World,vehicles,midi_bus,HEV,copper,18.31,16.658277960367368,21.61344407926526
-2020,kg/count,World,vehicles,midi_bus,HEV,plastics,1092.0084000000002,1092.0084000000002,1092.0084000000002
-2020,kg/count,World,vehicles,midi_bus,HEV,glass,677.388,677.388,677.388
-2020,kg/count,World,vehicles,midi_bus,HEV,rubber,389.201,389.201,389.201
-2020,kg/count,World,vehicles,midi_bus,HEV,lead,0,0,0
-2020,kg/count,World,vehicles,midi_bus,PHEV,steel,2334.1587999999997,2306.4362164609806,2389.6039670780387
-2020,kg/count,World,vehicles,midi_bus,PHEV,aluminium,2674.7248,2504.661276896547,2759.756561551726
-2020,kg/count,World,vehicles,midi_bus,PHEV,copper,18.31,16.658277960367368,21.61344407926526
-2020,kg/count,World,vehicles,midi_bus,PHEV,plastics,2214.8805,2214.8805,2214.8805
-2020,kg/count,World,vehicles,midi_bus,PHEV,glass,677.388,677.388,677.388
-2020,kg/count,World,vehicles,midi_bus,PHEV,rubber,389.201,389.201,389.201
-2020,kg/count,World,vehicles,midi_bus,PHEV,lead,0,0,0
-2020,kg/count,World,vehicles,midi_bus,BEV,steel,2334.1587999999997,2306.4362164609806,2389.6039670780387
-2020,kg/count,World,vehicles,midi_bus,BEV,aluminium,2674.7248,2504.661276896547,2759.756561551726
-2020,kg/count,World,vehicles,midi_bus,BEV,copper,37.1375,33.78737289749554,43.83775420500894
-2020,kg/count,World,vehicles,midi_bus,BEV,plastics,2214.8805,2214.8805,2214.8805
-2020,kg/count,World,vehicles,midi_bus,BEV,glass,677.388,677.388,677.388
-2020,kg/count,World,vehicles,midi_bus,BEV,rubber,389.201,389.201,389.201
-2020,kg/count,World,vehicles,midi_bus,BEV,lead,0,0,0
-2020,kg/count,World,vehicles,midi_bus,FCV,steel,2334.1587999999997,2306.4362164609806,2389.6039670780387
-2020,kg/count,World,vehicles,midi_bus,FCV,aluminium,5425.046,5080.112406922202,5597.512796538898
-2020,kg/count,World,vehicles,midi_bus,FCV,copper,37.1375,33.78737289749554,43.83775420500894
-2020,kg/count,World,vehicles,midi_bus,FCV,plastics,2214.8805,2214.8805,2214.8805
-2020,kg/count,World,vehicles,midi_bus,FCV,glass,677.388,677.388,677.388
-2020,kg/count,World,vehicles,midi_bus,FCV,rubber,0.45064,0.45064,0.45064
-2020,kg/count,World,vehicles,midi_bus,FCV,lead,0,0,0
-2020,kg/count,World,vehicles,reg_bus,ICE,steel,8220.757,8123.119845798462,8416.031308403077
-2020,kg/count,World,vehicles,reg_bus,ICE,aluminium,2819.479,2640.2117602240796,2909.1126198879597
-2020,kg/count,World,vehicles,reg_bus,ICE,copper,37.1375,33.78737289749554,43.83775420500894
-2020,kg/count,World,vehicles,reg_bus,ICE,plastics,1301.298,1301.298,1301.298
-2020,kg/count,World,vehicles,reg_bus,ICE,glass,332.752,332.752,332.752
-2020,kg/count,World,vehicles,reg_bus,ICE,rubber,430.795,430.795,430.795
-2020,kg/count,World,vehicles,reg_bus,ICE,lead,0,0,0
-2020,kg/count,World,vehicles,reg_bus,HEV,steel,8220.757,8123.119845798462,8416.031308403077
-2020,kg/count,World,vehicles,reg_bus,HEV,aluminium,2819.479,2640.2117602240796,2909.1126198879597
-2020,kg/count,World,vehicles,reg_bus,HEV,copper,37.1375,33.78737289749554,43.83775420500894
-2020,kg/count,World,vehicles,reg_bus,HEV,plastics,1301.298,1301.298,1301.298
-2020,kg/count,World,vehicles,reg_bus,HEV,glass,332.752,332.752,332.752
-2020,kg/count,World,vehicles,reg_bus,HEV,rubber,430.795,430.795,430.795
-2020,kg/count,World,vehicles,reg_bus,HEV,lead,0,0,0
-2020,kg/count,World,vehicles,reg_bus,PHEV,steel,8220.757,8123.119845798462,8416.031308403077
-2020,kg/count,World,vehicles,reg_bus,PHEV,aluminium,2819.479,2640.2117602240796,2909.1126198879597
-2020,kg/count,World,vehicles,reg_bus,PHEV,copper,37.1375,33.78737289749554,43.83775420500894
-2020,kg/count,World,vehicles,reg_bus,PHEV,plastics,1301.298,1301.298,1301.298
-2020,kg/count,World,vehicles,reg_bus,PHEV,glass,332.752,332.752,332.752
-2020,kg/count,World,vehicles,reg_bus,PHEV,rubber,430.795,430.795,430.795
-2020,kg/count,World,vehicles,reg_bus,PHEV,lead,0,0,0
-2020,kg/count,World,vehicles,reg_bus,BEV,steel,8220.757,8123.119845798462,8416.031308403077
-2020,kg/count,World,vehicles,reg_bus,BEV,aluminium,2819.479,2640.2117602240796,2909.1126198879597
-2020,kg/count,World,vehicles,reg_bus,BEV,copper,37.1375,33.78737289749554,43.83775420500894
-2020,kg/count,World,vehicles,reg_bus,BEV,plastics,1301.298,1301.298,1301.298
-2020,kg/count,World,vehicles,reg_bus,BEV,glass,332.752,332.752,332.752
-2020,kg/count,World,vehicles,reg_bus,BEV,rubber,430.795,430.795,430.795
-2020,kg/count,World,vehicles,reg_bus,BEV,lead,0,0,0
-2020,kg/count,World,vehicles,reg_bus,FCV,steel,8220.757,8123.119845798462,8416.031308403077
-2020,kg/count,World,vehicles,reg_bus,FCV,aluminium,2819.479,2640.2117602240796,2909.1126198879597
-2020,kg/count,World,vehicles,reg_bus,FCV,copper,37.1375,33.78737289749554,43.83775420500894
-2020,kg/count,World,vehicles,reg_bus,FCV,plastics,1301.298,1301.298,1301.298
-2020,kg/count,World,vehicles,reg_bus,FCV,glass,332.752,332.752,332.752
-2020,kg/count,World,vehicles,reg_bus,FCV,rubber,430.795,430.795,430.795
-2020,kg/count,World,vehicles,reg_bus,FCV,lead,0,0,0
-2020,kg/count,World,vehicles,reg_bus,Trolley,steel,8220.757,8123.119845798462,8416.031308403077
-2020,kg/count,World,vehicles,reg_bus,Trolley,aluminium,2819.479,2640.2117602240796,2909.1126198879597
-2020,kg/count,World,vehicles,reg_bus,Trolley,copper,37.1375,33.78737289749554,43.83775420500894
-2020,kg/count,World,vehicles,reg_bus,Trolley,plastics,1301.298,1301.298,1301.298
-2020,kg/count,World,vehicles,reg_bus,Trolley,glass,332.752,332.752,332.752
-2020,kg/count,World,vehicles,reg_bus,Trolley,rubber,430.795,430.795,430.795
-2020,kg/count,World,vehicles,reg_bus,Trolley,lead,0,0,0
-2020,kg/count,World,vehicles,bicycle,,steel,0.26,0.26,0.26
-2020,kg/count,World,vehicles,bicycle,,aluminium,0,0,0
-2020,kg/count,World,vehicles,bicycle,,copper,0,0,0
-2020,kg/count,World,vehicles,bicycle,,glass,0,0,0
-2020,kg/count,World,vehicles,bicycle,,wood,0,0,0
-2020,kg/count,World,vehicles,bicycle,,lead,0,0,0
+2020,kg/count,World,vehicles,Cars,ICE,aluminium,152.133725725,136.1349029,172.4
+2020,kg/count,World,vehicles,Cars,ICE,cerium,0.020999999999999998,0.00029,0.037
+2020,kg/count,World,vehicles,Cars,ICE,chromium,9.91,,
+2020,kg/count,World,vehicles,Cars,ICE,cobalt,0.0332524,0.028,0.039
+2020,kg/count,World,vehicles,Cars,ICE,copper,20.46229842625,20,25.949193705000003
+2020,kg/count,World,vehicles,Cars,ICE,dysprosium,0.007,0.00083,0.027
+2020,kg/count,World,vehicles,Cars,ICE,erbium,0.00011999999999999999,0,0.00017999999999999998
+2020,kg/count,World,vehicles,Cars,ICE,europium,0.00011999999999999999,,
+2020,kg/count,World,vehicles,Cars,ICE,gallium,0.0003533333333333334,8e-05,0.0005600000000000001
+2020,kg/count,World,vehicles,Cars,ICE,germanium,5e-05,,
+2020,kg/count,World,vehicles,Cars,ICE,glass,37.44909241,37.44909241,37.44909241
+2020,kg/count,World,vehicles,Cars,ICE,gold,0.0015,,
+2020,kg/count,World,vehicles,Cars,ICE,indium,0.00019333333333333333,5e-05,0.00038
+2020,kg/count,World,vehicles,Cars,ICE,iron,113.4,,
+2020,kg/count,World,vehicles,Cars,ICE,lanthanum,0.0325,0,0.035
+2020,kg/count,World,vehicles,Cars,ICE,lead,11.257242134,11.257242134,11.257242134
+2020,kg/count,World,vehicles,Cars,ICE,lithium,0.005533333333333334,0.0014,0.01
+2020,kg/count,World,vehicles,Cars,ICE,magnesium,6,3,9
+2020,kg/count,World,vehicles,Cars,ICE,manganese,10.6,6,10.6
+2020,kg/count,World,vehicles,Cars,ICE,molybdenum,0.305,0.305,0.63
+2020,kg/count,World,vehicles,Cars,ICE,neodymium,0.065,0.028,0.21
+2020,kg/count,World,vehicles,Cars,ICE,niobium,0.128,0.063,0.128
+2020,kg/count,World,vehicles,Cars,ICE,palladium,0.0042,0.0012,0.006
+2020,kg/count,World,vehicles,Cars,ICE,plastics,196.01350072133334,140.6,272
+2020,kg/count,World,vehicles,Cars,ICE,platinum,0.0030181481481481474,0.0001,0.0081
+2020,kg/count,World,vehicles,Cars,ICE,praseodymium,0.00297,0.0008100000000000001,0.0056
+2020,kg/count,World,vehicles,Cars,ICE,rhodium,0.4,0,0.8
+2020,kg/count,World,vehicles,Cars,ICE,rubber,43.989013815999996,43.989013815999996,43.989013815999996
+2020,kg/count,World,vehicles,Cars,ICE,samarium,0.00053,0.00043,0.00073
+2020,kg/count,World,vehicles,Cars,ICE,silicon,13.3,13.3,13.3
+2020,kg/count,World,vehicles,Cars,ICE,silver,0.012,0.012,0.03
+2020,kg/count,World,vehicles,Cars,ICE,steel,860.252681932,830,891.010727728
+2020,kg/count,World,vehicles,Cars,ICE,tantalum,0.007933333333333332,0.0058,0.011
+2020,kg/count,World,vehicles,Cars,ICE,vanadium,0.79,0.79,0.79
+2020,kg/count,World,vehicles,Cars,ICE,ytterbium,0.00010666666666666668,0,0.00016
+2020,kg/count,World,vehicles,Cars,ICE,yttrium,0.0001566666666666667,2e-05,0.00023
+2020,kg/count,World,vehicles,Cars,ICE,zinc,10.5,,
+2020,kg/count,World,vehicles,Cars,ICE,fluids and lubricants,68,,
+2020,kg/count,World,vehicles,Cars,ICE,textiles,36.3,0.06554026670141387,
+2020,kg/count,World,vehicles,Cars,HEV,aluminium,160.53121299999998,141.062426,180
+2020,kg/count,World,vehicles,Cars,HEV,cerium,0.03,0.00031,0.03
+2020,kg/count,World,vehicles,Cars,HEV,chromium,9.91,,
+2020,kg/count,World,vehicles,Cars,HEV,cobalt,0.034456,0.034456,0.034456
+2020,kg/count,World,vehicles,Cars,HEV,copper,27.44422385,26.888447700000004,28
+2020,kg/count,World,vehicles,Cars,HEV,dysprosium,0.095,0.095,0.12966
+2020,kg/count,World,vehicles,Cars,HEV,erbium,0.00017999999999999998,0.00017999999999999998,0.00017999999999999998
+2020,kg/count,World,vehicles,Cars,HEV,europium,0.00011999999999999999,,
+2020,kg/count,World,vehicles,Cars,HEV,gallium,0.00057,0.00057,0.00057
+2020,kg/count,World,vehicles,Cars,HEV,germanium,5e-05,,
+2020,kg/count,World,vehicles,Cars,HEV,glass,38.8045954,38.8045954,38.8045954
+2020,kg/count,World,vehicles,Cars,HEV,gold,0.0015,,
+2020,kg/count,World,vehicles,Cars,HEV,indium,8e-05,8e-05,8e-05
+2020,kg/count,World,vehicles,Cars,HEV,iron,113.4,,
+2020,kg/count,World,vehicles,Cars,HEV,lanthanum,0.029,0.006679999999999999,0.029
+2020,kg/count,World,vehicles,Cars,HEV,lead,11.664707960000001,11.664707960000001,11.664707960000001
+2020,kg/count,World,vehicles,Cars,HEV,lithium,0.005533333333333334,0.0014,0.01
+2020,kg/count,World,vehicles,Cars,HEV,magnesium,6.1,6.1,6.1
+2020,kg/count,World,vehicles,Cars,HEV,manganese,10.8,10.8,10.8
+2020,kg/count,World,vehicles,Cars,HEV,molybdenum,0.305,0.305,0.305
+2020,kg/count,World,vehicles,Cars,HEV,neodymium,0.207,0.207,0.53188
+2020,kg/count,World,vehicles,Cars,HEV,niobium,0.128,0.10914,0.128
+2020,kg/count,World,vehicles,Cars,HEV,palladium,0.0053,0.00181,0.0053
+2020,kg/count,World,vehicles,Cars,HEV,plastics,198.13024205333332,140.6,272
+2020,kg/count,World,vehicles,Cars,HEV,platinum,0.0030181481481481474,0.0001,0.0081
+2020,kg/count,World,vehicles,Cars,HEV,praseodymium,0.00401,0.00401,0.00401
+2020,kg/count,World,vehicles,Cars,HEV,rhodium,0.63,0.63,0.63
+2020,kg/count,World,vehicles,Cars,HEV,rubber,45.581235039999996,45.581235039999996,45.581235039999996
+2020,kg/count,World,vehicles,Cars,HEV,samarium,0.0014,0.0014,0.0014
+2020,kg/count,World,vehicles,Cars,HEV,silicon,14.1,14.1,14.1
+2020,kg/count,World,vehicles,Cars,HEV,silver,0.013,0.013,0.013
+2020,kg/count,World,vehicles,Cars,HEV,steel,891.63082416,860,923.2616483200001
+2020,kg/count,World,vehicles,Cars,HEV,tantalum,0.01083,0.01083,0.01083
+2020,kg/count,World,vehicles,Cars,HEV,vanadium,0.79,0.79,0.79
+2020,kg/count,World,vehicles,Cars,HEV,ytterbium,0.00016,0.00016,0.00016
+2020,kg/count,World,vehicles,Cars,HEV,yttrium,0.00023,0.00023,0.00023
+2020,kg/count,World,vehicles,Cars,HEV,zinc,10.5,,
+2020,kg/count,World,vehicles,Cars,HEV,fluids and lubricants,68,,
+2020,kg/count,World,vehicles,Cars,HEV,textiles,36.3,,
+2020,kg/count,World,vehicles,Cars,PHEV,aluminium,190.64201429266666,170.59354841086196,216.03811454316326
+2020,kg/count,World,vehicles,Cars,PHEV,cerium,0.29300000000000004,0.00031,2.127
+2020,kg/count,World,vehicles,Cars,PHEV,chromium,10.696,10.696,10.696
+2020,kg/count,World,vehicles,Cars,PHEV,cobalt,0.030762,0.025902972417028547,0.03607914015228976
+2020,kg/count,World,vehicles,Cars,PHEV,copper,73.212495379,41.797,127.21948613699999
+2020,kg/count,World,vehicles,Cars,PHEV,dysprosium,0.121,0.0225,0.21
+2020,kg/count,World,vehicles,Cars,PHEV,erbium,0.00017999999999999998,0,0.00026999999999999995
+2020,kg/count,World,vehicles,Cars,PHEV,europium,0.00011999999999999999,1e-05,0.00017999999999999998
+2020,kg/count,World,vehicles,Cars,PHEV,gadolinium,0.00011999999999999999,1e-05,0.00017999999999999998
+2020,kg/count,World,vehicles,Cars,PHEV,gallium,0.0008100000000000001,0.00057,0.0010500000000000002
+2020,kg/count,World,vehicles,Cars,PHEV,germanium,5e-05,,
+2020,kg/count,World,vehicles,Cars,PHEV,glass,41.123685799,41.123685799,41.123685799
+2020,kg/count,World,vehicles,Cars,PHEV,gold,0.0008500000000000001,,
+2020,kg/count,World,vehicles,Cars,PHEV,indium,0.00022,5e-05,0.00038
+2020,kg/count,World,vehicles,Cars,PHEV,iron,113.4,,
+2020,kg/count,World,vehicles,Cars,PHEV,lanthanum,0.028,0,0.030153846153846156
+2020,kg/count,World,vehicles,Cars,PHEV,lead,2.323835835,0.31,5.85
+2020,kg/count,World,vehicles,Cars,PHEV,lithium,0.005533333333333334,0.0014000000000000002,0.01
+2020,kg/count,World,vehicles,Cars,PHEV,magnesium,6.4,3.2,9.600000000000001
+2020,kg/count,World,vehicles,Cars,PHEV,manganese,11,6.2264150943396235,11
+2020,kg/count,World,vehicles,Cars,PHEV,molybdenum,0.305,0.305,0.63
+2020,kg/count,World,vehicles,Cars,PHEV,neodymium,0.245,0.109,2.631
+2020,kg/count,World,vehicles,Cars,PHEV,niobium,0.128,0.063,0.128
+2020,kg/count,World,vehicles,Cars,PHEV,palladium,0.0032,0.00094,0.0054
+2020,kg/count,World,vehicles,Cars,PHEV,plastics,195.41479921666667,140.17055288923282,271.16920615840206
+2020,kg/count,World,vehicles,Cars,PHEV,platinum,0.0030181481481481474,0.0001,0.0081
+2020,kg/count,World,vehicles,Cars,PHEV,praseodymium,0.00401,0.0010936363636363635,0.00756094276094276
+2020,kg/count,World,vehicles,Cars,PHEV,rhodium,0.63,0,1.26
+2020,kg/count,World,vehicles,Cars,PHEV,rubber,40.255489873,40.255489873,40.255489873
+2020,kg/count,World,vehicles,Cars,PHEV,samarium,0.001,0.0014,0.00232
+2020,kg/count,World,vehicles,Cars,PHEV,silicon,14.1,14.1,14.1
+2020,kg/count,World,vehicles,Cars,PHEV,silver,0.0215,0.006,0.05
+2020,kg/count,World,vehicles,Cars,PHEV,steel,838.2454389165,808.7666901986958,868.2166231278384
+2020,kg/count,World,vehicles,Cars,PHEV,tantalum,0.009,0.0034,0.01083
+2020,kg/count,World,vehicles,Cars,PHEV,tellurium,0.02,0.01986,0.021
+2020,kg/count,World,vehicles,Cars,PHEV,terbium,0.013619999999999998,0.013619999999999998,0.013619999999999998
+2020,kg/count,World,vehicles,Cars,PHEV,vanadium,0.8526,,
+2020,kg/count,World,vehicles,Cars,PHEV,wood,12.734386203000001,12.734386203000001,12.734386203000001
+2020,kg/count,World,vehicles,Cars,PHEV,ytterbium,8e-05,0,0.00012
+2020,kg/count,World,vehicles,Cars,PHEV,yttrium,0.00041,5.2340425531914884e-05,0.0006019148936170211
+2020,kg/count,World,vehicles,Cars,PHEV,zinc,10.5,,
+2020,kg/count,World,vehicles,Cars,PHEV,fluids and lubricants,68,,
+2020,kg/count,World,vehicles,Cars,PHEV,textiles,36.3,,
+2020,kg/count,World,vehicles,Cars,BEV,aluminium,267.17738896,239.08024160857133,302.7690384705721
+2020,kg/count,World,vehicles,Cars,BEV,cerium,7.5e-05,1.0357142857142818e-06,0.00013214285714285715
+2020,kg/count,World,vehicles,Cars,BEV,chromium,9.91,,
+2020,kg/count,World,vehicles,Cars,BEV,cobalt,0.03168,0.026675969253347125,0.03715581431716207
+2020,kg/count,World,vehicles,Cars,BEV,copper,120.60598583999999,53.373,150
+2020,kg/count,World,vehicles,Cars,BEV,dysprosium,0.12583333333333332,0.034,0.336
+2020,kg/count,World,vehicles,Cars,BEV,erbium,0.00017999999999999998,0,0.00026999999999999995
+2020,kg/count,World,vehicles,Cars,BEV,europium,0.00023,,
+2020,kg/count,World,vehicles,Cars,BEV,gadolinium,0.00017,,
+2020,kg/count,World,vehicles,Cars,BEV,gallium,0.001,0.0011200000000000001,0.0016799999999999999
+2020,kg/count,World,vehicles,Cars,BEV,germanium,8.999999999999999e-05,8e-05,0.0001
+2020,kg/count,World,vehicles,Cars,BEV,glass,46.12544968,46.12544968,46.12544968
+2020,kg/count,World,vehicles,Cars,BEV,gold,0.00091,,
+2020,kg/count,World,vehicles,Cars,BEV,indium,0.00028000000000000003,8e-05,0.00038
+2020,kg/count,World,vehicles,Cars,BEV,iron,86.2,,
+2020,kg/count,World,vehicles,Cars,BEV,lanthanum,0.022,0,0.023692307692307693
+2020,kg/count,World,vehicles,Cars,BEV,lead,3.8393029333333337,0.31,5.85
+2020,kg/count,World,vehicles,Cars,BEV,lithium,0.005533333333333334,0.0014000000000000002,0.01
+2020,kg/count,World,vehicles,Cars,BEV,magnesium,3.2,1.6,4.800000000000001
+2020,kg/count,World,vehicles,Cars,BEV,manganese,9.2,5.2075471698113205,9.2
+2020,kg/count,World,vehicles,Cars,BEV,molybdenum,0.305,0.305,0.63
+2020,kg/count,World,vehicles,Cars,BEV,neodymium,0.24,0.2,0.969
+2020,kg/count,World,vehicles,Cars,BEV,niobium,0.128,0.063,0.128
+2020,kg/count,World,vehicles,Cars,BEV,palladium,0.00035999999999999997,0.00011999999999999999,0.0006
+2020,kg/count,World,vehicles,Cars,BEV,plastics,218.30876533333333,156.59233824665847,302.9382361528528
+2020,kg/count,World,vehicles,Cars,BEV,praseodymium,0.09,0.024545454545454537,0.16969696969696968
+2020,kg/count,World,vehicles,Cars,BEV,rubber,41.456794720000005,41.456794720000005,41.456794720000005
+2020,kg/count,World,vehicles,Cars,BEV,samarium,0.00315,0.0025556603773584908,0.0043386792452830185
+2020,kg/count,World,vehicles,Cars,BEV,silicon,14.1,14.1,14.1
+2020,kg/count,World,vehicles,Cars,BEV,silver,0.020374999999999997,0.0096,0.03
+2020,kg/count,World,vehicles,Cars,BEV,steel,799.2855363733333,767,840.85660912
+2020,kg/count,World,vehicles,Cars,BEV,tantalum,0.008,0.0034,0.01083
+2020,kg/count,World,vehicles,Cars,BEV,tellurium,0.034,0.034,0.034
+2020,kg/count,World,vehicles,Cars,BEV,terbium,0.015,0.015,0.02693
+2020,kg/count,World,vehicles,Cars,BEV,vanadium,0.79,,
+2020,kg/count,World,vehicles,Cars,BEV,wood,13.114405920000001,13.114405920000001,13.114405920000001
+2020,kg/count,World,vehicles,Cars,BEV,ytterbium,0.00016,0,0.00024
+2020,kg/count,World,vehicles,Cars,BEV,yttrium,0.00041,5.2340425531914884e-05,0.0006019148936170211
+2020,kg/count,World,vehicles,Cars,BEV,zinc,10.5,,
+2020,kg/count,World,vehicles,Cars,BEV,fluids and lubricants,27.2,,
+2020,kg/count,World,vehicles,Cars,BEV,textiles,49.9,0.044774921528172876,
+2020,kg/count,World,vehicles,Cars,FCV,aluminium,289.80168215599997,259.32529866440115,328.4071941681516
+2020,kg/count,World,vehicles,Cars,FCV,cerium,0.020999999999999998,0.0002899999999999986,0.037
+2020,kg/count,World,vehicles,Cars,FCV,chromium,9.91,,
+2020,kg/count,World,vehicles,Cars,FCV,cobalt,0.030909199999999998,0.0260269213650744,0.036251783329925055
+2020,kg/count,World,vehicles,Cars,FCV,copper,22.716069935,15.712139870000001,32.8
+2020,kg/count,World,vehicles,Cars,FCV,dysprosium,0.034,0.004031428571428571,0.13114285714285717
+2020,kg/count,World,vehicles,Cars,FCV,erbium,0.00011999999999999999,0,0.00017999999999999998
+2020,kg/count,World,vehicles,Cars,FCV,europium,0.00011999999999999999,,
+2020,kg/count,World,vehicles,Cars,FCV,gadolinium,0.005,,
+2020,kg/count,World,vehicles,Cars,FCV,gallium,0.0003533333333333334,7.999999999999999e-05,0.0005600000000000001
+2020,kg/count,World,vehicles,Cars,FCV,germanium,5e-05,,
+2020,kg/count,World,vehicles,Cars,FCV,glass,34.915865474,34.915865474,34.915865474
+2020,kg/count,World,vehicles,Cars,FCV,gold,0.0015,,
+2020,kg/count,World,vehicles,Cars,FCV,indium,0.00019333333333333333,4.9999999999999996e-05,0.00038
+2020,kg/count,World,vehicles,Cars,FCV,iron,113.4,,
+2020,kg/count,World,vehicles,Cars,FCV,lanthanum,0.0325,0,0.035
+2020,kg/count,World,vehicles,Cars,FCV,lead,1.401995071,0.31,2.493990142
+2020,kg/count,World,vehicles,Cars,FCV,lithium,0.005533333333333334,0.0014000000000000002,0.01
+2020,kg/count,World,vehicles,Cars,FCV,magnesium,6,3,9
+2020,kg/count,World,vehicles,Cars,FCV,manganese,10.6,6,10.6
+2020,kg/count,World,vehicles,Cars,FCV,molybdenum,0.305,0.305,0.63
+2020,kg/count,World,vehicles,Cars,FCV,neodymium,0.065,0.027999999999999997,0.21
+2020,kg/count,World,vehicles,Cars,FCV,niobium,0.128,0.063,0.128
+2020,kg/count,World,vehicles,Cars,FCV,palladium,0.0042,0.0011999999999999997,0.006
+2020,kg/count,World,vehicles,Cars,FCV,plastics,196.01350072133334,140.6,272
+2020,kg/count,World,vehicles,Cars,FCV,platinum,0.014,0.004,0.02183
+2020,kg/count,World,vehicles,Cars,FCV,praseodymium,0.025,0.0005,0.074
+2020,kg/count,World,vehicles,Cars,FCV,rhodium,0.4,0,0.8
+2020,kg/count,World,vehicles,Cars,FCV,rubber,49.879807488000004,49.879807488000004,49.879807488000004
+2020,kg/count,World,vehicles,Cars,FCV,samarium,0.00053,0.00043,0.00073
+2020,kg/count,World,vehicles,Cars,FCV,silicon,13.3,13.3,13.3
+2020,kg/count,World,vehicles,Cars,FCV,silver,0.012,0.012,0.03
+2020,kg/count,World,vehicles,Cars,FCV,steel,910.65,878.6249852804835,943.2099849816469
+2020,kg/count,World,vehicles,Cars,FCV,tantalum,0.007933333333333332,0.0058,0.011
+2020,kg/count,World,vehicles,Cars,FCV,terbium,0.00023999999999999998,0.00023999999999999998,0.00023999999999999998
+2020,kg/count,World,vehicles,Cars,FCV,vanadium,0.79,,
+2020,kg/count,World,vehicles,Cars,FCV,ytterbium,0.00010666666666666668,0,0.00016
+2020,kg/count,World,vehicles,Cars,FCV,yttrium,0.0001566666666666667,1.9999999999999998e-05,0.00023
+2020,kg/count,World,vehicles,Cars,FCV,zinc,10.5,,
+2020,kg/count,World,vehicles,Cars,FCV,fluids and lubricants,27.2,,
+2020,kg/count,World,vehicles,Cars,FCV,textiles,49.9,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,aluminium,165.19356862834053,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,cerium,0.021882811118052688,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,chromium,10.760718948447055,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,cobalt,0.0346502851629493,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,copper,22.218874107379087,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,dysprosium,0.00729427037268423,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,erbium,0.00012504463496030107,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,europium,0.00012504463496030107,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,gallium,0.00036818698071644214,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,germanium,5.210193123345879e-05,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,glass,40.66389084747041,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,gold,0.0015630579370037637,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,indium,0.00020146080076937397,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,iron,123.13476576729526,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,lanthanum,0.033866255301748215,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,lead,12.22361440349045,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,lithium,0.0057659470565027725,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,magnesium,6.515066971814564,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,manganese,11.509951650205728,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,molybdenum,0.3311825710672403,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,neodymium,0.06773251060349643,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,niobium,0.1389880953987107,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,palladium,0.004376562223610538,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,plastics,212.84018076321817,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,platinum,0.003145026945344115,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,praseodymium,0.003094854715267452,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,rhodium,0.41681544986767033,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,rubber,47.76522850588602,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,samarium,0.0005522804710746632,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,silicon,13.859113708100038,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,silver,0.01250446349603011,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,steel,934.1006392450121,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,tantalum,0.008266839755708792,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,vanadium,0.8578171512889177,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,ytterbium,0.00011115078663137876,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,yttrium,0.00016325271786483755,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,ICE,zinc,11.401367200675487,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,aluminium,168.61133771609138,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,cerium,0.03074573630356813,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,chromium,10.408806646010117,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,cobalt,0.03531250300252479,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,copper,28.825592291066535,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,dysprosium,0.09736149829463242,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,erbium,0.0001844744178214088,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,europium,0.00012298294521427252,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,gallium,0.0005841689897677946,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,germanium,5.124289383928023e-05,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,glass,40.75777300658462,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,gold,0.0015372868151784067,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,indium,8.198863014284836e-05,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,iron,119.10783790691698,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,lanthanum,0.029720878426782532,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,lead,12.251835493220497,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,lithium,0.005670880251547012,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,magnesium,6.4070353724179325,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,manganese,11.343603610182571,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,molybdenum,0.32035176862089665,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,neodymium,0.21214558049462012,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,niobium,0.13444270945401565,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,palladium,0.005431746746963704,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,plastics,208.102863800235,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,platinum,0.0030931729029355145,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,praseodymium,0.004109680085910274,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,rhodium,0.6456604623749308,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,rubber,47.87550577373372,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,samarium,0.0014348010274998462,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,silicon,14.450496062677022,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,silver,0.013323152398212858,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,steel,936.5098736936515,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,tantalum,0.011099210805588096,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,vanadium,0.8297635974115029,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,ytterbium,0.00016397726028569672,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,yttrium,0.00023571731166068904,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,HEV,zinc,11.028503509899721,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,aluminium,197.61038438553877,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,cerium,0.29830682709118433,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,chromium,11.086961492879206,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,cobalt,0.03131916250846079,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,copper,75.88856741441379,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,dysprosium,0.12319155658031843,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,erbium,0.0001832601668136968,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,europium,0.00012217344454246455,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,gadolinium,0.00012217344454246455,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,gallium,0.0008246707506616358,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,germanium,5.0905601892693565e-05,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,glass,42.62684376390955,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,gold,0.0008653952321757907,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,indium,0.00022398464832785168,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,iron,117.54501059204395,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,lanthanum,0.028507137059908396,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,lead,2.4087769650727187,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,lithium,0.0056335532761247545,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,magnesium,6.63393357838696,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,manganese,11.402073337852588,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,molybdenum,0.31614839709500353,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,neodymium,0.24943744927419845,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,niobium,0.13267867156773921,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,palladium,0.003257958521132388,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,plastics,202.55762472456107,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,platinum,0.003072812961655998,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,praseodymium,0.004082629271794024,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,rhodium,0.6414105838479389,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,rubber,41.72691343482983,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,samarium,0.0010181120378538713,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,silicon,14.355379733739584,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,silver,0.02188940881385823,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,steel,868.8850881496695,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,tantalum,0.00916300834068484,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,tellurium,0.020362240757077425,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,terbium,0.013866685955569726,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,vanadium,0.8837643388957379,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,wood,13.199855036285832,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,ytterbium,8.144896302830971e-05,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,yttrium,0.0004174259355200872,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,PHEV,zinc,10.883797277041106,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,aluminium,268.1167181275022,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,cerium,7.513172498533225e-05,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,chromium,9.944841092227835,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,cobalt,0.031735640633804345,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,copper,121.03000645310597,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,dysprosium,0.1260543385865019,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,erbium,0.0001803161399647974,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,europium,0.0002304039566216856,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,gadolinium,0.0001702985766334198,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,gallium,0.0010017563331377634,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,germanium,9.01580699823987e-05,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,glass,46.28761527499003,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,gold,0.0009115982631553648,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,indium,0.0002804917732785738,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,iron,86.50305773461547,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,lanthanum,0.022038639329030794,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,lead,3.852800966389929,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,lithium,0.005543051710028959,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,magnesium,3.2112504031411775,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,manganese,9.232344909030884,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,molybdenum,0.30607230404939345,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,neodymium,0.2404215199530632,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,niobium,0.1284500161256471,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,palladium,0.0003606322799295948,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,plastics,219.0762845893498,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,praseodymium,0.09015806998239871,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,rubber,41.602546486731576,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,samarium,0.003155532449383955,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,silicon,14.124764297242464,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,silver,0.020410785287681928,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,steel,802.0956252824309,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,tantalum,0.008014050665102107,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,tellurium,0.03405971532668396,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,terbium,0.01502634499706645,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,vanadium,0.7927774432754782,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,wood,13.160512905486577,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,ytterbium,0.00016028101330204216,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,yttrium,0.000410720096586483,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,BEV,zinc,10.536915385306989,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,aluminium,286.4740134914978,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,cerium,0.02087908488830923,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,chromium,9.796207712046801,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,cobalt,0.03073122907760608,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,copper,22.45523102771357,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,dysprosium,0.033804232676310185,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,erbium,0.00011930905650462417,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,europium,0.00011930905650462417,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,gadolinium,0.004971210687692675,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,gallium,0.000351298888596949,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,germanium,4.9712106876926743e-05,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,glass,34.51494153674949,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,gold,0.0014913632063078023,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,indium,0.0001922201465907834,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,iron,112.0978763416859,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,lanthanum,0.032312869470002385,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,lead,1.3858965617337844,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,lithium,0.0055014731610465595,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,magnesium,5.931104568343169,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,manganese,10.478284737406266,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,molybdenum,0.3014978155574444,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,neodymium,0.06462573894000477,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,niobium,0.12653023079132095,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,palladium,0.004175816977661846,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,plastics,193.76276159753957,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,platinum,0.013919389925539488,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,praseodymium,0.024856053438463373,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,rhodium,0.39769685501541396,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,rubber,49.307059010025775,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,samarium,0.0005269483328954234,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,silicon,13.223420429262514,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,silver,0.011930905650462419,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,steel,900.1933958602845,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,tantalum,0.007887654291139043,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,terbium,0.00023861811300924835,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,vanadium,0.780928768165184,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,ytterbium,0.00010605249467077706,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,yttrium,0.00015576460154770381,,
+2020,kg/count,World,vehicles,Light Commercial Vehicles,FCV,zinc,10.379432994600545,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,aluminium,786.677011714476,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,cerium,0.10859010497032244,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,chromium,51.24418763123312,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,cobalt,0.17194674316738812,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,copper,105.80967304955007,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,dysprosium,0.03619670165677415,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,erbium,0.0006205148855446996,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,europium,0.0006205148855446996,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,gallium,0.0018270716074371715,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,germanium,0.00025854786897695824,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,glass,193.6476607545336,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,gold,0.0077564360693087465,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,indium,0.000999718426710905,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,iron,586.3865668397412,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,lanthanum,0.16805611483502284,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,lead,58.21071928606651,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,lithium,0.02861263083345004,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,magnesium,31.025744277234985,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,manganese,54.81214822311514,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,molybdenum,1.577142000759445,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,neodymium,0.33611222967004567,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,niobium,0.661882544581013,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,palladium,0.021718020994064488,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,plastics,1013.577458044284,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,platinum,0.015606715439209126,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,praseodymium,0.015357743417231317,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,rhodium,2.0683829518156656,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,rubber,227.46531561049542,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,samarium,0.002740607411155757,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,silicon,68.77373314787089,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,silver,0.06205148855446997,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,steel,4448.329953904633,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,tantalum,0.04102292854434403,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,vanadium,4.08505632983594,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,ytterbium,0.0005515687871508443,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,yttrium,0.0008101166561278025,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,ICE,zinc,54.29505248516122,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,aluminium,802.9529502695116,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,cerium,0.15005548178400266,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,chromium,49.568327482648876,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,cobalt,0.17234372267831985,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,copper,137.2718743999922,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,dysprosium,0.4751756923160084,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,erbium,0.0009003328907040159,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,europium,0.0006002219271360106,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,gallium,0.0028510541538960504,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,germanium,0.00025009246964000445,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,glass,194.0947419393431,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,gold,0.007502774089200133,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,indium,0.0004001479514240071,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,iron,567.20972114353,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,lanthanum,0.14505363239120259,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,lead,58.345112426916366,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,lithium,0.027676899973493825,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,magnesium,30.511281296080536,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,manganese,54.01997344224096,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,molybdenum,1.525564064804027,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,neodymium,1.0353828243096184,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,niobium,0.6402367222784113,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,palladium,0.02650980178184047,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,plastics,991.0176309097998,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,platinum,0.015096322482195522,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,praseodymium,0.020057416065128352,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,rhodium,3.1511651174640556,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,rubber,227.99047280790208,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,samarium,0.007002589149920124,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,silicon,70.52607643848124,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,silver,0.06502404210640114,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,steel,4459.803096426538,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,tantalum,0.054170028924024956,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,vanadium,3.95146102031207,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,ytterbium,0.0008002959028480143,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,yttrium,0.0011504253603440203,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,HEV,zinc,52.51941862440093,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,aluminium,941.0508409193278,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,cerium,1.4463123326323843,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,chromium,52.79780447042997,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,cobalt,0.15184798626770446,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,copper,361.3929521141268,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,dysprosium,0.597282567401087,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,erbium,0.0008885195217536831,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,europium,0.0005923463478357887,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,gadolinium,0.0005923463478357887,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,gallium,0.003998337847891574,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,germanium,0.000246810978264912,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,glass,202.99554243820117,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,gold,0.004195786630503504,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,indium,0.0010859683043656127,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,iron,559.7672987048204,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,lanthanum,0.1382141478283507,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,lead,11.470963915268172,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,lithium,0.02731374826131693,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,magnesium,31.591805217908735,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,manganese,54.29841521828064,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,molybdenum,1.5055469674159632,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,neodymium,1.2093737934980686,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,niobium,0.6318361043581747,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,palladium,0.015795902608954367,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,plastics,964.6103552421371,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,platinum,0.014898241939857535,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,praseodymium,0.01979424045684594,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,rhodium,3.109818326137891,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,rubber,198.70993672176775,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,samarium,0.00493621956529824,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,silicon,69.60069587070518,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,silver,0.10612872065391214,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,steel,4137.763536101638,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,tantalum,0.04442597608768415,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,tellurium,0.09872439130596479,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,terbium,0.06723131047936201,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,vanadium,4.2086208013732795,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,wood,62.859726327312565,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,ytterbium,0.0003948975652238592,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,yttrium,0.002023850021772278,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,PHEV,zinc,51.830305435631516,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,aluminium,1276.8127739995462,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,cerium,0.0003584171490810648,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,chromium,47.35885263191137,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,cobalt,0.1513954037718418,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,copper,576.3633814251209,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,dysprosium,0.6013443279026754,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,erbium,0.0008602011577945555,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,europium,0.001099145923848599,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,gadolinium,0.0008124122045837471,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,gallium,0.004778895321080864,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,germanium,0.00043010057889727776,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,glass,220.42869565850287,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,gold,0.004348794742183587,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,indium,0.0013380906899026423,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,iron,411.9407766771705,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,lanthanum,0.10513569706377901,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,lead,18.347626824318706,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,lithium,0.02644322077664745,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,magnesium,15.292465027458768,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,manganese,43.96583695394395,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,molybdenum,1.4575630729296636,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,neodymium,1.1469348770594074,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,niobium,0.6116986010983506,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,palladium,0.001720402315589111,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,plastics,1043.274737202407,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,praseodymium,0.43010057889727776,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,rubber,198.11768231441792,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,samarium,0.015053520261404723,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,silicon,67.38242402724019,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,silver,0.0973699921670226,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,steel,3819.701909982132,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,tantalum,0.03823116256864691,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,tellurium,0.1624824409167494,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,terbium,0.07168342981621297,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,vanadium,3.7753273036538832,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,wood,62.6723730898432,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,ytterbium,0.0007646232513729384,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,yttrium,0.001959347081643154,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,BEV,zinc,50.178400871349076,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,aluminium,1364.2330191096846,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,cerium,0.0988568913339906,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,chromium,46.65103776761176,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,cobalt,0.14550416312478964,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,copper,106.93524081426793,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,dysprosium,0.16005401454074672,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,erbium,0.0005648965219085178,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,europium,0.0005648965219085178,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,gadolinium,0.023537355079521576,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,gallium,0.001663306425619525,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,germanium,0.00023537355079521576,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,glass,164.36542471406918,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,gold,0.0070612065238564725,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,indium,0.0009101110630748342,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,iron,533.8272132035494,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,lanthanum,0.15299280801689025,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,lead,6.599851161173213,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,lithium,0.02604800628800388,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,magnesium,28.244826095425893,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,manganese,49.89919276858574,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,molybdenum,1.435778659850816,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,neodymium,0.3059856160337805,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,niobium,0.6025562900357524,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,palladium,0.01977137826679812,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,plastics,922.7278733716163,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,platinum,0.06590459422266041,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,praseodymium,0.11768677539760788,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,rhodium,1.8829884063617262,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,rubber,234.80774802864704,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,samarium,0.002494959638429287,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,silicon,62.609364511527396,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,silver,0.05648965219085178,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,steel,4286.858480633265,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,tantalum,0.03734593672617423,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,terbium,0.0011297930438170355,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,vanadium,3.7189021025644093,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,ytterbium,0.0005021302416964603,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,yttrium,0.0007375037924916762,,
+2020,kg/count,World,vehicles,Medium Freight Trucks,FCV,zinc,49.42844566699531,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,aluminium,1524.5033790023997,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,cerium,0.21043704021894905,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,chromium,99.30624136046596,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,cobalt,0.33321603029412294,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,copper,205.04883413794806,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,dysprosium,0.07014568007298302,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,erbium,0.0012024973726797088,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,europium,0.0012024973726797088,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,gallium,0.00354068670844581,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,germanium,0.0005010405719498787,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,glass,375.27029360220524,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,gold,0.015031217158496361,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,indium,0.0019373568782061978,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,iron,1136.360017182325,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,lanthanum,0.3256763717674212,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,lead,112.80670074795266,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,lithium,0.055448489962453246,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,magnesium,60.12486863398544,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,manganese,106.22060125337428,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,molybdenum,3.0563474888942603,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,neodymium,0.6513527435348424,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,niobium,1.2826638641916897,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,palladium,0.04208740804378981,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,plastics,1964.2143302262964,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,platinum,0.030244293487552303,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,praseodymium,0.029761809973822797,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,rhodium,4.00832457559903,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,rubber,440.8056128375951,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,samarium,0.005311030062668714,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,silicon,133.27679213866776,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,silver,0.12024973726797089,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,steel,8620.429915532528,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,tantalum,0.07949843741604741,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,vanadium,7.916441036808084,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,ytterbium,0.0010688865534930747,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,yttrium,0.0015699271254429536,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,ICE,zinc,105.21852010947453,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,aluminium,1556.044561665804,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,cerium,0.29079289925987245,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,chromium,96.05858772217786,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,cobalt,0.3339853378966055,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,copper,266.0195140426146,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,dysprosium,0.9208441809895961,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,erbium,0.0017447573955592344,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,europium,0.0011631715970394896,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,gallium,0.005525065085937576,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,germanium,0.0004846548320997874,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,glass,376.1366933657436,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,gold,0.014539644962993621,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,indium,0.0007754477313596599,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,iron,1099.1971592023178,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,lanthanum,0.2810998026178767,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,lead,113.06714155693709,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,lithium,0.053635134752376475,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,magnesium,59.12788951617406,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,manganese,104.68544373355408,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,molybdenum,2.956394475808703,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,neodymium,2.0064710048931196,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,niobium,1.2407163701754558,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,palladium,0.05137341220257746,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,plastics,1920.4955839249699,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,platinum,0.029255201679860492,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,praseodymium,0.038869317534402946,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,rhodium,6.106650884457321,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,rubber,441.8233163042429,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,samarium,0.013570335298794046,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,silicon,136.67266265214005,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,silver,0.1260102563459447,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,steel,8642.663747565197,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,tantalum,0.10497623663281394,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,vanadium,7.657546347176641,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,ytterbium,0.0015508954627193197,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,yttrium,0.002229412227659022,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,HEV,zinc,101.77751474095535,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,aluminium,1823.6648146968673,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,cerium,2.8028123427498643,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,chromium,102.31699937901892,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,cobalt,0.29426659825143797,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,copper,700.3443197671625,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,dysprosium,1.1574754043438005,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,erbium,0.0017218642378668107,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,europium,0.001147909491911207,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,gadolinium,0.001147909491911207,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,gallium,0.007748389070400649,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,germanium,0.00047829562162966967,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,glass,393.38557725871846,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,gold,0.008131025567704385,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,indium,0.0021045007351705464,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,iron,1084.7744698560907,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,lanthanum,0.267845548112615,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,lead,22.22961010533255,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,lithium,0.05293138212701678,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,magnesium,61.221839568597716,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,manganese,105.22503675852732,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,molybdenum,2.917603291940985,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,neodymium,2.3436485459853813,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,niobium,1.2244367913719543,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,palladium,0.03061091978429886,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,plastics,1869.3208573394534,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,platinum,0.028871340893779088,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,praseodymium,0.0383593088546995,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,rhodium,6.026524832533838,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,rubber,385.08049105626816,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,samarium,0.009565912432593393,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,silicon,134.87936529956684,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,silver,0.20566711730075793,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,steel,8018.582465696053,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,tantalum,0.08609321189334053,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,tellurium,0.19131824865186786,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,terbium,0.130287727331922,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,vanadium,8.155896940029127,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,wood,121.81602330072349,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,ytterbium,0.0007652729946074715,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,yttrium,0.003922024097363291,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,PHEV,zinc,100.44208054223063,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,aluminium,2474.3387175806,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,cerium,0.0006945775035114522,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,chromium,91.77684079731323,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,cobalt,0.29338953748323743,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,copper,1116.9360607104634,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,dysprosium,1.1653467003358808,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,erbium,0.0016669860084274851,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,europium,0.00213003767743512,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,gadolinium,0.0015743756746259584,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,gallium,0.009261033380152696,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,germanium,0.0008334930042137426,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,glass,427.16932916103355,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,gold,0.008427540375938954,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,indium,0.0025930893464427554,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,iron,798.3010773691625,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,lanthanum,0.2037427343633593,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,lead,35.555912622118164,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,lithium,0.051244384703511586,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,magnesium,29.63530681648863,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,manganese,85.2015070974048,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,molybdenum,2.8246151809465725,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,neodymium,2.222648011236647,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,niobium,1.185412272659545,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,palladium,0.0033339720168549703,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,plastics,2021.7647629319217,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,praseodymium,0.8334930042137426,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,rubber,383.9327597360581,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,samarium,0.029172255147480994,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,silicon,130.580570660153,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,silver,0.18869355512061117,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,steel,7402.210032626692,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,tantalum,0.07408826704122157,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,tellurium,0.3148751349251917,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,terbium,0.13891550070229045,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,vanadium,7.31621637032063,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,wood,121.45295098599215,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,ytterbium,0.0014817653408244315,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,yttrium,0.0037970236858626055,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,BEV,zinc,97.24085049160331,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,aluminium,2643.7506326093257,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,cerium,0.19157502079270242,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,chromium,90.40516457408006,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,cobalt,0.28197288727075226,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,copper,207.23007476790988,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,dysprosium,0.310169081283423,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,erbium,0.0010947144045297282,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,europium,0.0010947144045297282,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,gadolinium,0.045613100188738674,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,gallium,0.0032233257466708666,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,germanium,0.00045613100188738676,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,glass,318.5241740084167,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,gold,0.013683930056621604,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,indium,0.0017637065406312289,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,iron,1034.5051122805933,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,lanthanum,0.2964851512268014,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,lead,12.789868327528158,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,lithium,0.05047849754220414,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,magnesium,54.73572022648641,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,manganese,96.699772400126,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,molybdenum,2.782399111513059,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,neodymium,0.5929703024536028,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,niobium,1.16769536483171,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,palladium,0.038315004158540486,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,plastics,1788.1566893495158,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,platinum,0.1277166805284683,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,praseodymium,0.22806550094369338,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,rhodium,3.649048015099094,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,rubber,455.0345312690284,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,samarium,0.004834988620006299,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,silicon,121.33084650204488,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,silver,0.10947144045297283,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,steel,8307.513937374975,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,tantalum,0.07237278563279868,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,terbium,0.0021894288090594564,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,vanadium,7.206869829820711,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,ytterbium,0.0009730794706930919,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,yttrium,0.0014292104725804786,,
+2020,kg/count,World,vehicles,Heavy Freight Trucks,FCV,zinc,95.78751039635122,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,aluminium,700.1607040705823,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,cerium,0.09664770066868895,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,chromium,45.60851017270036,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,cobalt,0.15303657151026254,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,copper,94.17305206159979,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,dysprosium,0.032215900222896325,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,erbium,0.0005522725752496512,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,europium,0.0005522725752496512,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,gallium,0.0016261359160128623,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,germanium,0.00023011357302068803,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,glass,172.35088921694057,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,gold,0.006903407190620641,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,indium,0.0008897724823466604,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,iron,521.8975836109205,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,lanthanum,0.14957382246344722,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,lead,51.8088841962755,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,lithium,0.025465902080956143,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,magnesium,27.613628762482563,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,manganese,48.78407748038586,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,molybdenum,1.4036927954261968,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,neodymium,0.29914764492689444,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,niobium,0.5890907469329614,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,palladium,0.019329540133737794,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,plastics,902.1073402255845,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,platinum,0.01389033708552286,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,praseodymium,0.013668746237428869,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,rhodium,1.8409085841655042,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,rubber,202.4493828571234,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,samarium,0.0024392038740192927,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,silicon,61.210210423503014,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,silver,0.05522725752496513,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,steel,3959.1163668000395,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,tantalum,0.03651135358594916,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,vanadium,3.635794453726871,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,ytterbium,0.0004909089557774679,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,yttrium,0.0007210225287981559,,
+2020,kg/count,World,vehicles,Midi Buses,ICE,zinc,48.323850334344485,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,aluminium,714.6466651809335,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,cerium,0.13355284343006868,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,chromium,44.11695594639936,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,cobalt,0.15338989244088155,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,copper,122.1751376966269,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,dysprosium,0.4229173375285509,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,erbium,0.0008013170605804121,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,europium,0.0005342113737202747,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,gallium,0.002537504025171305,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,germanium,0.00022258807238344783,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,glass,172.74880179411213,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,gold,0.006677642171503435,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,indium,0.00035614091581351656,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,iron,504.8297481656597,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,lanthanum,0.12910108198239975,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,lead,51.9284971946452,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,lithium,0.024633080010434894,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,magnesium,27.155744830780634,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,manganese,48.07902363482473,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,molybdenum,1.3577872415390317,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,neodymium,0.9215146196674739,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,niobium,0.5698254653016265,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,palladium,0.023594335672645468,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,plastics,882.0285731903479,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,platinum,0.013436075569279376,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,praseodymium,0.017851563405152513,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,rhodium,2.8046097120314424,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,rubber,202.91678488820935,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,samarium,0.006232466026736539,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,silicon,62.769836412132285,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,silver,0.05787289881969643,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,steel,3969.327728548786,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,tantalum,0.0482125764782548,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,vanadium,3.516891543658476,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,ytterbium,0.0007122818316270331,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,yttrium,0.00102390513296386,,
+2020,kg/count,World,vehicles,Midi Buses,HEV,zinc,46.743495200524045,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,aluminium,837.5569764118554,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,cerium,1.2872513700570647,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,chromium,46.991265031161646,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,cobalt,0.1351482138078342,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,copper,321.64807161062885,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,dysprosium,0.5315952756890949,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,erbium,0.0007908028894548518,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,europium,0.0005272019263032346,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,gadolinium,0.0005272019263032346,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,gallium,0.003558613002546834,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,germanium,0.00021966746929301444,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,glass,180.6707197493481,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,gold,0.0037343469779812454,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,indium,0.0009665368648892634,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,iron,498.2058203565567,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,lanthanum,0.12301378280408808,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,lead,10.20942273853738,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,lithium,0.024309866601760263,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,magnesium,28.117436069505846,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,manganese,48.32684324446317,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,molybdenum,1.3399715626873878,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,neodymium,1.0763705995357706,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,niobium,0.5623487213901169,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,palladium,0.014058718034752924,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,plastics,858.525488126554,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,platinum,0.01325977931310203,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,praseodymium,0.017617331037299754,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,rhodium,2.767810113091982,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,rubber,176.85643171104962,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,samarium,0.0043933493858602886,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,silicon,61.94622634063006,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,silver,0.09445701179599619,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,steel,3682.7050842639933,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,tantalum,0.039540144472742594,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,tellurium,0.08786698771720577,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,terbium,0.05983741863541712,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,vanadium,3.745769686384482,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,wood,55.94660780425779,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,ytterbium,0.0003514679508688231,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,yttrium,0.001801273248202718,,
+2020,kg/count,World,vehicles,Midi Buses,PHEV,zinc,46.130168551533025,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,aluminium,1136.392849285779,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,cerium,0.0003189995382026636,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,chromium,42.15047231451195,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,cobalt,0.1347454049368051,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,copper,512.9767171658265,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,dysprosium,0.5352103363178022,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,erbium,0.0007655988916863926,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,europium,0.0009782652504881685,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,gadolinium,0.0007230656199260375,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,gallium,0.004253327176035515,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,germanium,0.0003827994458431963,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,glass,196.18662863080266,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,gold,0.0038705277301923184,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,indium,0.0011909316092899443,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,iron,366.63680257426137,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,lanthanum,0.09357319787278132,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,lead,16.329811503379535,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,lithium,0.023535077040729848,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,magnesium,13.610646963313648,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,manganese,39.130610019526735,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,molybdenum,1.297264788690832,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,neodymium,1.0207985222485234,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,niobium,0.5444258785325459,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,palladium,0.0015311977833727852,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,plastics,928.5386043590265,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,praseodymium,0.3827994458431963,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,rubber,176.32931161390167,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,samarium,0.013397980604511871,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,silicon,59.97191318210076,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,silver,0.0866615412117236,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,steel,3399.6228932688214,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,tantalum,0.03402661740828412,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,tellurium,0.1446131239852075,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,terbium,0.06379990764053271,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,vanadium,3.360128469068057,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,wood,55.77985909709704,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,ytterbium,0.0006805323481656825,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,yttrium,0.0017438641421745609,,
+2020,kg/count,World,vehicles,Midi Buses,BEV,zinc,44.659935348372905,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,aluminium,1214.1988858864177,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,cerium,0.08798491580145185,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,chromium,41.52050074249466,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,cobalt,0.12950206473763026,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,copper,95.17483336051747,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,dysprosium,0.14245176844044588,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,erbium,0.0005027709474368677,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,europium,0.0005027709474368677,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,gadolinium,0.020948789476536157,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,gallium,0.0014803811230085552,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,germanium,0.00020948789476536156,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,glass,146.28902304117665,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,gold,0.006284636842960847,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,indium,0.000810019859759398,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,iron,475.11854532784,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,lanthanum,0.13616713159748503,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,lead,5.874019917904072,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,lithium,0.023183327020700015,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,magnesium,25.138547371843387,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,manganese,44.41143369025665,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,molybdenum,1.2778761580687055,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,neodymium,0.27233426319497006,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,niobium,0.5362890105993257,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,palladium,0.01759698316029037,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,plastics,821.249112234016,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,platinum,0.05865661053430124,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,praseodymium,0.10474394738268078,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,rhodium,1.6759031581228925,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,rubber,208.98431723925276,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,samarium,0.0022205716845128324,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,silicon,55.72378000758618,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,silver,0.05027709474368677,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,steel,3815.40302736153,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,tantalum,0.033238745969437364,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,terbium,0.0010055418948737354,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,vanadium,3.3099087372927127,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,ytterbium,0.0004469075088327714,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,yttrium,0.0006563954035981329,,
+2020,kg/count,World,vehicles,Midi Buses,FCV,zinc,43.992457900725924,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,aluminium,1420.110221049768,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,cerium,0.1960269788958731,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,chromium,92.50606480276679,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,cobalt,0.31039845300176816,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,copper,191.00774008397937,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,dysprosium,0.06534232629862437,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,erbium,0.0011201541651192747,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,europium,0.0011201541651192747,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,gallium,0.0032982317084067543,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,germanium,0.00046673090213303125,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,glass,349.57297369165104,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,gold,0.014001927063990937,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,indium,0.001804692821581054,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,iron,1058.5456860377149,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,lanthanum,0.3033750863864703,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,lead,105.08205553463578,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,lithium,0.05165155316938879,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,magnesium,56.00770825596375,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,manganese,98.94695125220261,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,molybdenum,2.8470585030114903,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,neodymium,0.6067501727729406,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,niobium,1.19483110946056,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,palladium,0.03920539577917462,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,plastics,1829.7111604384295,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,platinum,0.028173260159126447,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,praseodymium,0.027723815586702054,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,rhodium,3.73384721706425,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,rubber,410.62064204568105,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,samarium,0.004947347562610131,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,silicon,124.15041996738631,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,silver,0.11201541651192749,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,steel,8030.130206009638,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,tantalum,0.07405463647177428,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,vanadium,7.374348253701894,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,ytterbium,0.0009956925912171335,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,yttrium,0.0014624234933501648,,
+2020,kg/count,World,vehicles,Regular Buses,ICE,zinc,98.01348944793655,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,aluminium,1449.491563525774,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,cerium,0.27088032347810903,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,chromium,89.48080018893536,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,cobalt,0.3111150808587242,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,copper,247.80334113645452,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,dysprosium,0.857787691014012,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,erbium,0.0016252819408686542,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,europium,0.001083521293912436,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,gallium,0.005146726146084072,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,germanium,0.00045146720579684847,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,glass,350.3800451463047,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,gold,0.013544016173905453,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,indium,0.0007223475292749575,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,iron,1023.9276227472523,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,lanthanum,0.2618509793621721,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,lead,105.32466218274914,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,lithium,0.04996237077485123,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,magnesium,55.0789991072155,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,manganese,97.51691645211926,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,molybdenum,2.7539499553607754,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,neodymium,1.8690742319989524,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,niobium,1.155756046839932,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,palladium,0.047855523814465936,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,plastics,1788.9861352734324,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,platinum,0.027251898222507533,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,praseodymium,0.036207669904907244,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,rhodium,5.6884867930402905,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,rubber,411.56865640556396,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,samarium,0.012641081762311756,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,silicon,127.31375203471126,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,silver,0.11738147350718059,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,steel,8050.841535717125,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,tantalum,0.09778779677559736,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,vanadium,7.133181851590205,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,ytterbium,0.001444695058549915,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,yttrium,0.002076749146665503,,
+2020,kg/count,World,vehicles,Regular Buses,HEV,zinc,94.80811321733817,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,aluminium,1698.7860301198948,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,cerium,2.6108846398413017,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,chromium,95.31065565782443,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,cobalt,0.2741161545761028,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,copper,652.386961192776,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,dysprosium,1.0782151584327557,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,erbium,0.0016039564340321986,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,europium,0.001069304289354799,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,gadolinium,0.001069304289354799,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,gallium,0.007217803953144895,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,germanium,0.000445543453897833,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,glass,366.4477801579145,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,gold,0.007574238716263161,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,indium,0.0019603911971504654,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,iron,1010.4925534402853,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,lanthanum,0.24950433418278647,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,lead,20.707396884349095,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,lithium,0.049306808898026855,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,magnesium,57.029562098922625,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,manganese,98.01955985752326,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,molybdenum,2.717815068776781,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,neodymium,2.1831629240993817,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,niobium,1.1405912419784525,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,palladium,0.028514781049461313,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,plastics,1741.3156917149042,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,platinum,0.026894323006025483,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,praseodymium,0.035732585002606204,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,rhodium,5.613847519112696,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,rubber,358.71139992731315,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,samarium,0.00891086907795666,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,silicon,125.6432539991889,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,silver,0.19158368517606816,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,steel,7469.495361379248,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,tantalum,0.08019782170160993,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,tellurium,0.1782173815591332,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,terbium,0.12136603684176969,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,vanadium,7.597406975865848,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,wood,113.47444824307063,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,ytterbium,0.0007128695262365328,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,yttrium,0.0036534563219622306,,
+2020,kg/count,World,vehicles,Regular Buses,PHEV,zinc,93.56412531854492,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,aluminium,2304.9038470972487,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,cerium,0.0006470150382305526,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,chromium,85.49225371819703,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,cobalt,0.27329915214858547,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,copper,1040.4518205213478,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,dysprosium,1.0855474530312605,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,erbium,0.0015528360917533264,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,europium,0.001984179450573695,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,gadolinium,0.001466567419989253,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,gallium,0.00862686717640737,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,germanium,0.0007764180458766632,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,glass,397.91812784142184,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,gold,0.007850449130530707,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,indium,0.0024155228093940637,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,iron,743.6359506063153,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,lanthanum,0.1897910778809621,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,lead,33.121156455857864,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,lithium,0.04773533170945411,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,magnesium,27.605974964503584,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,manganese,79.3671780229478,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,molybdenum,2.6311944888042476,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,neodymium,2.0704481223377686,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,niobium,1.1042389985801433,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,palladium,0.003105672183506653,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,plastics,1883.3207219761523,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,praseodymium,0.7764180458766632,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,rubber,357.6422616090264,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,samarium,0.027174631605683213,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,silicon,121.6388271873439,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,silver,0.17577241871930013,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,steel,6895.330158316268,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,tantalum,0.06901493741125896,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,tellurium,0.29331348399785057,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,terbium,0.12940300764611054,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,vanadium,6.815225069361822,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,wood,113.1362379693305,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,ytterbium,0.0013802987482251792,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,yttrium,0.0035370155423270215,,
+2020,kg/count,World,vehicles,Regular Buses,BEV,zinc,90.58210535227738,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,aluminium,2462.714971305671,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,cerium,0.1784565707578601,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,chromium,84.21450553382827,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,cobalt,0.26266427794613567,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,copper,193.03961627122982,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,dysprosium,0.2889296859889164,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,erbium,0.0010197518329020576,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,europium,0.0010197518329020576,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,gadolinium,0.042489659704252405,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,gallium,0.003002602619100504,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,germanium,0.0004248965970425241,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,glass,296.71264845394313,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,gold,0.012746897911275722,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,indium,0.0016429335085644263,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,iron,963.6654820924447,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,lanthanum,0.27618278807764063,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,lead,11.914058694765838,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,lithium,0.047021890072706,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,magnesium,50.98759164510289,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,manganese,90.0780785730151,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,molybdenum,2.591869241959397,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,neodymium,0.5523655761552813,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,niobium,1.0877352884288616,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,palladium,0.03569131415157202,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,plastics,1665.7093886177374,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,platinum,0.11897104717190675,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,praseodymium,0.21244829852126204,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,rhodium,3.3991727763401927,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,rubber,423.87520925574825,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,samarium,0.004503903928650755,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,silicon,113.02249481331141,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,silver,0.10197518329020577,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,steel,7738.641721935491,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,tantalum,0.06741692673074715,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,terbium,0.002039503665804115,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,vanadium,6.713366233271881,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,ytterbium,0.0009064460736907181,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,yttrium,0.0013313426707332423,,
+2020,kg/count,World,vehicles,Regular Buses,FCV,zinc,89.22828537893005,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,aluminium,2304.9038470972487,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,cerium,0.0006470150382305526,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,chromium,85.49225371819703,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,cobalt,0.27329915214858547,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,copper,1040.4518205213478,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,dysprosium,1.0855474530312605,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,erbium,0.0015528360917533264,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,europium,0.001984179450573695,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,gadolinium,0.001466567419989253,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,gallium,0.00862686717640737,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,germanium,0.0007764180458766632,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,glass,397.91812784142184,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,gold,0.007850449130530707,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,indium,0.0024155228093940637,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,iron,743.6359506063153,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,lanthanum,0.1897910778809621,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,lead,33.121156455857864,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,lithium,0.04773533170945411,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,magnesium,27.605974964503584,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,manganese,79.3671780229478,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,molybdenum,2.6311944888042476,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,neodymium,2.0704481223377686,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,niobium,1.1042389985801433,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,palladium,0.003105672183506653,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,plastics,1883.3207219761523,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,praseodymium,0.7764180458766632,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,rubber,357.6422616090264,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,samarium,0.027174631605683213,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,silicon,121.6388271873439,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,silver,0.17577241871930013,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,steel,6895.330158316268,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,tantalum,0.06901493741125896,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,tellurium,0.29331348399785057,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,terbium,0.12940300764611054,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,vanadium,6.815225069361822,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,wood,113.1362379693305,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,ytterbium,0.0013802987482251792,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,yttrium,0.0035370155423270215,,
+2020,kg/count,World,vehicles,Regular Buses,Trolley,zinc,90.58210535227738,,
+2020,kg/count,World,vehicles,Bikes,,steel,5.848,,
+2020,kg/count,World,vehicles,Bikes,,aluminium,7.912,,
+2020,kg/count,World,vehicles,Bikes,,plastics,2.064,,
+2020,kg/count,World,vehicles,Bikes,,rubber,1.204,,
+2020,kg/count,World,vehicles,Passenger Planes,,aluminium,41179.44,,
+2020,kg/count,World,vehicles,Passenger Planes,,copper,278.5668,,
+2020,kg/count,World,vehicles,Passenger Planes,,plastics,3179.295,,
+2020,kg/count,World,vehicles,Passenger Planes,,steel,5450.219999999999,,
+2020,kg/count,World,vehicles,Passenger Planes,,titanium,3633.48,,
+2020,kg/count,World,vehicles,Freight Planes,,aluminium,65173.240000000005,,
+2020,kg/count,World,vehicles,Freight Planes,,plastics,5031.7575,,
+2020,kg/count,World,vehicles,Freight Planes,,steel,8625.869999999999,,
+2020,kg/count,World,vehicles,Freight Planes,,titanium,5750.58,,
+2020,kg/count,World,vehicles,Trains,,aluminium,79279.2,,
+2020,kg/count,World,vehicles,Trains,,copper,352.8,,
+2020,kg/count,World,vehicles,Trains,,glass,932.4000000000001,,
+2020,kg/count,World,vehicles,Trains,,plastics,5266.799999999999,,
+2020,kg/count,World,vehicles,Trains,,steel,152460,,
+2020,kg/count,World,vehicles,High Speed Trains,,aluminium,106720.79999999999,,
+2020,kg/count,World,vehicles,High Speed Trains,,copper,5554.400000000001,,
+2020,kg/count,World,vehicles,High Speed Trains,,glass,7844,,
+2020,kg/count,World,vehicles,High Speed Trains,,plastics,13907.2,,
+2020,kg/count,World,vehicles,High Speed Trains,,steel,252873.6,,
+2020,kg/count,World,vehicles,Freight Trains,,aluminium,95459.45,,
+2020,kg/count,World,vehicles,Freight Trains,,copper,2646.75,,
+2020,kg/count,World,vehicles,Freight Trains,,steel,1666570.25,,
