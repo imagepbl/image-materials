@@ -1,24 +1,224 @@
-time,Region,Sector,Type,steel,concrete,wood,copper,aluminium,glass
-2020,World,Electricity,grid,1,1,1,1,1,1
-2020,World,Electricity,storage,1,1,1,1,1,1
-2020,World,Electricity,generation,1,1,1,1,1,1
-2020,World,Buildings,commercial,1,1,1,1,1,1
-2020,World,Buildings,rural,1,1,1,1,1,1
-2020,World,Buildings,urban,1,1,1,1,1,1
-2020,World,Vehicles,passenger,1,1,1,1,1,1
-2020,World,Vehicles,freight,1,1,1,1,1,1
-2020,World,EV Batteries,ev_battery,1,1,1,1,1,1
-2020,World,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,1,1,1,1,1,1
-2020,World,Hydrogen Production,hydrogen,1,1,1,1,1,1
-
-2050,World,Electricity,grid,1,1,1,1,1,1
-2050,World,Electricity,storage,1,1,1,1,1,1
-2050,World,Electricity,generation,1,1,1,1,1,1
-2050,World,Buildings,commercial,1,1,1,1,1,1
-2050,World,Buildings,rural,1,1,1,1,1,1
-2050,World,Buildings,urban,1,1,1,1,1,1
-2050,World,Vehicles,passenger,1,1,1,1,1,1
-2050,World,Vehicles,freight,1,1,1,1,1,1
-2050,World,EV Batteries,ev_battery,1,1,1,1,1,1
-2050,World,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,1,1,1,1,1,1
-2050,World,Hydrogen Production,hydrogen,1,1,1,1,1,1
+time,Region,Sector,Type,material,value
+2020,Global,Buildings,all,aluminium,1
+2020,Global,Buildings,all,copper,1
+2020,Global,Buildings,all,glass,1
+2020,Global,Buildings,all,steel,1
+2020,Global,Buildings,all,wood,1
+2060,Global,Buildings,all,aluminium,1
+2060,Global,Buildings,all,copper,1
+2060,Global,Buildings,all,glass,1
+2060,Global,Buildings,all,steel,1
+2060,Global,Buildings,all,wood,1
+2020,Global,Electricity,all,aluminium,1
+2020,Global,Electricity,all,chromium,1
+2020,Global,Electricity,all,cobalt,1
+2020,Global,Electricity,all,copper,1
+2020,Global,Electricity,all,erbium,1
+2020,Global,Electricity,all,gadolinium,1
+2020,Global,Electricity,all,gallium,1
+2020,Global,Electricity,all,germanium,1
+2020,Global,Electricity,all,glass,1
+2020,Global,Electricity,all,indium,1
+2020,Global,Electricity,all,lead,1
+2020,Global,Electricity,all,lithium,1
+2020,Global,Electricity,all,magnesium,1
+2020,Global,Electricity,all,manganese,1
+2020,Global,Electricity,all,neodymium,1
+2020,Global,Electricity,all,nickel,1
+2020,Global,Electricity,all,niobium,1
+2020,Global,Electricity,all,palladium,1
+2020,Global,Electricity,all,praseodymium,1
+2020,Global,Electricity,all,rhodium,1
+2020,Global,Electricity,all,samarium,1
+2020,Global,Electricity,all,silicon metal,1
+2020,Global,Electricity,all,silver,1
+2020,Global,Electricity,all,steel,1
+2020,Global,Electricity,all,tantalum,1
+2020,Global,Electricity,all,terbium,1
+2020,Global,Electricity,all,titanium,1
+2020,Global,Electricity,all,vanadium,1
+2020,Global,Electricity,all,zinc,1
+2020,Global,Electricity,all,zirconium,1
+2060,Global,Electricity,all,aluminium,1
+2060,Global,Electricity,all,cerium,1
+2060,Global,Electricity,all,chromium,1
+2060,Global,Electricity,all,cobalt,1
+2060,Global,Electricity,all,copper,1
+2060,Global,Electricity,all,dysprosium,1
+2060,Global,Electricity,all,erbium,1
+2060,Global,Electricity,all,europium,1
+2060,Global,Electricity,all,gadolinium,1
+2060,Global,Electricity,all,gallium,1
+2060,Global,Electricity,all,germanium,1
+2060,Global,Electricity,all,glass,1
+2060,Global,Electricity,all,indium,1
+2060,Global,Electricity,all,lanthanum,1
+2060,Global,Electricity,all,lead,1
+2060,Global,Electricity,all,lithium,1
+2060,Global,Electricity,all,magnesium,1
+2060,Global,Electricity,all,manganese,1
+2060,Global,Electricity,all,neodymium,1
+2060,Global,Electricity,all,nickel,1
+2060,Global,Electricity,all,niobium,1
+2060,Global,Electricity,all,palladium,1
+2060,Global,Electricity,all,praseodymium,1
+2060,Global,Electricity,all,rhodium,1
+2060,Global,Electricity,all,samarium,1
+2060,Global,Electricity,all,silicon metal,1
+2060,Global,Electricity,all,silver,1
+2060,Global,Electricity,all,steel,1
+2060,Global,Electricity,all,tantalum,1
+2060,Global,Electricity,all,tellurium,1
+2060,Global,Electricity,all,terbium,1
+2060,Global,Electricity,all,titanium,1
+2060,Global,Electricity,all,vanadium,1
+2060,Global,Electricity,all,ytterbium,1
+2060,Global,Electricity,all,yttrium,1
+2060,Global,Electricity,all,zinc,1
+2060,Global,Electricity,all,zirconium,1
+2020,Global,EV Batteries,ev_battery,aluminium,1
+2020,Global,EV Batteries,ev_battery,chromium,1
+2020,Global,EV Batteries,ev_battery,cobalt,1
+2020,Global,EV Batteries,ev_battery,copper,1
+2020,Global,EV Batteries,ev_battery,erbium,1
+2020,Global,EV Batteries,ev_battery,gadolinium,1
+2020,Global,EV Batteries,ev_battery,gallium,1
+2020,Global,EV Batteries,ev_battery,germanium,1
+2020,Global,EV Batteries,ev_battery,indium,1
+2020,Global,EV Batteries,ev_battery,lead,1
+2020,Global,EV Batteries,ev_battery,lithium,1
+2020,Global,EV Batteries,ev_battery,magnesium,1
+2020,Global,EV Batteries,ev_battery,manganese,1
+2020,Global,EV Batteries,ev_battery,neodymium,1
+2020,Global,EV Batteries,ev_battery,nickel,1
+2020,Global,EV Batteries,ev_battery,niobium,1
+2020,Global,EV Batteries,ev_battery,palladium,1
+2020,Global,EV Batteries,ev_battery,praseodymium,1
+2020,Global,EV Batteries,ev_battery,rhodium,1
+2020,Global,EV Batteries,ev_battery,samarium,1
+2020,Global,EV Batteries,ev_battery,silicon metal,1
+2020,Global,EV Batteries,ev_battery,silver,1
+2020,Global,EV Batteries,ev_battery,steel,1
+2020,Global,EV Batteries,ev_battery,tantalum,1
+2020,Global,EV Batteries,ev_battery,terbium,1
+2020,Global,EV Batteries,ev_battery,titanium,1
+2020,Global,EV Batteries,ev_battery,vanadium,1
+2020,Global,EV Batteries,ev_battery,zinc,1
+2020,Global,EV Batteries,ev_battery,zirconium,1
+2060,Global,EV Batteries,ev_battery,aluminium,1
+2060,Global,EV Batteries,ev_battery,cerium,1
+2060,Global,EV Batteries,ev_battery,chromium,1
+2060,Global,EV Batteries,ev_battery,cobalt,1
+2060,Global,EV Batteries,ev_battery,copper,1
+2060,Global,EV Batteries,ev_battery,dysprosium,1
+2060,Global,EV Batteries,ev_battery,erbium,1
+2060,Global,EV Batteries,ev_battery,europium,1
+2060,Global,EV Batteries,ev_battery,gadolinium,1
+2060,Global,EV Batteries,ev_battery,gallium,1
+2060,Global,EV Batteries,ev_battery,germanium,1
+2060,Global,EV Batteries,ev_battery,indium,1
+2060,Global,EV Batteries,ev_battery,lanthanum,1
+2060,Global,EV Batteries,ev_battery,lead,1
+2060,Global,EV Batteries,ev_battery,lithium,1
+2060,Global,EV Batteries,ev_battery,magnesium,1
+2060,Global,EV Batteries,ev_battery,manganese,1
+2060,Global,EV Batteries,ev_battery,neodymium,1
+2060,Global,EV Batteries,ev_battery,nickel,1
+2060,Global,EV Batteries,ev_battery,niobium,1
+2060,Global,EV Batteries,ev_battery,palladium,1
+2060,Global,EV Batteries,ev_battery,praseodymium,1
+2060,Global,EV Batteries,ev_battery,rhodium,1
+2060,Global,EV Batteries,ev_battery,samarium,1
+2060,Global,EV Batteries,ev_battery,silicon metal,1
+2060,Global,EV Batteries,ev_battery,silver,1
+2060,Global,EV Batteries,ev_battery,steel,1
+2060,Global,EV Batteries,ev_battery,tantalum,1
+2060,Global,EV Batteries,ev_battery,tellurium,1
+2060,Global,EV Batteries,ev_battery,terbium,1
+2060,Global,EV Batteries,ev_battery,titanium,1
+2060,Global,EV Batteries,ev_battery,vanadium,1
+2060,Global,EV Batteries,ev_battery,ytterbium,1
+2060,Global,EV Batteries,ev_battery,yttrium,1
+2060,Global,EV Batteries,ev_battery,zinc,1
+2060,Global,EV Batteries,ev_battery,zirconium,1
+2020,Global,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,aluminium,1
+2020,Global,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,copper,1
+2020,Global,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,steel,1
+2060,Global,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,aluminium,1
+2060,Global,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,copper,1
+2060,Global,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,steel,1
+2020,Global,Hydrogen Production,hydrogen,aluminium,1
+2020,Global,Hydrogen Production,hydrogen,copper,1
+2020,Global,Hydrogen Production,hydrogen,steel,1
+2060,Global,Hydrogen Production,hydrogen,aluminium,1
+2060,Global,Hydrogen Production,hydrogen,copper,1
+2060,Global,Hydrogen Production,hydrogen,steel,1
+2020,Global,Vehicles,all,aluminium,1
+2020,Global,Vehicles,all,chromium,1
+2020,Global,Vehicles,all,cobalt,1
+2020,Global,Vehicles,all,copper,1
+2020,Global,Vehicles,all,erbium,1
+2020,Global,Vehicles,all,gadolinium,1
+2020,Global,Vehicles,all,gallium,1
+2020,Global,Vehicles,all,germanium,1
+2020,Global,Vehicles,all,glass,1
+2020,Global,Vehicles,all,indium,1
+2020,Global,Vehicles,all,lead,1
+2020,Global,Vehicles,all,lithium,1
+2020,Global,Vehicles,all,magnesium,1
+2020,Global,Vehicles,all,manganese,1
+2020,Global,Vehicles,all,neodymium,1
+2020,Global,Vehicles,all,nickel,1
+2020,Global,Vehicles,all,niobium,1
+2020,Global,Vehicles,all,palladium,1
+2020,Global,Vehicles,all,praseodymium,1
+2020,Global,Vehicles,all,rhodium,1
+2020,Global,Vehicles,all,samarium,1
+2020,Global,Vehicles,all,silicon metal,1
+2020,Global,Vehicles,all,silver,1
+2020,Global,Vehicles,all,steel,1
+2020,Global,Vehicles,all,tantalum,1
+2020,Global,Vehicles,all,terbium,1
+2020,Global,Vehicles,all,titanium,1
+2020,Global,Vehicles,all,vanadium,1
+2020,Global,Vehicles,all,wood,1
+2020,Global,Vehicles,all,zinc,1
+2020,Global,Vehicles,all,zirconium,1
+2060,Global,Vehicles,all,aluminium,1
+2060,Global,Vehicles,all,cerium,1
+2060,Global,Vehicles,all,chromium,1
+2060,Global,Vehicles,all,cobalt,1
+2060,Global,Vehicles,all,copper,1
+2060,Global,Vehicles,all,dysprosium,1
+2060,Global,Vehicles,all,erbium,1
+2060,Global,Vehicles,all,europium,1
+2060,Global,Vehicles,all,gadolinium,1
+2060,Global,Vehicles,all,gallium,1
+2060,Global,Vehicles,all,germanium,1
+2060,Global,Vehicles,all,glass,1
+2060,Global,Vehicles,all,indium,1
+2060,Global,Vehicles,all,lanthanum,1
+2060,Global,Vehicles,all,lead,1
+2060,Global,Vehicles,all,lithium,1
+2060,Global,Vehicles,all,magnesium,1
+2060,Global,Vehicles,all,manganese,1
+2060,Global,Vehicles,all,neodymium,1
+2060,Global,Vehicles,all,nickel,1
+2060,Global,Vehicles,all,niobium,1
+2060,Global,Vehicles,all,palladium,1
+2060,Global,Vehicles,all,praseodymium,1
+2060,Global,Vehicles,all,rhodium,1
+2060,Global,Vehicles,all,samarium,1
+2060,Global,Vehicles,all,silicon metal,1
+2060,Global,Vehicles,all,silver,1
+2060,Global,Vehicles,all,steel,1
+2060,Global,Vehicles,all,tantalum,1
+2060,Global,Vehicles,all,tellurium,1
+2060,Global,Vehicles,all,terbium,1
+2060,Global,Vehicles,all,titanium,1
+2060,Global,Vehicles,all,vanadium,1
+2060,Global,Vehicles,all,wood,1
+2060,Global,Vehicles,all,ytterbium,1
+2060,Global,Vehicles,all,yttrium,1
+2060,Global,Vehicles,all,zinc,1
+2060,Global,Vehicles,all,zirconium,1

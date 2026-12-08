@@ -38,10 +38,10 @@ def interpolate_eol_rates(
 
 def build_region_array(df: pd.DataFrame,
                        regions: list,
-                       default="World") -> xr.DataArray:
+                       default="global") -> xr.DataArray:
     """DataFrame with columns time, Region, [Sector], Type, <materials...>
     -> DataArray (time, Region, Type, material) over `regions`.
-    A region uses its own rows if present, otherwise the `default` ('World') rows.
+    A region uses its own rows if present, otherwise the `default` ('global') rows.
 
     """
     # create xarray
@@ -62,11 +62,11 @@ def build_region_array(df: pd.DataFrame,
 
     # expand dimension Region to include all regions (all IMAGE regions)
     # if regions have individual values (they appear in the input data specifically, e.g. 2020,CAN,Electricity,grid,0.7650,...)
-    # these values are used, if they do not appear in the input data, the general value for "World"
+    # these values are used, if they do not appear in the input data, the general value for "global"
     # is used
     out = da.reindex(Region=regions)                           # NaN where a region has no rows
     if default in labels:
-        out = out.fillna(da.sel(Region=default, drop=True))    # fill from World, broadcast
+        out = out.fillna(da.sel(Region=default, drop=True))    # fill from global, broadcast
 
     if out.isnull().any():
         raise ValueError(f"Missing values after fallback to '{default}'")

@@ -24,7 +24,14 @@ SUBTYPE_SEPARATOR = " - "
 
 # Materials covered in IMAGE-materials
 ALL_MATERIALS = [
-    'aluminium', 'brick', 'cement','cobalt', 'concrete', 'copper', 'glass','lead', 'lithium', 'manganese','neodymium','nickel', 'plastics', 'rubber', 'steel', 'tantalum', 'titanium', 'wood'
+    "aluminium", "cerium", "chromium", "cobalt", "copper", "dysprosium",
+    "erbium", "europium", "gadolinium", "gallium", "germanium", "glass",
+    "gold", "indium", "iron", "lanthanum", "lead", "lithium",
+    "magnesium", "manganese", "molybdenum", "neodymium", "nickel", "niobium",
+    "palladium", "plastics", "platinum", "praseodymium", "rhodium", "rubber",
+    "samarium", "silicon metal", "silicon solar grade", "silver", "steel", "tantalum", "tellurium",
+    "terbium", "titanium", "vanadium", "wood", "ytterbium", "yttrium",
+    "zinc", "zirconium",
 ]
 
 # Regions
