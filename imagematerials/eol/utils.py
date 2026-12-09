@@ -36,44 +36,6 @@ def interpolate_eol_rates(
     # Clip to valid range
     return ds.clip(min=min_value, max=max_value)
 
-# def build_region_array(df: pd.DataFrame,
-#                        regions: list,
-#                        default="global") -> xr.DataArray:
-#     """DataFrame with columns time, Region, [Sector], Type, <materials...>
-#     -> DataArray (time, Region, Type, material) over `regions`.
-#     A region uses its own rows if present, otherwise the `default` ('global') rows.
-
-#     """
-#     # create xarray
-#     da = (
-#         df.drop(columns="Sector", errors="ignore")
-#           .set_index(["time", "Region", "Type"])  # set_index([...]) moves the id columns into the index, so the remaining columns (steel, concrete, and so on) are the materials
-#           .rename_axis(columns="material")   # all other columns = materials -> name the column axis materials
-#           .stack()                           # columns -> 'material' index level
-#           .to_xarray()                       # dims: time, Region, Type, material
-#     )
-#     da.name = "value"
-
-#     # check if there are unkown region names in the data
-#     labels = set(da.Region.values.tolist())
-#     unknown = labels - set(regions) - {default}
-#     if unknown:
-#         raise ValueError(f"Regions in file not in model regions: {sorted(unknown)}")
-
-#     # expand dimension Region to include all regions (all IMAGE regions)
-#     # if regions have individual values (they appear in the input data specifically, e.g. 2020,CAN,Electricity,grid,0.7650,...)
-#     # these values are used, if they do not appear in the input data, the general value for "global"
-#     # is used
-#     out = da.reindex(Region=regions)                           # NaN where a region has no rows
-#     if default in labels:
-#         out = out.fillna(da.sel(Region=default, drop=True))    # fill from global, broadcast
-
-#     if out.isnull().any():
-#         raise ValueError(f"Missing values after fallback to '{default}'")
-
-#     return out.transpose("time", "Region", "Type", "material")
-
-
 
 def build_region_array(df: pd.DataFrame,
                        regions: list,
