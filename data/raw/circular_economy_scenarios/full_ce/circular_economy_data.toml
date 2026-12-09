@@ -501,5 +501,6 @@ aluminium = 0.95
 
 [end_of_life.FlagRecycling.hydrogen.eol_recycling_rate_2060]
 steel = 0.93
+concrete = 0.37
 copper = 0.91
 aluminium = 0.95
