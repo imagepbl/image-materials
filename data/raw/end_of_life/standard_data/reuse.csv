@@ -1,73 +1,73 @@
 time,Region,Sector,Type,material,value
-2020,World,Buildings,all,aluminium,0.1075
-2020,World,Buildings,all,concrete,0.0
-2020,World,Buildings,all,copper,0.11
-2020,World,Buildings,all,glass,0.06
-2020,World,Buildings,all,steel,0.0363
-2020,World,Buildings,all,wood,0.1
-2020,World,EV Batteries,ev_battery,aluminium,0.0
-2020,World,EV Batteries,ev_battery,concrete,0.0
-2020,World,EV Batteries,ev_battery,copper,0.0
-2020,World,EV Batteries,ev_battery,glass,0.0
-2020,World,EV Batteries,ev_battery,steel,0.0
-2020,World,EV Batteries,ev_battery,wood,0.0
-2020,World,Electricity,all,aluminium,0.1075
-2020,World,Electricity,all,concrete,0.0
-2020,World,Electricity,all,copper,0.11
-2020,World,Electricity,all,glass,0.06
-2020,World,Electricity,all,steel,0.0525
-2020,World,Electricity,all,wood,0.1
-2020,World,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,aluminium,0.0
-2020,World,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,concrete,0.0
-2020,World,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,copper,0.0
-2020,World,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,glass,0.0
-2020,World,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,steel,0.0
-2020,World,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,wood,0.0
-2020,World,Hydrogen Production,hydrogen,aluminium,0.0
-2020,World,Hydrogen Production,hydrogen,concrete,0.0
-2020,World,Hydrogen Production,hydrogen,copper,0.0
-2020,World,Hydrogen Production,hydrogen,glass,0.0
-2020,World,Hydrogen Production,hydrogen,steel,0.0
-2020,World,Hydrogen Production,hydrogen,wood,0.0
-2020,World,Vehicles,all,aluminium,0.1075
-2020,World,Vehicles,all,concrete,0.0
-2020,World,Vehicles,all,copper,0.11
-2020,World,Vehicles,all,glass,0.06
-2020,World,Vehicles,all,steel,0.0688
-2020,World,Vehicles,all,wood,0.1
-2050,World,Buildings,all,aluminium,0.1075
-2050,World,Buildings,all,concrete,0.0
-2050,World,Buildings,all,copper,0.11
-2050,World,Buildings,all,glass,0.06
-2050,World,Buildings,all,steel,0.0363
-2050,World,Buildings,all,wood,0.1
-2050,World,EV Batteries,ev_battery,aluminium,0.0
-2050,World,EV Batteries,ev_battery,concrete,0.0
-2050,World,EV Batteries,ev_battery,copper,0.0
-2050,World,EV Batteries,ev_battery,glass,0.0
-2050,World,EV Batteries,ev_battery,steel,0.0
-2050,World,EV Batteries,ev_battery,wood,0.0
-2050,World,Electricity,all,aluminium,0.1075
-2050,World,Electricity,all,concrete,0.0
-2050,World,Electricity,all,copper,0.11
-2050,World,Electricity,all,glass,0.06
-2050,World,Electricity,all,steel,0.0525
-2050,World,Electricity,all,wood,0.1
-2050,World,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,aluminium,0.0
-2050,World,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,concrete,0.0
-2050,World,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,copper,0.0
-2050,World,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,glass,0.0
-2050,World,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,steel,0.0
-2050,World,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,wood,0.0
-2050,World,Hydrogen Production,hydrogen,aluminium,0.0
-2050,World,Hydrogen Production,hydrogen,concrete,0.0
-2050,World,Hydrogen Production,hydrogen,copper,0.0
-2050,World,Hydrogen Production,hydrogen,glass,0.0
-2050,World,Hydrogen Production,hydrogen,steel,0.0
-2050,World,Hydrogen Production,hydrogen,wood,0.0
-2050,World,Vehicles,all,aluminium,0.1075
-2050,World,Vehicles,all,concrete,0.0
-2050,World,Vehicles,all,copper,0.11
-2050,World,Vehicles,all,glass,0.06
-2050,World,Vehicles,all,steel,0.0688
-2050,World,Vehicles,all,wood,0.1
+2020,global,Buildings,all,aluminium,0.1075
+2020,global,Buildings,all,concrete,0.0
+2020,global,Buildings,all,copper,0.11
+2020,global,Buildings,all,glass,0.06
+2020,global,Buildings,all,steel,0.0363
+2020,global,Buildings,all,wood,0.1
+2020,global,EV Batteries,ev_battery,aluminium,0.0
+2020,global,EV Batteries,ev_battery,concrete,0.0
+2020,global,EV Batteries,ev_battery,copper,0.0
+2020,global,EV Batteries,ev_battery,glass,0.0
+2020,global,EV Batteries,ev_battery,steel,0.0
+2020,global,EV Batteries,ev_battery,wood,0.0
+2020,global,Electricity,all,aluminium,0.1075
+2020,global,Electricity,all,concrete,0.0
+2020,global,Electricity,all,copper,0.11
+2020,global,Electricity,all,glass,0.06
+2020,global,Electricity,all,steel,0.0525
+2020,global,Electricity,all,wood,0.1
+2020,global,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,aluminium,0.0
+2020,global,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,concrete,0.0
+2020,global,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,copper,0.0
+2020,global,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,glass,0.0
+2020,global,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,steel,0.0
+2020,global,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,wood,0.0
+2020,global,Hydrogen Production,hydrogen,aluminium,0.0
+2020,global,Hydrogen Production,hydrogen,concrete,0.0
+2020,global,Hydrogen Production,hydrogen,copper,0.0
+2020,global,Hydrogen Production,hydrogen,glass,0.0
+2020,global,Hydrogen Production,hydrogen,steel,0.0
+2020,global,Hydrogen Production,hydrogen,wood,0.0
+2020,global,Vehicles,all,aluminium,0.1075
+2020,global,Vehicles,all,concrete,0.0
+2020,global,Vehicles,all,copper,0.11
+2020,global,Vehicles,all,glass,0.06
+2020,global,Vehicles,all,steel,0.0688
+2020,global,Vehicles,all,wood,0.1
+2050,global,Buildings,all,aluminium,0.1075
+2050,global,Buildings,all,concrete,0.0
+2050,global,Buildings,all,copper,0.11
+2050,global,Buildings,all,glass,0.06
+2050,global,Buildings,all,steel,0.0363
+2050,global,Buildings,all,wood,0.1
+2050,global,EV Batteries,ev_battery,aluminium,0.0
+2050,global,EV Batteries,ev_battery,concrete,0.0
+2050,global,EV Batteries,ev_battery,copper,0.0
+2050,global,EV Batteries,ev_battery,glass,0.0
+2050,global,EV Batteries,ev_battery,steel,0.0
+2050,global,EV Batteries,ev_battery,wood,0.0
+2050,global,Electricity,all,aluminium,0.1075
+2050,global,Electricity,all,concrete,0.0
+2050,global,Electricity,all,copper,0.11
+2050,global,Electricity,all,glass,0.06
+2050,global,Electricity,all,steel,0.0525
+2050,global,Electricity,all,wood,0.1
+2050,global,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,aluminium,0.0
+2050,global,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,concrete,0.0
+2050,global,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,copper,0.0
+2050,global,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,glass,0.0
+2050,global,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,steel,0.0
+2050,global,Fossil Fuel Infrastructure,fossil_fuel_infrastructure,wood,0.0
+2050,global,Hydrogen Production,hydrogen,aluminium,0.0
+2050,global,Hydrogen Production,hydrogen,concrete,0.0
+2050,global,Hydrogen Production,hydrogen,copper,0.0
+2050,global,Hydrogen Production,hydrogen,glass,0.0
+2050,global,Hydrogen Production,hydrogen,steel,0.0
+2050,global,Hydrogen Production,hydrogen,wood,0.0
+2050,global,Vehicles,all,aluminium,0.1075
+2050,global,Vehicles,all,concrete,0.0
+2050,global,Vehicles,all,copper,0.11
+2050,global,Vehicles,all,glass,0.06
+2050,global,Vehicles,all,steel,0.0688
+2050,global,Vehicles,all,wood,0.1

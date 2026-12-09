@@ -24,7 +24,7 @@ SUBTYPE_SEPARATOR = " - "
 
 # Materials covered in IMAGE-materials
 ALL_MATERIALS = [
-    "aluminium", "cerium", "chromium", "cobalt", "copper", "dysprosium",
+    "aluminium", "cerium", "chromium", "cobalt", "concrete", "copper", "dysprosium",
     "erbium", "europium", "gadolinium", "gallium", "germanium", "glass",
     "gold", "indium", "iron", "lanthanum", "lead", "lithium",
     "magnesium", "manganese", "molybdenum", "neodymium", "nickel", "niobium",
