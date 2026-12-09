@@ -462,6 +462,16 @@ copper = 0.33
 glass = 0.68
 aluminium = 0.345
 
+[end_of_life.FlagLifetimeExtension.ev_batteries.eol_reuse_rate_2060]
+steel = 0.238
+copper = 0.33
+aluminium = 0.345
+
+[end_of_life.FlagLifetimeExtension.hydrogen.eol_reuse_rate_2060]
+steel = 0.238
+copper = 0.33
+aluminium = 0.345
+
 [end_of_life.FlagRecycling.buildings.eol_recycling_rate_2060]
 steel = 0.92
 concrete = 0.37

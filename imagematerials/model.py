@@ -12,7 +12,11 @@ from pint import UnitRegistry
 from imagematerials.concepts import KnowledgeGraph
 from imagematerials.lifetimes import lifetimes_to_matrix
 from imagematerials.maintenance import Maintenance
-from imagematerials.vehicles.constants import EV_VEHICLE_TYPES
+from imagematerials.vehicles.constants import EV_VEHICLE_TYPES, EV_BATTERY_TYPES, VEHICLES_PASSENGER_TYPES, VEHICLES_FREIGHT_TYPES
+from imagematerials.buildings.constants import BUILDINGS_COMMERCIAL_TYPES, BUILDINGS_URBAN_TYPES, BUILDINGS_RURAL_TYPES
+from imagematerials.electricity.constants import ELECTRICITY_STATIONARY_STORAGE_TYPES_ALL, EPG_TECHNOLOGIES_FINAL, ELECTRICITY_GRID_TYPES
+from imagematerials.hydrogen.constants import HYDROGEN_PRODUCTION_TYPES
+from imagematerials.fossil_fuels.constants import FF_TECHNOLOGIES
 
 REGION = prism.Dimension("Region")
 STOCK_TYPE = prism.Dimension("Type")
@@ -839,8 +843,10 @@ class EndOfLife(prism.Model):
     material: prism.Coords[MATERIAL_TYPE]
 
     # Data dependencies
-    input_data: tuple[str] = ("collection", "reuse", "recycling", "inflow_materials", "outflow_by_cohort_materials") # outflow_by_cohort_materials currently summed over cohorts
-    output_data: tuple[str] = ("sum_outflow","sum_inflow", "collected_materials","reusable_materials", "recyclable_materials","losses_materials", "virgin_materials")
+    input_data: tuple[str] = ("collection", "reuse", "recycling", "inflow_materials", "inflow_battery_materials",
+                              "outflow_by_cohort_materials", "outflow_battery_materials") # outflow_by_cohort_materials currently summed over cohorts
+    output_data: tuple[str] = ("sum_outflow","sum_inflow", "collected_materials","reusable_materials", 
+                               "recyclable_materials","losses_materials", "virgin_materials")
 
     # Output data
     sum_outflow: prism.TimeVariable[REGION, STOCK_TYPE, MATERIAL_TYPE, "kg"] = prism.export()
@@ -855,10 +861,9 @@ class EndOfLife(prism.Model):
     def compute_initial_values(self, timeline: prism.Timeline):
         pass
 
-    def compute_values(self, time: prism.Time, inflow_materials, outflow_by_cohort_materials, collection, reuse, recycling):
-        """
-        Computes reused material within sector and recyclable material from each sector/type, given collection, 
-        reuse and recycling rates at each time step 
+    def compute_values(self, time: prism.Time, inflow_materials, inflow_battery_materials, outflow_by_cohort_materials, outflow_battery_materials, collection, reuse, recycling):
+        """Computes reused material within sector and recyclable material from each sector/type, 
+        given collection, reuse and recycling rates at each time step 
 
         Parameters
         ----------
@@ -874,50 +879,44 @@ class EndOfLife(prism.Model):
             Reuse rate data by material and type.
         recycling: xr.DataArray
             Recycling rate data by material and type.
+
         """
         t, dt = time.t, time.dt
+
+        # standardize battery inflow/outflow (Type are the vehicle types, which are not needed here 
+        # -  sum over them, while BatteryType needs to be renamed to Type for the following steps to work)
+        outflow_battery_t = outflow_battery_materials[0].to_array().sel(time=t).sum("Type").rename({"BatteryType": "Type"})
+        inflow_battery_t = inflow_battery_materials[0].to_array().sel(time=t).sum("Type").rename({"BatteryType": "Type"})
+        #  select current time step for all other outflows (by cohort) and append battery outflow to the list
+        outflow_t_all = [o[t] for o in outflow_by_cohort_materials]
+        outflow_t_all.append(outflow_battery_t)
+        inflow_t_all = [i[t] for i in inflow_materials]
+        inflow_t_all.append(inflow_battery_t)     
+
         type_dict = {
-            'passenger': ['Bikes', 
-                          'Cars - BEV', 'Cars - FCV', 'Cars - HEV','Cars - ICE', 'Cars - PHEV', 'Cars - Trolley', 
-                          'Light Commercial Vehicles - BEV','Light Commercial Vehicles - FCV','Light Commercial Vehicles - HEV','Light Commercial Vehicles - ICE','Light Commercial Vehicles - PHEV','Light Commercial Vehicles - Trolley',
-                          'Regular Buses - PHEV', 'Regular Buses - Trolley','Regular Buses - BEV', 'Regular Buses - FCV','Regular Buses - HEV', 'Regular Buses - ICE',
-                          'Midi Buses - BEV','Midi Buses - FCV', 'Midi Buses - HEV', 'Midi Buses - ICE','Midi Buses - PHEV', 'Midi Buses - Trolley',                        
-                          'Trains','High Speed Trains',
-                          'Passenger Planes',       
-        ],
-            'freight': ['Freight Planes',
-                        'Medium Freight Trucks - BEV', 'Medium Freight Trucks - FCV','Medium Freight Trucks - HEV', 'Medium Freight Trucks - ICE','Medium Freight Trucks - PHEV', 'Medium Freight Trucks - Trolley',
-                        'Freight Trains',
-                        'Small Ships','Inland Ships','Medium Ships','Large Ships', 'Very Large Ships',
-                        'Heavy Freight Trucks - BEV', 'Heavy Freight Trucks - FCV','Heavy Freight Trucks - HEV', 'Heavy Freight Trucks - ICE','Heavy Freight Trucks - PHEV', 'Heavy Freight Trucks - Trolley'
-        ],
-            'urban': ["Appartment - Urban","Detached - Urban","High-rise - Urban", "Semi-detached - Urban",    
-        ],
+            "passenger": VEHICLES_PASSENGER_TYPES,
+            "freight": VEHICLES_FREIGHT_TYPES,
 
-            'rural': ["Appartment - Rural","Detached - Rural","High-rise - Rural", "Semi-detached - Rural",
-        ],
-            
-            'commercial': ["Office","Retail+","Hotels+","Govt+"
-        ],
-            'generation':[ 'SPV', 'SPVR', 'CSP', 'WON', 'WOFF',
-            'WAVE', 'HYD', 'OREN', 'GEO', 'H2P', 'NUC', 'FREE12', 'ClST', 'OlST',
-            'NGOT', 'BioST', 'IGCC', 'OlCC', 'NGCC', 'BioCC', 'ClCS', 'OlCS',
-            'NGCS', 'BioCS', 'ClCHP', 'OlCHP', 'NGCHP', 'BioCHP', 'ClCHPCS',
-            'OlCHPCS', 'NGCHPCS', 'BioCHPCS', 'GeoCHP', 'H2CHP'
-            ],
+            "urban": BUILDINGS_URBAN_TYPES,
+            "rural": BUILDINGS_RURAL_TYPES,
+            "commercial": BUILDINGS_COMMERCIAL_TYPES,
 
-            'grid':['HV - Lines - Overhead','HV - Lines - Underground','HV - Substations', 'HV - Transformers',
-                    'LV - Lines - Overhead','LV - Lines - Underground','LV - Substations', 'LV - Transformers', 
-                    'MV - Lines - Overhead', 'MV - Lines - Underground','MV - Substations', 'MV - Transformers' 
-            ],
+            "generation": EPG_TECHNOLOGIES_FINAL,
+            "grid": ELECTRICITY_GRID_TYPES,
+            "storage": ELECTRICITY_STATIONARY_STORAGE_TYPES_ALL,
 
-            'storage': ["PHS", 'Compressed Air', 'Deep-cycle Lead-Acid', 'Flywheel', 'Hydrogen FC', 'LFP', 'LMO', 'LTO', 'Lithium Ceramic', 'Lithium Sulfur', 'Lithium-air',
-                        'NCA', 'NMC', 'NiMH', 'Sodium-Sulfur', 'Vanadium Redox', 'ZEBRA', 'Zinc-Bromide']
+            "ev_battery": EV_BATTERY_TYPES,
+
+            "fossil_fuel_infrastructure": FF_TECHNOLOGIES,
+
+            "hydrogen": HYDROGEN_PRODUCTION_TYPES,
         }
 
         self.sum_outflow[t] = prism.Q_(0.0, 'kg')
-        for outflow in outflow_by_cohort_materials:
-            outflow_t = outflow[t] 
+        for outflow_t in outflow_t_all:
+
+            # convert to kg for all outflows (to ensure consistent units and no silent unit conversion errors)
+            outflow_t = outflow_t.pint.to("kg")
 
             # sum over subtypes to supertypes
             for supertype, subtypes in type_dict.items():
@@ -966,8 +965,11 @@ class EndOfLife(prism.Model):
                 self.losses_materials[t].loc[coords] = losses_materials
         
         # calculate virgin materials needed (based on recyclables and reusables, fix this in hybrid version)
-        for inflow in inflow_materials:
-            inflow_t = inflow[t]
+        for inflow_t in inflow_t_all:
+
+            # convert to kg for all inflows (to ensure consistent units and no silent unit conversion errors)
+            inflow_t = inflow_t.pint.to("kg")
+
             for supertype, subtypes in type_dict.items():                   # sum over subtypes to supertypes
                 available = set(map(str, inflow_t.coords["Type"].values))   # available subtypes in inflow
                 present = [st for st in subtypes if st in available]        # present subtypes in inflow (defined above)

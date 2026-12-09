@@ -24,3 +24,13 @@ EOL_TYPE = prism.Dimension("eoltype", [
     "surpluslosses"
 ]
 )
+
+SECTOR_OF_TYPE = {
+    "grid": "Electricity", "storage": "Electricity", "generation": "Electricity",
+    "commercial": "Buildings", "rural": "Buildings", "urban": "Buildings",
+    "passenger": "Vehicles", "freight": "Vehicles",
+    "ev_battery": "EV Batteries",
+    "fossil_fuel_infrastructure": "Fossil Fuel Infrastructure",
+    "hydrogen": "Hydrogen Production",
+}
+MODEL_TYPES = list(SECTOR_OF_TYPE)    # the types the model uses (no "all")

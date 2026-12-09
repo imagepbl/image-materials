@@ -22,6 +22,17 @@ T_SUBRATE = Q_(2015, 'year')
 TRADE_YEAR = Q_(1971, 'year')
 SUBTYPE_SEPARATOR = " - "
 
+# Materials covered in IMAGE-materials
+ALL_MATERIALS = [
+    "aluminium", "cerium", "chromium", "cobalt", "concrete", "copper", "dysprosium",
+    "erbium", "europium", "gadolinium", "gallium", "germanium", "glass",
+    "gold", "indium", "iron", "lanthanum", "lead", "lithium",
+    "magnesium", "manganese", "molybdenum", "neodymium", "nickel", "niobium",
+    "palladium", "plastics", "platinum", "praseodymium", "rhodium", "rubber",
+    "samarium", "silicon metal", "silicon solar grade", "silver", "steel", "tantalum", "tellurium",
+    "terbium", "titanium", "vanadium", "wood", "ytterbium", "yttrium",
+    "zinc", "zirconium",
+]
 
 # Regions
 IMAGE_REGIONS = [
