@@ -277,17 +277,17 @@ for PHS_type in ['PHS']:
 # for V2G_type in ['V2G']:                                  # remove the hasthag once V2G is included.
 #     kgraph_e[PHS_type].inherits_from = "Storage|V2G"
 
-for mechanical_storage_types in ['Compressed Air', 'Flywheel']:
-    kgraph_e[mechanical_storage_types].inherits_from = "Storage|Other"
+# for mechanical_storage_types in ['Compressed Air', 'Flywheel']:
+#     kgraph_e[mechanical_storage_types].inherits_from = "Storage|Other"
 
-for lithium_battery_types in ['LFP', 'LMO', 'LTO', 'Lithium Ceramic', 'Lithium Sulfur', 'Lithium-air', 'NCA', 'NMC']:
-    kgraph_e[lithium_battery_types].inherits_from = "Storage|Other"
+for battery_types in ['LFP', 'high-nickel', 'low-nickel', 'Na-ion']:
+    kgraph_e[battery_types].inherits_from = "Storage|Other"
 
 # for molten_salt_and_flow_battery_types in []:
 #     kgraph_e[molten_salt_and_flow_battery_types].inherits_from = "Molten Salt and Flow Battery"
 
-for other_types in ['Deep-cycle Lead-Acid','Hydrogen FC', 'NiMH','Sodium-Sulfur', 'Vanadium Redox' ,'ZEBRA', 'Zinc-Bromide']: 
-    kgraph_e[other_types].inherits_from = "Storage|Other"
+# for other_types in ['Deep-cycle Lead-Acid','Hydrogen FC', 'NiMH','Sodium-Sulfur', 'Vanadium Redox' ,'ZEBRA', 'Zinc-Bromide']: 
+#     kgraph_e[other_types].inherits_from = "Storage|Other"
 
 
 TAG_WHITELISTS ={
