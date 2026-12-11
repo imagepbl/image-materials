@@ -20,6 +20,8 @@ FlagLightweightingGeneration = false
 FlagLifetimeExtensionGeneration = true
 FlagLightweightingGrid = false
 FlagLifetimeExtensionGrid = true
+# if true, a higher capacity is assumed for PHS, thereby reducing battery storage needs (default=false)
+FlagPumpedHydroStorageHighScenario = false
 
 [end_of_life]
 FlagLifetimeExtension = true

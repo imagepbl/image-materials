@@ -14,7 +14,7 @@ from imagematerials.lifetimes import lifetimes_to_matrix
 from imagematerials.maintenance import Maintenance
 from imagematerials.vehicles.constants import EV_VEHICLE_TYPES, EV_BATTERY_TYPES, VEHICLES_PASSENGER_TYPES, VEHICLES_FREIGHT_TYPES
 from imagematerials.buildings.constants import BUILDINGS_COMMERCIAL_TYPES, BUILDINGS_URBAN_TYPES, BUILDINGS_RURAL_TYPES
-from imagematerials.electricity.constants import ELECTRICITY_STATIONARY_STORAGE_TYPES_ALL, EPG_TECHNOLOGIES_FINAL, ELECTRICITY_GRID_TYPES
+from imagematerials.electricity.constants import ELECTRICITY_STATIONARY_STORAGE_TYPES_ALL, EPG_TECHNOLOGIES_FINAL, ELECTRICITY_GRID_TYPES, MINIMUM_FRACTION_GRID_STORAGE
 from imagematerials.hydrogen.constants import HYDROGEN_PRODUCTION_TYPES
 from imagematerials.fossil_fuels.constants import FF_TECHNOLOGIES
 
@@ -1191,7 +1191,8 @@ class EvBatteryLinkModule(prism.Model):
 
         At timestep `t`, subtract the total EV battery storage (V2G) from the given 
         storage stock demand (where storage capacity provided by PHS was already subtracted 
-        in preprocessing) and ensure the remaining stock demand is non-negative.   
+        in preprocessing). The remaining stock demand is floored at 10% of the original
+        (pre-V2G) demand, so EV storage can never cover more than 90% of it.   
 
         Parameters
         ----------
@@ -1202,7 +1203,11 @@ class EvBatteryLinkModule(prism.Model):
         t, dt = time.t, time.dt
 
         stock_ev_storage = self.stock_battery_kWh_v2g.loc[t].sum(["BatteryType","Type"]) # stock_ev_storage has dims ('Region',)
-        self.stocks.loc[t] = (self.stocks_non_phs.loc[t] - stock_ev_storage).clip(min=prism.Q_(0,self.set_unit_flexible)) # clip: cannot be negative
+
+        stocks_non_phs_t = self.stocks_non_phs.loc[t]
+        min_remaining = MINIMUM_FRACTION_GRID_STORAGE * stocks_non_phs_t  # lower limit: 10% of the original value, per region
+
+        self.stocks.loc[t] = (self.stocks_non_phs.loc[t] - stock_ev_storage).clip(min=min_remaining)
 
 @prism.interface
 class ElectricVehicleBatteries(prism.Model):

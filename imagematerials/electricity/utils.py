@@ -853,7 +853,7 @@ def _build_status_timeseries_phs_data(df: pd.DataFrame,
 def derive_phs_installed_capacity(data: list,
                                   factor_phs_growth_rel_demand: float = 0.5,
                                   mean_discharge_duration: float = 10,
-                                  flag_phs: str = "phs_low"):
+                                  flag_phs: str = "low"):
     """Derive installed pumped hydro storage (PHS) power and energy capacity across IMAGE regions
     from historical data, pipeline projects, and demand-linked growth assumptions.
 
@@ -906,15 +906,15 @@ def derive_phs_installed_capacity(data: list,
         Assumed mean discharge duration in hours, used to convert power capacity (MW)
         to energy capacity (MWh). Default is ``10``.
 
-    flag_phs : {'phs_low', 'phs_high'}, optional
+    flag_phs : {'low', 'high'}, optional
         Scenario selector:
 
-        - ``'phs_low'``: Adds only *under construction* and *planned regulator approved*
+        - ``'low'``: Adds only *under construction* and *planned regulator approved*
           projects; capacity is held constant after 2060.
-        - ``'phs_high'``: Adds all pipeline categories (including *pending approval* and
+        - ``'high'``: Adds all pipeline categories (including *pending approval* and
           *announced*); capacity grows after 2060 proportional to storage energy demand.
 
-        Default is ``'phs_low'``.
+        Default is ``'low'``.
 
     Returns
     -------
@@ -1051,11 +1051,11 @@ def derive_phs_installed_capacity(data: list,
     xr_announced = _build_status_timeseries_phs_data(df_data3, "announced", 2035, 2060, shares, unit_data3)
 
     time = np.arange(phs.time.min().item(), 2061)
-    if flag_phs == "phs_low":
+    if flag_phs == "low":
         uc = xr_under_construction.reindex(time=time, method="ffill").fillna(0)
         pra = xr_planned_regulator_approved.reindex(time=time).fillna(0)
         phs_2060 = phs + uc + pra
-    elif flag_phs == "phs_high":
+    elif flag_phs == "high":
         uc = xr_under_construction.reindex(time=time, method="ffill").fillna(0)
         pra = xr_planned_regulator_approved.reindex(time=time).fillna(0)
         ppa = xr_planned_pending_approval.reindex(time=time).fillna(0)
@@ -1065,11 +1065,11 @@ def derive_phs_installed_capacity(data: list,
     #---------------------------------------------------------------------------------------------------
     # extrapolating future data (2060-2100)
 
-    if flag_phs == "phs_low":
+    if flag_phs == "low":
         # for the low PHS scenario, we assume that after 2060, the capacity remains constant at the 2060 
         # level (i.e., no further growth after 2060)
         phs_power = phs_2060.reindex(time=np.arange(phs.time.min().item(), 2101), method="ffill").fillna(0)
-    elif flag_phs == "phs_high":
+    elif flag_phs == "high":
         # --- select relevant time range ---
         # this factor determines how strongly the growth of PHS capacity is linked to the growth of storage 
         # energy demand; a value of 0.5 means that if the storage energy demand grows by 10% from one year 
