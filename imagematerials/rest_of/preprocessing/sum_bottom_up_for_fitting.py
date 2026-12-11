@@ -1,4 +1,8 @@
-def export_material_inflows(model, output_dir="data/raw/rest-of", include_maintenance=True):
+def export_material_inflows(model, output_dir="data/raw/rest-of", include_maintenance=True, 
+                            sectors = ["buildings", "elc_gen", "elc_grid_lines", "elc_grid_add",
+                                    "elc_stor_phs", "elc_stor_other", "vehicles", "ff_extr",
+                                    "ff_proc", "ff_pipe", "ff_str", "hydrogen"]):
+    
     """Aggregate sector material inflows and export one CSV per material."""
     from pathlib import Path
 
@@ -16,10 +20,8 @@ def export_material_inflows(model, output_dir="data/raw/rest-of", include_mainte
         "cement": "nmm",
         "sand_gravel_crushed_rock": "nmm",
     }
-    sector_names = [
-        "buildings", "elc_gen", "elc_grid_lines", "elc_grid_add",
-        "elc_stor_phs", "elc_stor_other", "vehicles",
-    ]
+    sector_names = sectors
+
     image_code_to_region_name = {
         "CAN": "Canada", "USA": "US", "MEX": "Mexico", "RCAM": "Rest C.Am.",
         "BRA": "Brazil", "RSAM": "Rest S.Am.", "NAF": "N.Africa", "WAF": "W.Africa",
