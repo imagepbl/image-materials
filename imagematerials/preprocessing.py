@@ -14,6 +14,7 @@ from imagematerials.hydrogen.preprocessing.main import get_preprocessing_data_hy
 from imagematerials.appliances.preprocessing.main import appliances_preprocessing
 from imagematerials.rest_of.preprocessing.main import rest_of_preprocessing as prep_rest
 from imagematerials.eol.preprocessing import eol_preprocessing as prep_eol
+from imagematerials.infrastructure.preprocessing import get_preprocessing_data_infrastructure as prep_infra
 
 from imagematerials.fossil_fuels.preprocessing.main import get_preprocessing_data_extraction as prep_ff_extr
 from imagematerials.fossil_fuels.preprocessing.main import get_preprocessing_data_processing as prep_ff_proc
@@ -131,6 +132,17 @@ def _get_hydrogen_prep_data(base_dir, climate_policy_scenario_dir, circular_econ
                              resource_efficiency_flags)
     return prep_data
 
+def _get_infrastructure_prep_data(base_dir, climate_policy_scenario_dir, circular_economy_data_file,
+                                  resource_efficiency_flags_file=None):
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        climate_policy_config = read_climate_policy_config(climate_policy_scenario_dir)
+        circular_economy_config = read_circular_economy_data(circular_economy_data_file)
+        resource_efficiency_flags = read_resource_efficiency_flags(resource_efficiency_flags_file)
+        prep_data = prep_infra(base_dir, climate_policy_config, circular_economy_config,
+                               resource_efficiency_flags)
+    return prep_data
+
 def _get_rest_prep_data(base_dir, climate_policy_scenario_dir, scenario_name,
                         resource_efficiency_flags_file=None):
     prep_data = prep_rest(base_dir, climate_policy_scenario_dir, scenario_name,
@@ -193,6 +205,12 @@ def _get_electricity_sector(prep_data):
 def _get_hydrogen_sector(prep_data):
     sec_hydrogen = Sector("hydrogen", prep_data, check_coordinates=False)
     return sec_hydrogen
+
+
+def _get_infrastructure_sector(prep_data):
+    # check_coordinates=False: permanent_aggregate_mi only covers the active types,
+    # while stocks and material_intensities also contain the obsolete types
+    return Sector("infrastructure", prep_data, check_coordinates=False)
 
 
 def _get_appliances_sector(prep_data):
@@ -304,6 +322,11 @@ def get_preprocessing_data(
                                                  climate_policy_scenario_dir,
                                                  circular_economy_data_file,
                                                  resource_efficiency_flags_file)
+        elif sector == "infrastructure":
+            prep_data = _get_infrastructure_prep_data(base_dir, climate_policy_scenario_dir,
+                                                      circular_economy_data_file,
+                                                      resource_efficiency_flags_file)
+
         elif sector == "rest_of":
             prep_data = _get_rest_prep_data(base_dir, climate_policy_scenario_dir,
                                             scenario_name, resource_efficiency_flags_file)
@@ -333,6 +356,8 @@ def get_preprocessing_data(
         return _get_fossilfuels_sector(prep_data)
     elif sector == "appliances":
         return _get_appliances_sector(prep_data)
+    elif sector == "infrastructure":
+        return _get_infrastructure_sector(prep_data)
     elif sector == "rest_of":
         return prep_data
     elif sector == "eol":

@@ -76,17 +76,45 @@ def _to_image_regions(results: dict) -> dict:
         results[key] = value.assign_coords(Region=codes).sel(Region=IMAGE_REGIONS)
     return results
 
-def get_preprocessing_data_infrastructure(path_base: Path, scen_folder: str, start_year: int = 1971, end_year: int = 2100):
-    """
-    Reads data from SSP2 and IMAGE folders, calculates infrastructure stocks
-    and returns it as a dictionary ready for the GenericStocks model.
+def get_preprocessing_data_infrastructure(base_dir: Path,
+                                          climate_policy_config: dict,
+                                          circular_economy_config: dict = None,
+                                          resource_efficiency_flags: dict = None) -> dict:
+    """Preprocess the infrastructure data (roads, rail, bridges, tunnels, parking).
+
+    Reads the IMAGE scenario output (transport activity, GDP, population) and the
+    infrastructure input data, calculates the infrastructure stocks and returns
+    them as a dictionary ready for the GenericStocks and MaterialIntensities models.
+
+    Parameters
+    ----------
+    base_dir:
+        Path to the base directory in which the input files are located (``data/raw``).
+        Not used yet: the infrastructure input data are still read from
+        ``imagematerials/infrastructure/dependant_files``.
+    climate_policy_config:
+        Climate policy configuration (from ``read_climate_policy_config``); the IMAGE
+        scenario data are read from its ``config_file_path``.
+    circular_economy_config:
+        Circular economy configuration. Not used yet: no circular economy measures
+        are implemented for infrastructure.
+    resource_efficiency_flags:
+        Resource efficiency flags. Not used yet, see circular_economy_config.
+
+    Returns
+    -------
+    preprocessing_results:
+        Dictionary containing stocks, lifetimes, material_intensities, knowledge_graph,
+        set_unit_flexible, and the infrastructure-specific active_types, obsolete_types,
+        obsolete_to_active_map and permanent_aggregate_mi.
+
     """
     preprocessing_results = {}
-    
+
     # Define paths
-    data_raw_dir = path_base / "data" / "raw"
-    image_dir = data_raw_dir / "image" / scen_folder
-    infra_dir = path_base / "imagematerials" / "infrastructure" / "dependant_files"
+    image_dir = Path(climate_policy_config["config_file_path"])
+    assert image_dir.is_dir(), image_dir
+    infra_dir = Path(__file__).resolve().parent / "dependant_files"
     tripi_dir = infra_dir / "TRIPI-fut"
     grid_dir = infra_dir / "grid_data"
     
@@ -1480,11 +1508,11 @@ def get_preprocessing_data_infrastructure(path_base: Path, scen_folder: str, sta
     return preprocessing_results
 
 if __name__ == "__main__":
-    import sys
-    sys.path.append(str(Path(__file__).resolve().parent.parent.parent))
-    _path = Path(r"C:\IMAGE\image-materials").resolve()
+    from imagematerials.util import read_climate_policy_config
+    _data_raw = Path(__file__).resolve().parent.parent.parent / "data" / "raw"
     print("Testing get_preprocessing_data_infrastructure...")
-    res = get_preprocessing_data_infrastructure(_path, "SSP2")
+    res = get_preprocessing_data_infrastructure(
+        _data_raw, read_climate_policy_config(_data_raw / "image" / "SSP2_baseline"))
     print("Test passed! Keys extracted:", list(res.keys()))
 
 

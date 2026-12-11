@@ -7,13 +7,13 @@ import scipy
 import warnings
 from pathlib import Path
 
-from imagematerials.infrastructure.preprocessing import get_preprocessing_data_infrastructure
 from imagematerials.model import GenericStocks, MaterialIntensities
 from imagematerials.factory import ModelFactory, Sector
+from imagematerials.preprocessing import get_preprocessing_data
 from imagematerials.__main__ import export_model_netcdf, _convert_timevar
 import prism
 
-SCEN = "SSP2"
+SCEN = "SSP2_baseline"   # folder in data/raw/image
 
 # Simulation horizon — declared locally, matching the pattern used in
 # imagematerials.electricity.electricity. Adjust here if you want a different
@@ -45,9 +45,9 @@ def run_infrastructure_simulation(prep_data=None, scenario=SCEN):
     ----------
     prep_data : dict, optional
         Preprocessing dictionary from get_preprocessing_data_infrastructure.
-        If None, it is loaded from disk using `scenario`.
+        If None, it is computed for `scenario`.
     scenario : str
-        Scenario name, used only when prep_data is None.
+        IMAGE scenario folder in data/raw/image, used only when prep_data is None.
 
     Returns
     -------
@@ -60,7 +60,12 @@ def run_infrastructure_simulation(prep_data=None, scenario=SCEN):
         The preprocessing dict used (returned for downstream reporting).
     """
     if prep_data is None:
-        prep_data = get_preprocessing_data_infrastructure(path_base, scenario)
+        data_raw = path_base / "data" / "raw"
+        sec_infrastructure = get_preprocessing_data("infrastructure", data_raw,
+                                                    climate_policy_scenario_dir=data_raw / "image" / scenario)
+        prep_data = sec_infrastructure.prep_data
+    else:
+        sec_infrastructure = Sector("infrastructure", prep_data, check_coordinates=False)
 
     print("\n--- Running Infrastructure Sector Model ---")
     time_start = int(prep_data["stocks"].coords["time"].min().values)
@@ -69,8 +74,6 @@ def run_infrastructure_simulation(prep_data=None, scenario=SCEN):
     # Simulate from time_start (1911) so DSM processes stock_tail years
     # and builds proper cohort age distribution (not all stock in one cohort)
     simulation_timeline = prism.Timeline(time_start, YEAR_END, 1)
-
-    sec_infrastructure = Sector("infrastructure", prep_data, check_coordinates=False)
 
     # GenericStocks requires a Cohort coordinate definition matching complete_timeline
     if "Cohort" not in sec_infrastructure.coordinates:
