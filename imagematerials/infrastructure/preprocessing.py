@@ -17,10 +17,64 @@ import sys
 # Assuming read_mym.py is in imagematerials/
 from imagematerials.read_mym import read_mym_df
 from imagematerials.concepts import KnowledgeGraph, Node
+from imagematerials.constants import IMAGE_REGIONS
 import prism
 
 # v5 line 2192: first constructed highway — start of modern transportation era
 FIRST_YEAR_GRID = 1911
+
+# Region names used internally (from grid_data/region_load.csv and the TRIPI input files,
+# incl. the variants handled by column_mapping) -> IMAGE region codes
+INFRA_TO_IMAGE_REGION = {
+    "Canada": "CAN",
+    "USA": "USA",
+    "Mexico": "MEX",
+    "Central America": "RCAM",
+    "Brazil": "BRA",
+    "Rest of South America": "RSAM",
+    "Northern Africa": "NAF",
+    "Western Africa": "WAF",
+    "Eastern Africa": "EAF",
+    "South Africa": "SAF",
+    "Western Europe": "WEU",
+    "Central Europe": "CEU",
+    "Turkey": "TUR",
+    "Ukraine region": "UKR",
+    "Central Asia": "STAN",
+    "Russia Region": "RUS",
+    "Russia region": "RUS",
+    "Middle East": "ME",
+    "India": "INDIA",
+    "Korea": "KOR",
+    "Korea region": "KOR",
+    "China": "CHN",
+    "China region": "CHN",
+    "South Eastern Asia": "SEAS",
+    "Southeastern Asia": "SEAS",
+    "Indonesia Region": "INDO",
+    "Indonesia region": "INDO",
+    "Japan": "JAP",
+    "Oceania": "OCE",
+    "Rest of South Asia": "RSAS",
+    "Rest of Southern Africa": "RSAF",
+}
+
+
+def _to_image_regions(results: dict) -> dict:
+    """Rename the Region coordinate of all output arrays to IMAGE region codes, in IMAGE_REGIONS order."""
+    for key, value in results.items():
+        if not (isinstance(value, xr.DataArray) and "Region" in value.dims):
+            continue
+        names = [str(r) for r in value.coords["Region"].values]
+        unknown = sorted(set(names) - set(INFRA_TO_IMAGE_REGION))
+        if unknown:
+            raise ValueError(f"Unknown infrastructure region name(s) in '{key}': {unknown}")
+        codes = [INFRA_TO_IMAGE_REGION[r] for r in names]
+        missing = sorted(set(IMAGE_REGIONS) - set(codes))
+        if missing:
+            raise ValueError(f"IMAGE region(s) missing in '{key}': {missing}")
+        results[key] = value.assign_coords(Region=codes).sel(Region=IMAGE_REGIONS)
+    return results
 
 def get_preprocessing_data_infrastructure(path_base: Path, scen_folder: str, start_year: int = 1971, end_year: int = 2100):
     """
@@ -1363,7 +1417,7 @@ def get_preprocessing_data_infrastructure(path_base: Path, scen_folder: str, sta
         attrs={"loc": 0}
     )
     # Expand Time dimension for ScipySurvival
-    da_lt_weibull = da_lt_weibull.expand_dims(Time=extended_time_coords)
+    da_lt_weibull = da_lt_weibull.expand_dims(time=extended_time_coords)
 
     # 4. Rail types use FoldedNormal distribution
     # v5: stdev_mult=5, mean transitions from start_life to target_life between 2025-2050
@@ -1419,6 +1473,9 @@ def get_preprocessing_data_infrastructure(path_base: Path, scen_folder: str, sta
         "weibull": da_lt_weibull,
         "folded_norm": da_lt_foldnorm
     }
+
+    # --- 11. Switch to IMAGE region codes in IMAGE order (stocks, MIs, permanent aggregate) ---
+    preprocessing_results = _to_image_regions(preprocessing_results)
 
     return preprocessing_results
 
