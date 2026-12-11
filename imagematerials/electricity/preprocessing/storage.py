@@ -8,7 +8,7 @@ from importlib.resources import files
 
 import prism
 from imagematerials.read_mym import read_mym_df
-from imagematerials.util import convert_lifetime
+from imagematerials.util import convert_lifetime, flag_enabled
 from imagematerials.concepts import create_electricity_graph, create_image_region_graph, create_region_graph
 from imagematerials.electricity.utils import (
     derive_phs_installed_capacity,
@@ -28,7 +28,6 @@ from imagematerials.electricity.constants import (
     unit_mapping,
     mean_discharge_duration,
     factor_phs_growth_rel_demand,
-    flag_phs_scenario,
     ratio_btm_to_solar
 )
 
@@ -36,7 +35,10 @@ from imagematerials.electricity.constants import (
 #############################################################################################################
 #############################################################################################################
 
-def get_preprocessing_data_stor(path_base: str, climate_policy_config: dict, circular_economy_config: dict):
+def get_preprocessing_data_stor(path_base: str,
+                                climate_policy_config: dict,
+                                circular_economy_config: dict,
+                                resource_efficiency_flags: dict = None):
     """ Prepare all preprocessing data for stationary storage technologies (PHS and grid-scale 
     battery storage).
 
@@ -58,6 +60,9 @@ def get_preprocessing_data_stor(path_base: str, climate_policy_config: dict, cir
     circular_economy_config : dict
         Configuration dict for circular economy assumptions (currently unused,
         reserved for future use).
+    resource_efficiency_flags : dict, optional
+        Flags (true/false) indicating which CE measure or feature specified in the circular economy
+        config toml is active. Used here to specify PHS high or low scenario (default is low).
     scenario : str
         Scenario name used to locate scenario-specific external data. Falls back
         to the standard scenario if the path does not exist.
@@ -278,6 +283,11 @@ def get_preprocessing_data_stor(path_base: str, climate_policy_config: dict, cir
 
     ####################################################################################################
     # 1. Pumped Hydropower Storage
+
+    if flag_enabled(resource_efficiency_flags, "electricity", "FlagPumpedHydroStorageHighScenario"):
+        flag_phs_scenario = "high"
+    else:
+        flag_phs_scenario = "low"
 
     data_phs = [df_data1, df_data2, df_data3, df_shares_adjustment_2030, storage_energy_da]
     phs_power, phs_energy = derive_phs_installed_capacity(data_phs, factor_phs_growth_rel_demand, mean_discharge_duration, flag_phs_scenario) #mean_discharge_duration
