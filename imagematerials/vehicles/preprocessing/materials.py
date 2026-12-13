@@ -12,6 +12,7 @@ from imagematerials.vehicles.constants import (
 )
 from imagematerials.vehicles.modelling_functions import interpolate
 from imagematerials.vehicles.preprocessing.util import xarray_conversion
+from imagematerials.vehicles.constants import VEHICLE_MATERIALS
 from imagematerials.electricity.utils import interpolate_xr, apply_ce_measures_to_elc
 
 def get_maintenance_materials(standard_data_path):
@@ -21,10 +22,12 @@ def get_maintenance_materials(standard_data_path):
     )
 
     # Calculate maintenace material need in kg material per kg vehicle
-    maintenance_material_pd['lithium'] = 0
-    maintenance_material_pd['manganese'] = 0
-    maintenance_material_pd['nickel'] = 0
-    maintenance_material_pd['titanium'] = 0
+
+    # Add every material in VEHICLE_MATERIALS that isn't already a column, filled with 0
+    maintenance_material_pd = maintenance_material_pd.reindex(
+        columns=maintenance_material_pd.columns.union(VEHICLE_MATERIALS, sort=True),
+        fill_value=0,
+    )
 
     stacked_maintenance_material = maintenance_material_pd.set_index("Type").stack().rename_axis(
         index=["Type", "material"]
@@ -95,9 +98,15 @@ def get_material_fractions(data_path):
         material_fractions_typical,
         (["Cohort"], ["Type", "SubType", "material"], {"Type": ["Type", "SubType"]})
     )
-    return xr.concat(
+
+    material_fractions = xr.concat(
         (material_fractions_simple, material_fractions_typical), dim="Type"
     )
+
+    # make sure every material in VEHICLE_MATERIALS exists; missing ones get 0
+    material_fractions = material_fractions.reindex(material=VEHICLE_MATERIALS).fillna(0)
+
+    return material_fractions
 
 def get_material_intensities(data_path, circular_economy_config: dict,
                             resource_efficiency_flags: dict = None):
@@ -126,11 +135,11 @@ def get_material_intensities(data_path, circular_economy_config: dict,
         ["Cohort", "Type", "material"]
     )
 
-    material_intensities_xr: xr.DataArray = material_intensities["value"].to_xarray()
+    material_intensities_xr: xr.DataArray = material_intensities["value"].to_xarray().fillna(0)
     material_intensities_xr = prism.Q_(material_intensities_xr, "kg/count")
     material_intensities_xr = interpolate_xr(material_intensities_xr, FIRST_YEAR, END_YEAR)
 
-    material_intensities_ships_xr: xr.DataArray = material_intensities_ships["value"].to_xarray()
+    material_intensities_ships_xr: xr.DataArray = material_intensities_ships["value"].to_xarray().fillna(0)
     material_intensities_ships_xr = prism.Q_(material_intensities_ships_xr, "kg/count")
     material_intensities_ships_xr = interpolate_xr(material_intensities_ships_xr, FIRST_YEAR, END_YEAR)
 

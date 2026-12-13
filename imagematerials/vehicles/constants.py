@@ -130,7 +130,7 @@ mile_adjustment = [1, 1, 1, 1]
 
 years_range = list(range(START_YEAR, END_YEAR + 1))
 
-#%% BATTERY VEHICLE CALCULATIONS - Determine the fraction of the fleet that uses batteries, based on vehicle share files
+# BATTERY VEHICLE CALCULATIONS - Determine the fraction of the fleet that uses batteries, based on vehicle share files
 # Batteries are relevant for 1) BUSES 2) TRUCKS
 # We use fixed weight & material content assumptions, but we use the development of battery energy density 
 # (from the electricity storage calculations) to derive a changing battery capacity (and thus range)
@@ -161,6 +161,14 @@ VARIANT = "CP"
 PROJECT = "mock_project"
 FOLDER = SCEN + "_" + VARIANT
 OUTPUT_FOLDER = base_dir.joinpath("..", "..", "output", PROJECT, FOLDER)
+
+VEHICLE_MATERIALS = [
+    "aluminium", "cerium", "chromium", "cobalt", "copper", "dysprosium", "erbium", "europium",
+    "gadolinium", "gallium", "germanium", "glass", "gold", "indium", "iron", "lanthanum", "lead", 
+    "lithium", "magnesium", "manganese", "molybdenum", "neodymium", "niobium", "palladium", 
+    "plastics", "platinum", "praseodymium", "rhodium", "rubber", "samarium", "silicon metal", "silver", "steel", "tantalum",
+    "tellurium", "terbium", "titanium", "vanadium", "wood", "ytterbium", "yttrium", "zinc"
+]
 
 maintenance_lifetime_per_mode = {
     'Cars': 14,
