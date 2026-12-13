@@ -191,7 +191,7 @@ def get_vehicle_stocks(data_path: str, standard_data_path, climate_data_path, cl
         list(shares.coords["Type"].values)
 
     # Use the shares to get the stocks for each of the subtypes.
-    stocks = knowledge_graph_vehicle.rebroadcast_xarray(stocks,
+    stocks = knowledge_graph_vehicle.rebroadcast_xarray(stocks, # TODO: why rebroadcasting region here and below again?
                                                         output_coords=region_coords,
                                                         dim="Region")
     stocks = knowledge_graph_vehicle.rebroadcast_xarray(stocks,
@@ -199,6 +199,8 @@ def get_vehicle_stocks(data_path: str, standard_data_path, climate_data_path, cl
                                                         dim="Type",
                                                         shares=shares)
     stocks = prism.Q_(stocks, "count")
+
+    stocks = stocks.drop_sel(Type=["Cars - Trolley", 'Light Commercial Vehicles - Trolley', 'Medium Freight Trucks - Trolley', 'Heavy Freight Trucks - Trolley', 'Midi Buses - Trolley'])
 
     knowledge_graph_region = create_region_graph()
     return knowledge_graph_region.rebroadcast_xarray(stocks, output_coords=IMAGE_REGIONS,

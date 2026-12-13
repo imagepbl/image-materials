@@ -91,7 +91,7 @@ def get_weights(data_path: str, general_data_path: str, circular_economy_config:
             vehicle_weights_typical, base_year, target_year,
             weight_change_pc_expanded, implementation_rate
         )
-        logging.debug("implemented FlagLightweighting for Vehicles (lightweighting)")
+        logging.debug("implemented FlagLightweighting for Vehicles (lightweighting) - fraction")
 
     vehicle_weights_simple = xarray_conversion(vehicle_weights_simple, (["Cohort"], ["Type"],))
     vehicle_weights_typical = xarray_conversion(vehicle_weights_typical, (["Cohort"], ["Type", "SubType"], {"Type": ["Type", "SubType"]}))
