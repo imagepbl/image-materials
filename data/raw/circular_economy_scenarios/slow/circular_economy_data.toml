@@ -342,12 +342,12 @@ copper = 0.28
 glass = 0.68
 aluminium = 0.29
 
-[vehicles.FlagLightweighting]
+[vehicles.FlagLightweightingRelativeChange]
 base_year = 2025
 target_year = 2060
 implementation_rate = "linear"
 
-[vehicles.FlagLightweighting.non-road.weight_change_pc]
+[vehicles.FlagLightweightingRelativeChange.non-road.weight_change_pc]
 "Passenger Planes" = -4.2
 "Freight Planes" = -4.2
 Trains = -4.2
@@ -356,7 +356,7 @@ Trains = -4.2
 "Inland Ships" = -4.2
 Bikes = -4.2
 
-[vehicles.FlagLightweighting.road.weight_change_pc]
+[vehicles.FlagLightweightingRelativeChange.road.weight_change_pc]
 "Light Commercial Vehicles" = -8.2
 "Medium Freight Trucks" = -8.2
 "Heavy Freight Trucks" = -8.2
@@ -394,12 +394,12 @@ Cars = 20
 "Midi Buses" = 10
 "Regular Buses" = 10
 
-[electricity.FlagLightweightingGeneration]
+[electricity.FlagLightweightingRelativeChangeGeneration]
 base_year = 2025
 target_year = 2060
 implementation_rate = "linear"
 
-[electricity.FlagLightweightingGeneration.weight_change_pc]
+[electricity.FlagLightweightingRelativeChangeGeneration.weight_change_pc]
 SPV = -20
 SPVR = -10
 CSP = -30
@@ -460,6 +460,16 @@ concrete = 0.21
 wood = 0.455
 copper = 0.33
 glass = 0.68
+aluminium = 0.345
+
+[end_of_life.FlagLifetimeExtension.ev_batteries.eol_reuse_rate_2060]
+steel = 0.238
+copper = 0.33
+aluminium = 0.345
+
+[end_of_life.FlagLifetimeExtension.hydrogen.eol_reuse_rate_2060]
+steel = 0.238
+copper = 0.33
 aluminium = 0.345
 
 [end_of_life.FlagRecycling.buildings.eol_recycling_rate_2060]

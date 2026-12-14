@@ -10,7 +10,13 @@ import prism
 import xarray as xr
 from pint.errors import UnitStrippedWarning
 
-from imagematerials.util import dataset_to_array, pandas_to_xarray, convert_lifetime
+from imagematerials.util import (
+    dataset_to_array,
+    pandas_to_xarray,
+    interpolate_xr,
+    convert_lifetime,
+    expand_change_dict_for_subtech
+)
 from imagematerials.concepts import (
     KnowledgeGraph,
     create_electricity_graph, 
@@ -29,7 +35,6 @@ from imagematerials.electricity.constants import (
     REGIONS,
     YEAR_FIRST_GRID,
 )
-from imagematerials.util import convert_lifetime, dataset_to_array, pandas_to_xarray
 
 # from imagematerials.vehicles.constants import END_YEAR, FIRST_YEAR, REGIONS
 
@@ -109,195 +114,6 @@ def add_historic_stock(da_stock: xr.DataArray,
 
     return da_stock_extended
 
-def _extrap_to_zero(times, first_value, method='linear'):
-    """Generate values ramping from 0 at times[0] to first_value at times[-1].
-
-    Parameters
-    ----------
-    times : np.ndarray
-        Array of time steps for the ramp.
-    first_value : float
-        Target value at the end of the ramp.
-    method : str
-        'linear'      : straight line
-        'exponential' : exponential growth, slow start then accelerating
-        'logistic'    : S-curve, slow start, fast middle, slow end
-
-    """
-    n = len(times)
-    if n == 0:
-        return np.array([])
-    if n == 1:
-        return np.array([first_value])  # only one point, just return the target value
-
-    # normalized x from 0 to 1
-    x = np.linspace(0, 1, n)
-
-    if method == 'linear':
-        return first_value * x
-
-    elif method == 'exponential':
-        # exponential: y = first_value * (e^(kx) - 1) / (e^k - 1)
-        # k controls steepness; higher k = more convex (slower start)
-        k = 5
-        return first_value * (np.exp(k * x) - 1) / (np.exp(k) - 1)
-
-    elif method == 'logistic':
-        # S-curve centered at midpoint, scaled to pass through (0,0) and (1, first_value)
-        k = 10  # steepness
-        x0 = 0.5  # midpoint
-        s = 1 / (1 + np.exp(-k * (x - x0)))
-        # rescale so it passes exactly through 0 and first_value
-        s = (s - s[0]) / (s[-1] - s[0])
-        return first_value * s
-
-    else:
-        raise ValueError(f"Unknown method '{method}'. Choose 'linear', 'exponential', or 'logistic'.")
-
-def interpolate_xr(data_array: xr.DataArray, 
-                   t_start: int | float | dict,
-                   t_end: int | float,
-                   interp_method: str='linear',
-                   extrap_before: str='constant',
-                   extrap_before_method: str='linear'):
-    """Interpolate a DataArray and extend its boundary values beyond available data to span t_start - t_end.
-
-    The function performs (linear) interpolation between all existing time
-    coordinates in the input DataArray and fills values outside the
-    original time range with either the first and last available data, respectively,
-    or performs an extrapolation to 0 at t_start.
-    If t_start is a dict, different start years can be specified per Region,
-    with values linearly interpolated to 0 at the region-specific start year,
-    and zero-filled between the global t_start and the region-specific start year.
-
-    Parameters
-    ----------
-    data_array : xarray.DataArray
-        Input DataArray with a 'time' coordinate containing numeric values (e.g. 2020, 2050).
-    t_start : int, float, or dict
-        Start year for the interpolation range. If a dict, keys are Region names
-        and values are the year at which that region's data reaches 0. Regions not
-        in the dict fall back to the minimum of the dict values.
-    t_end : int or float
-        End year for the interpolation range.
-    interp_method : str, optional
-        Interpolation method to use (default is 'linear'). See xarray documentation
-        for available methods.
-    extrap_before : str, optional
-        How to handle values before the first available data point.
-        - 'constant' : fill with the first available value (default)
-        - 'zero'     : linearly ramp down to 0 at t_start (or region-specific start if t_start is a dict)
-    extrap_before_method : str, optional
-        If extrap_before is 'zero', this controls the shape of the ramp:
-        - 'linear'      : straight line (default)
-        - 'exponential' : exponential growth, slow start then accelerating
-        - 'logistic'    : S-curve, slow start, fast middle, slow end
-
-    Returns
-    -------
-    xarray.DataArray
-        DataArray interpolated across the full range from `t_start` to `t_end`
-
-    Note
-    ----
-    Units are temporarily stripped during interpolation but are reattached
-    before returning the result. The corresponding warning is suppressed.
-
-    """
-    # Determine which dimension to use
-    dim = 'time' if 'time' in data_array.dims else 'Cohort'
-
-    # The interpolations strips the unit, so save it here and reattach later
-    unit = prism.U_(data_array)
-    data_array = prism.M_(data_array)  # strip unit to avoid UnitStrippedWarning
-
-    # Get the coordinate values along that dimension
-    coord_values = data_array[dim].values
-
-    # --- Determine global t_start ---
-    if isinstance(t_start, dict):
-        global_t_start = min(t_start.values())
-    else:
-        global_t_start = t_start
-
-    new_range = np.arange(global_t_start, t_end + 1)
-
-    # --- In case NaNs exist, fill them first ---
-
-    data_array = data_array.interpolate_na(dim=dim)
-
-    # --- Handle the single-entry case ---
-    # With only one coordinate value, (linear) interpolation is undefined.
-    # Add one duplicate point at a range boundary so interp is defined and
-    # produces a constant series
-    if data_array.sizes[dim] == 1:
-        anchor = t_end if data_array[dim].values[0] != t_end else global_t_start
-        extra = data_array.isel({dim: [0]}).assign_coords({dim: [anchor]})
-        data_array = xr.concat([data_array, extra], dim=dim)
-
-    # --- Interpolate over full time range ---
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", UnitStrippedWarning)
-        da_interp = data_array.interp({dim: new_range}, method=interp_method)
-
-    # --- Fill beyond last data point (always constant) ---
-    da_interp.loc[{dim: slice(coord_values.max(), None)}] = da_interp.sel({dim: coord_values.max()})
-
-    # --- Handle extrapolation before first data point ---
-    if isinstance(t_start, dict) and 'Region' in data_array.dims:
-        # Region-specific start years — must iterate over regions
-        regions = data_array.Region.values
-        fallback_year = global_t_start #if not isinstance(t_start, dict) else min(t_start.values())
-
-        for region in regions:
-            region_start = t_start.get(region, fallback_year) if isinstance(t_start, dict) else t_start
-            first_value = float(da_interp.sel(Region=region, **{dim: coord_values.min()}).values)
-
-            if extrap_before == 'zero':
-                # ramp from 0 at region_start to first_value at coord_values.min()
-                ramp_times = np.arange(region_start, coord_values.min() + 1)
-                # ramp_values = np.linspace(0, first_value, len(ramp_times))
-                ramp_values = _extrap_to_zero(ramp_times, first_value, method=extrap_before_method)
-                da_interp.loc[{dim: ramp_times, 'Region': region}] = ramp_values
-
-                # zero-fill between global_t_start and region_start if there's a gap
-                if region_start > global_t_start:
-                    zero_times = np.arange(global_t_start, region_start)
-                    da_interp.loc[{dim: zero_times, 'Region': region}] = 0.0
-
-            else:  # 'constant'
-                da_interp.loc[{dim: slice(None, coord_values.min()), 'Region': region}] = first_value
-
-    elif isinstance(t_start, dict):
-        raise ValueError("t_start is a dict but 'Region' is not a dimension in the DataArray.")
-
-    else:
-        # Uniform t_start — broadcast directly, no need to loop over regions       
-        first_slice = da_interp.sel({dim: coord_values.min()})
-        last_slice = da_interp.sel({dim: coord_values.max()})
-
-        if extrap_before == 'zero':
-            ramp_times = np.arange(global_t_start, coord_values.min() + 1)
-            # Compute ramp for each element, then reassemble into the right shape
-            # first_slice has shape (2, 34) — apply _extrap_to_zero per scalar value
-            ramp_values = xr.apply_ufunc(
-                lambda val: _extrap_to_zero(ramp_times, val, method=extrap_before_method),
-                first_slice,
-                vectorize=True,
-                output_core_dims=[[dim]],
-                dask='parallelized',
-            )
-            ramp_values[dim] = ramp_times
-            da_interp.loc[{dim: ramp_times}] = ramp_values.transpose(*da_interp.dims)
-        else:  # 'constant'
-            da_interp.loc[{dim: slice(None, coord_values.min())}] = first_slice
-            da_interp.loc[{dim: slice(coord_values.max(), None)}] = last_slice
-
-    # --- Reattach unit ---
-    if unit != prism.Unit('dimensionless'):
-        da_interp = prism.Q_(da_interp, unit)
-
-    return da_interp
 
 def rebroadcast_type_dims(
         model_dict: dict[str, xr.DataArray],
@@ -853,7 +669,7 @@ def _build_status_timeseries_phs_data(df: pd.DataFrame,
 def derive_phs_installed_capacity(data: list,
                                   factor_phs_growth_rel_demand: float = 0.5,
                                   mean_discharge_duration: float = 10,
-                                  flag_phs: str = "phs_low"):
+                                  flag_phs: str = "low"):
     """Derive installed pumped hydro storage (PHS) power and energy capacity across IMAGE regions
     from historical data, pipeline projects, and demand-linked growth assumptions.
 
@@ -906,15 +722,15 @@ def derive_phs_installed_capacity(data: list,
         Assumed mean discharge duration in hours, used to convert power capacity (MW)
         to energy capacity (MWh). Default is ``10``.
 
-    flag_phs : {'phs_low', 'phs_high'}, optional
+    flag_phs : {'low', 'high'}, optional
         Scenario selector:
 
-        - ``'phs_low'``: Adds only *under construction* and *planned regulator approved*
+        - ``'low'``: Adds only *under construction* and *planned regulator approved*
           projects; capacity is held constant after 2060.
-        - ``'phs_high'``: Adds all pipeline categories (including *pending approval* and
+        - ``'high'``: Adds all pipeline categories (including *pending approval* and
           *announced*); capacity grows after 2060 proportional to storage energy demand.
 
-        Default is ``'phs_low'``.
+        Default is ``'low'``.
 
     Returns
     -------
@@ -1051,11 +867,11 @@ def derive_phs_installed_capacity(data: list,
     xr_announced = _build_status_timeseries_phs_data(df_data3, "announced", 2035, 2060, shares, unit_data3)
 
     time = np.arange(phs.time.min().item(), 2061)
-    if flag_phs == "phs_low":
+    if flag_phs == "low":
         uc = xr_under_construction.reindex(time=time, method="ffill").fillna(0)
         pra = xr_planned_regulator_approved.reindex(time=time).fillna(0)
         phs_2060 = phs + uc + pra
-    elif flag_phs == "phs_high":
+    elif flag_phs == "high":
         uc = xr_under_construction.reindex(time=time, method="ffill").fillna(0)
         pra = xr_planned_regulator_approved.reindex(time=time).fillna(0)
         ppa = xr_planned_pending_approval.reindex(time=time).fillna(0)
@@ -1065,11 +881,11 @@ def derive_phs_installed_capacity(data: list,
     #---------------------------------------------------------------------------------------------------
     # extrapolating future data (2060-2100)
 
-    if flag_phs == "phs_low":
+    if flag_phs == "low":
         # for the low PHS scenario, we assume that after 2060, the capacity remains constant at the 2060 
         # level (i.e., no further growth after 2060)
         phs_power = phs_2060.reindex(time=np.arange(phs.time.min().item(), 2101), method="ffill").fillna(0)
-    elif flag_phs == "phs_high":
+    elif flag_phs == "high":
         # --- select relevant time range ---
         # this factor determines how strongly the growth of PHS capacity is linked to the growth of storage 
         # energy demand; a value of 0.5 means that if the storage energy demand grows by 10% from one year 
@@ -1390,253 +1206,6 @@ def normalize_selected_techs(market_share: xr.DataArray | pd.DataFrame,
 #####################################################################################################
 # Circular economy implementations
 #####################################################################################################
-
-
-def apply_ce_measures_to_elc(arr: xr.DataArray, 
-                             base_year: int, 
-                             target_year: int, 
-                             change: dict,
-                             implementation_rate: str, 
-                             data_sector: Optional[str]=None, 
-                             data_type: Optional[str]=None, 
-                             steepness: float=0.5
-                             ) -> xr.DataArray:
-        r"""Apply CE measures to an xarray DataArray over time for (technology) types.
-
-        The function modifies values by applying a percentage change according to a chosen
-        implementation pathway (immediate, linear, or s-curve) between a base year and a target year.
-        Changes are applied relative to the same-year baseline and preserve the original data structure.
-
-        Parameters
-        ----------
-        arr : xr.DataArray
-            Input DataArray containing a time dimension ('time' or 'Cohort') and a type
-            classification dimension ('Type' or 'SuperType').
-        base_year : int
-            Year at which the implementation of lightweighting begins.
-        target_year : int
-            Year by which the full lightweighting effect is achieved.
-        change : dict
-            Mapping of type (matching entries in the type dimension) to percentage change
-            to apply (e.g., {\"Solar PV\": -10} for a 10% reduction).
-        implementation_rate : str
-            Implementation pathway. One of {'immediate', 'linear', 's-curve'}.
-        data_sector : str, optional
-            To which sector data belong (e.g., 'electricity grid').
-        data_type : str, optional
-            Type of data being processed. Needed for the case of modifying lifetime distributions.
-            Acccepted value is 'lifetime'.
-        steepness : float, default 0.5
-            Steepness parameter for the logistic function when using the 's-curve' implementation.
-
-        Returns
-        -------
-        xr.DataArray
-            A new DataArray with ce measure applied along the time dimension.
-
-        Raises
-        ------
-        ValueError
-            If required dimensions are missing, a specified vehicle type is not found,
-            or an unsupported implementation_rate is provided.
-
-        Notes
-        -----
-        - Supports DataArrays with either 'time' or 'Cohort' as the temporal dimension.
-        - Supports either 'Type' or 'SuperType' as the vehicle classification dimension.
-        - A pandas-based implementation exists for vehicle-level data.
-        - A general xarray-based version is available in general utilities for regional data.
-
-        """
-        result = arr.copy()
-
-        # Determine time and type dimensions (to support different types of DataArrays)
-        if "time" in arr.dims:
-            time_dim = "time"
-        elif "Cohort" in arr.dims:
-            time_dim = "Cohort"
-        else:
-            raise ValueError("Input DataArray must have either 'time' or 'Cohort' dimension.")
-
-        if "Type" in arr.dims:
-            type_dim = "Type"
-        elif "SuperType" in arr.dims:
-            type_dim = "SuperType"
-        else:
-            raise ValueError("Input DataArray must have either 'Type' or 'SuperType' dimension.")
-
-        # If CE measures are only specified for aggregated grid items, expand to all relevant types
-        if data_sector == 'electricity grid':
-            change = expand_change_dict_for_grid_items(change)
-        elif data_sector is not None:
-            raise ValueError(f"Unknown data_sector: '{data_sector}'. Supported types are 'electricity grid' or None.")
-
-        # map parent-tech changes onto subtechs actually present
-        change = expand_change_dict_for_subtech(change, result[type_dim].values)
-
-        # If data_type is 'lifetime', we need to determine which distribution parameter to modify
-        if data_type == "lifetime":
-            dist_param = 'mean'
-        elif data_type is None:
-            pass
-        else:
-            raise ValueError(f"Unknown data_type: '{data_type}'. Supported types are 'lifetime' or None.")
-
-        for type_stock, increase in change.items():
-            if type_stock in result[type_dim]:
-                if implementation_rate == 'linear':
-                    # ramp progress: 0 at base_year, 1 at target_year, held at 1 after
-                    span = max(1, target_year - base_year)
-                    # apply to each year explicitly to preserve structure
-                    for year in range(base_year + 1, target_year + 1):
-                        progress = (year - base_year) / span
-                        if data_type == "lifetime":
-                            result.loc[{time_dim: year, type_dim: type_stock, "DistributionParams": dist_param}] = (
-                                arr.loc[{time_dim: year, type_dim: type_stock, "DistributionParams": dist_param}] * (1 + ((increase / 100.0) * progress))
-                            )
-                        else:
-                            result.loc[{time_dim: year, type_dim: type_stock}] = (
-                                arr.loc[{time_dim: year, type_dim: type_stock}] * (1 + ((increase / 100.0) * progress))
-                            )
-                    # after target_year, full effect but still relative to same-year baseline
-                    if data_type == "lifetime":
-                        result.loc[{time_dim: slice(target_year + 1, None), type_dim: type_stock, "DistributionParams": dist_param}] = (
-                            arr.loc[{time_dim: slice(target_year + 1, None), type_dim: type_stock, "DistributionParams": dist_param}] * ((1 + increase / 100.0))
-                        )
-                    else:
-                        result.loc[{time_dim: slice(target_year + 1, None), type_dim: type_stock}] = (
-                            arr.loc[{time_dim: slice(target_year + 1, None), type_dim: type_stock}] * ((1 + increase / 100.0))
-                        )
-
-                elif implementation_rate == 'immediate':
-                    # unchanged up to base_year; full step from base_year+1 onward, relative to same-year baseline
-                    if data_type == "lifetime":
-                        result.loc[{time_dim: slice(None, base_year), type_dim: type_stock, "DistributionParams": dist_param}] = \
-                            arr.loc[{time_dim: slice(None, base_year), type_dim: type_stock, "DistributionParams": dist_param}]
-                        result.loc[{time_dim: slice(base_year + 1, None), type_dim: type_stock, "DistributionParams": dist_param}] = \
-                            arr.loc[{time_dim: slice(base_year + 1, None), type_dim: type_stock, "DistributionParams": dist_param}] * (1 + increase / 100.0)
-                    else:
-                        result.loc[{time_dim: slice(None, base_year), type_dim: type_stock}] = \
-                            arr.loc[{time_dim: slice(None, base_year), type_dim: type_stock}]
-                        result.loc[{time_dim: slice(base_year + 1, None), type_dim: type_stock}] = \
-                            arr.loc[{time_dim: slice(base_year + 1, None), type_dim: type_stock}] * (1 + increase / 100.0)
-
-                elif implementation_rate == 's-curve':
-                    years = list(range(base_year, target_year + 1))
-                    mid_year = (base_year + target_year) / 2
-                    # normalize logistic so progress(base)=0 and progress(target)=1
-                    s0 = 1.0 / (1.0 + np.exp(-steepness * (base_year - mid_year)))
-                    s1 = 1.0 / (1.0 + np.exp(-steepness * (target_year - mid_year)))
-                    for year in years:
-                        s = 1.0 / (1.0 + np.exp(-steepness * (year - mid_year)))
-                        progress = np.clip((s - s0) / (s1 - s0), 0.0, 1.0)
-                        if data_type == "lifetime":
-                            result.loc[{time_dim: year, type_dim: type_stock, "DistributionParams": dist_param}] = (
-                                arr.loc[{time_dim: year, type_dim: type_stock, "DistributionParams": dist_param}] * (1 + (increase / 100.0) * progress)
-                            )
-                        else:
-                            result.loc[{time_dim: year, type_dim: type_stock}] = (
-                                arr.loc[{time_dim: year, type_dim: type_stock}] * (1 + (increase / 100.0) * progress)
-                            )
-                    # after target_year, full effect relative to same-year baseline
-                    if data_type == "lifetime":
-                        result.loc[{time_dim: slice(target_year + 1, None), type_dim: type_stock, "DistributionParams": dist_param}] = (
-                            arr.loc[{time_dim: slice(target_year + 1, None), type_dim: type_stock, "DistributionParams": dist_param}] * (1 + increase / 100.0)
-                        )
-                    else:
-                        result.loc[{time_dim: slice(target_year + 1, None), type_dim: type_stock}] = (
-                            arr.loc[{time_dim: slice(target_year + 1, None), type_dim: type_stock}] * (1 + increase / 100.0)
-                        )
-                else:
-                    raise ValueError(f"Unknown implementation method: '{implementation_rate}'. "
-                                    "Supported methods are 'immediate', 'linear', and 's-curve'.")
-            else:
-                raise ValueError(f"{type_stock} not found in DataArray.")
-
-        nan_mask = result.isnull()
-        if nan_mask.any():
-            years_with_nans = result[time_dim].where(nan_mask.any(dim=[d for d in result.dims if d != time_dim]), drop=True)
-            warnings.warn(
-                f"NaNs present in years: {years_with_nans.values}",
-                RuntimeWarning
-            )
-
-        return result
-
-def expand_change_dict_for_subtech(change: dict, 
-                                   available_types: np.ndarray, 
-                                   subtech_to_tech: dict | None = None, 
-                                   data_sector: str|None = None
-                                   ) -> dict:
-    """Map parent-technology changes onto the subtechnologies present in a DataArray.
-
-    Circular-economy measures (e.g. lifetime extensions) are specified at the
-    parent-technology level (e.g. ``"WON"``), but the DataArray may contain only
-    subtechnologies (e.g. ``"WON_GB-DFIG"``). This expands the ``change`` dict so a
-    parent's value is copied onto each of its subtechs that actually appears in the
-    DataArray. Per key:
-
-    - key is already a coordinate in the DataArray -> keep it as-is
-    - key is a known parent technology            -> copy its value to each of its
-                                                     subtechs found in the DataArray
-    - otherwise                                   -> keep it; the caller's membership
-                                                     check skips it harmlessly
-
-    Parameters
-    ----------
-    change : dict
-        Mapping of (parent) technology -> percentage change, e.g. ``{"WON": 20}``.
-    available_types : np.ndarray
-        The coordinate labels present in the DataArray's type dimension
-        (typically ``result[type_dim].values``).
-    subtech_to_tech : dict, optional
-        Mapping of subtech -> list of parent tech(s). If None, it is resolved from
-        ``data_sector`` (falling back to ``EPG_SUBTECH_TO_TECH``).
-    data_sector : str, optional
-        Sector key used to look up the appropriate subtech mapping when
-        ``subtech_to_tech`` is not supplied.
-
-    Returns
-    -------
-    dict
-        A new change dict keyed by the technology/subtechnology labels to modify.
-
-    """
-    # Registry of per-sector subtech->parent mappings. Extend as new sectors are added.
-    sector_subtech = {
-        "electricity generation": EPG_SUBTECH_TO_TECH,
-        # expand if relevant
-    }
-
-    # Resolve the mapping to use: explicit arg wins, else look up by sector, else default.
-    if subtech_to_tech is None:
-        if data_sector in sector_subtech:
-            subtech_to_tech = sector_subtech[data_sector]
-        else:
-            subtech_to_tech = EPG_SUBTECH_TO_TECH
-
-    # Invert subtech->parent into parent->[subtechs] so we can expand a parent's value.
-    tech_to_subtech = {}
-    for sub, parents in subtech_to_tech.items():
-        for p in parents:
-            tech_to_subtech.setdefault(p, []).append(sub)
-
-    available = set(available_types)
-    expanded = {}
-    for key, value in change.items():
-        if key in available:
-            # Already a concrete coordinate; pass through unchanged.
-            expanded[key] = value
-        elif key in tech_to_subtech:
-            # Key is not a coordinate, but a parent tech: copy its value onto each subtech present 
-            # in the DataArray.
-            for sub in tech_to_subtech[key]:
-                if sub in available:
-                    expanded[sub] = value
-        else:
-            # Unknown key: keep it.
-            expanded[key] = value
-    return expanded
 
 def expand_change_dict_for_grid_items(dict_change: dict) -> dict:
     """Expand generic grid component categories into voltage-specific categories.

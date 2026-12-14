@@ -130,7 +130,7 @@ mile_adjustment = [1, 1, 1, 1]
 
 years_range = list(range(START_YEAR, END_YEAR + 1))
 
-#%% BATTERY VEHICLE CALCULATIONS - Determine the fraction of the fleet that uses batteries, based on vehicle share files
+# BATTERY VEHICLE CALCULATIONS - Determine the fraction of the fleet that uses batteries, based on vehicle share files
 # Batteries are relevant for 1) BUSES 2) TRUCKS
 # We use fixed weight & material content assumptions, but we use the development of battery energy density 
 # (from the electricity storage calculations) to derive a changing battery capacity (and thus range)
@@ -161,6 +161,14 @@ VARIANT = "CP"
 PROJECT = "mock_project"
 FOLDER = SCEN + "_" + VARIANT
 OUTPUT_FOLDER = base_dir.joinpath("..", "..", "output", PROJECT, FOLDER)
+
+VEHICLE_MATERIALS = [
+    "aluminium", "cerium", "chromium", "cobalt", "copper", "dysprosium", "erbium", "europium",
+    "gadolinium", "gallium", "germanium", "glass", "gold", "indium", "iron", "lanthanum", "lead", 
+    "lithium", "magnesium", "manganese", "molybdenum", "neodymium", "niobium", "palladium", 
+    "plastics", "platinum", "praseodymium", "rhodium", "rubber", "samarium", "silicon metal", "silver", "steel", "tantalum",
+    "tellurium", "terbium", "titanium", "vanadium", "wood", "ytterbium", "yttrium", "zinc"
+]
 
 maintenance_lifetime_per_mode = {
     'Cars': 14,
@@ -198,12 +206,32 @@ all_types = ['Bikes', 'Cars', 'Cars - BEV', 'Cars - FCV', 'Cars - HEV',
        'Regular Buses - PHEV', 'Regular Buses - Trolley', 'Small Ships',
        'Trains', 'Very Large Ships']
 
-EV_VEHICLE_TYPES = ['Cars - BEV', 'Cars - HEV','Cars - PHEV',
-        'Light Commercial Vehicles - BEV','Light Commercial Vehicles - HEV','Light Commercial Vehicles - PHEV',
-        'Medium Freight Trucks - BEV', 'Medium Freight Trucks - HEV','Medium Freight Trucks - PHEV',
-        'Heavy Freight Trucks - BEV', 'Heavy Freight Trucks - HEV', 'Heavy Freight Trucks - PHEV',
-        'Midi Buses - BEV','Midi Buses - HEV', 'Midi Buses - PHEV', 
-        'Regular Buses - BEV', 'Regular Buses - HEV','Regular Buses - PHEV', 'Regular Buses - Trolley']
+EV_VEHICLE_TYPES = [
+    'Cars - BEV', 'Cars - HEV','Cars - PHEV',
+    'Light Commercial Vehicles - BEV','Light Commercial Vehicles - HEV','Light Commercial Vehicles - PHEV',
+    'Medium Freight Trucks - BEV', 'Medium Freight Trucks - HEV','Medium Freight Trucks - PHEV',
+    'Heavy Freight Trucks - BEV', 'Heavy Freight Trucks - HEV', 'Heavy Freight Trucks - PHEV',
+    'Midi Buses - BEV','Midi Buses - HEV', 'Midi Buses - PHEV', 
+    'Regular Buses - BEV', 'Regular Buses - HEV','Regular Buses - PHEV', 'Regular Buses - Trolley'
+    ]
+
+VEHICLES_PASSENGER_TYPES = [
+    'Bikes', 
+    'Cars - BEV', 'Cars - FCV', 'Cars - HEV','Cars - ICE', 'Cars - PHEV', 'Cars - Trolley', 
+    'Light Commercial Vehicles - BEV','Light Commercial Vehicles - FCV','Light Commercial Vehicles - HEV','Light Commercial Vehicles - ICE','Light Commercial Vehicles - PHEV','Light Commercial Vehicles - Trolley',
+    'Regular Buses - PHEV', 'Regular Buses - Trolley','Regular Buses - BEV', 'Regular Buses - FCV','Regular Buses - HEV', 'Regular Buses - ICE',
+    'Midi Buses - BEV','Midi Buses - FCV', 'Midi Buses - HEV', 'Midi Buses - ICE','Midi Buses - PHEV', 'Midi Buses - Trolley',                        
+    'Trains','High Speed Trains',
+    'Passenger Planes',
+    ]
+
+VEHICLES_FREIGHT_TYPES = [
+    'Freight Planes',
+    'Medium Freight Trucks - BEV', 'Medium Freight Trucks - FCV','Medium Freight Trucks - HEV', 'Medium Freight Trucks - ICE','Medium Freight Trucks - PHEV', 'Medium Freight Trucks - Trolley',
+    'Freight Trains',
+    'Small Ships','Inland Ships','Medium Ships','Large Ships', 'Very Large Ships',
+    'Heavy Freight Trucks - BEV', 'Heavy Freight Trucks - FCV','Heavy Freight Trucks - HEV', 'Heavy Freight Trucks - ICE','Heavy Freight Trucks - PHEV', 'Heavy Freight Trucks - Trolley'
+    ]
 
 # This should be removed eventually, but is used in the maintenance module
 # to determine the maintenance lifetime of vehicles.
@@ -293,3 +321,51 @@ vehicles_modes_sensitivity_analysis =    [
     'Regular Buses - ICE',
     'Regular Buses - PHEV',
     'Regular Buses - Trolley']
+
+VEHICLES_SUBTYPES_TO_TYPES = {
+    "Cars - BEV": ["Cars"],
+    "Cars - FCV": ["Cars"],
+    "Cars - HEV": ["Cars"],
+    "Cars - ICE": ["Cars"],
+    "Cars - PHEV": ["Cars"],
+    "Cars - Trolley": ["Cars"],
+    "Light Commercial Vehicles - BEV": ["Light Commercial Vehicles"],
+    "Light Commercial Vehicles - FCV": ["Light Commercial Vehicles"],
+    "Light Commercial Vehicles - HEV": ["Light Commercial Vehicles"],
+    "Light Commercial Vehicles - ICE": ["Light Commercial Vehicles"],
+    "Light Commercial Vehicles - PHEV": ["Light Commercial Vehicles"],
+    "Light Commercial Vehicles - Trolley": ["Light Commercial Vehicles"],
+    "Medium Freight Trucks - BEV": ["Medium Freight Trucks"],
+    "Medium Freight Trucks - FCV": ["Medium Freight Trucks"],
+    "Medium Freight Trucks - HEV": ["Medium Freight Trucks"],
+    "Medium Freight Trucks - ICE": ["Medium Freight Trucks"],
+    "Medium Freight Trucks - PHEV": ["Medium Freight Trucks"],
+    "Medium Freight Trucks - Trolley": ["Medium Freight Trucks"],
+    "Heavy Freight Trucks - BEV": ["Heavy Freight Trucks"],
+    "Heavy Freight Trucks - FCV": ["Heavy Freight Trucks"],
+    "Heavy Freight Trucks - HEV": ["Heavy Freight Trucks"],
+    "Heavy Freight Trucks - ICE": ["Heavy Freight Trucks"],
+    "Heavy Freight Trucks - PHEV": ["Heavy Freight Trucks"],
+    "Heavy Freight Trucks - Trolley": ["Heavy Freight Trucks"],
+    "Midi Buses - BEV": ["Midi Buses"],
+    "Midi Buses - FCV": ["Midi Buses"],
+    "Midi Buses - HEV": ["Midi Buses"],
+    "Midi Buses - ICE": ["Midi Buses"],
+    "Midi Buses - PHEV": ["Midi Buses"],
+    "Midi Buses - Trolley": ["Midi Buses"],
+    "Regular Buses - BEV": ["Regular Buses"],
+    "Regular Buses - FCV": ["Regular Buses"],
+    "Regular Buses - HEV": ["Regular Buses"],
+    "Regular Buses - ICE": ["Regular Buses"],
+    "Regular Buses - PHEV": ["Regular Buses"],
+    "Regular Buses - Trolley": ["Regular Buses"],
+    "Passenger Planes": ["Passenger Planes"],
+    "Freight Planes": ["Freight Planes"],
+    "Trains": ["Trains"],
+    "High Speed Trains": ["High Speed Trains"],
+    "Freight Trains": ["Freight Trains"],
+    "Inland Ships": ["Inland Ships"],
+    "Bikes": ["Bikes"],
+}
+
+    

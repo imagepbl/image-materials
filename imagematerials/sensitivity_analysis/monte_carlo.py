@@ -33,19 +33,15 @@ from imagematerials.concepts import (
 from imagematerials.util import (
     dataset_to_array,
     convert_lifetime,
-    pandas_to_xarray
-)
-from imagematerials.electricity.utils import (
-    logistic, 
-    quadratic,
-    interpolate_xr,
+    pandas_to_xarray,
+    interpolate_xr
 )
 from imagematerials.electricity.constants import (
     YEAR_FIRST_GRID,
     EPG_TECHNOLOGIES,
     EPG_TECHNOLOGIES_FINAL,
     EPG_SUB_TECHNOLOGIES,
-    TECH_STATIONARY_STORAGE,
+    ELECTRICITY_STATIONARY_STORAGE_TYPES,
 )
 from imagematerials.vehicles.constants import (
     vehicles_modes_sensitivity_analysis,
@@ -53,10 +49,6 @@ from imagematerials.vehicles.constants import (
     EV_BATTERY_TYPES,
     END_YEAR, 
     FIRST_YEAR
-)
-from imagematerials.vehicles.modelling_functions import (
-    interpolate,
-    scenario_change
 )
 
 
@@ -73,7 +65,7 @@ dict_sector_types = {
     "vehicles": vehicles_modes_sensitivity_analysis,
     "generation": EPG_SUB_TECHNOLOGIES,
     "storage_phs": ["PHS"],
-    "storage_other": TECH_STATIONARY_STORAGE,
+    "storage_other": ELECTRICITY_STATIONARY_STORAGE_TYPES,
     "ev_battery": EV_BATTERY_TYPES,
 }
 dict_sector_start_year = {

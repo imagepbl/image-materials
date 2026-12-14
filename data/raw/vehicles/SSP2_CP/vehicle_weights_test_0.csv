@@ -1,0 +1,100 @@
+Cohort,unit,Type,value
+2020,kg,Cars - ICE,1409
+2020,kg,Cars - HEV,1460
+2020,kg,Cars - PHEV,1709
+2020,kg,Cars - BEV,1760
+2020,kg,Cars - FCV,1162
+2020,kg,Cars - Trolley,0
+2020,kg,Light Commercial Vehicles - ICE,1728
+2020,kg,Light Commercial Vehicles - HEV,1728
+2020,kg,Light Commercial Vehicles - PHEV,1728
+2020,kg,Light Commercial Vehicles - BEV,1728
+2020,kg,Light Commercial Vehicles - FCV,1728
+2020,kg,Light Commercial Vehicles - Trolley,0
+2020,kg,Medium Freight Trucks - ICE,8229
+2020,kg,Medium Freight Trucks - HEV,8229
+2020,kg,Medium Freight Trucks - PHEV,8229
+2020,kg,Medium Freight Trucks - BEV,8229
+2020,kg,Medium Freight Trucks - FCV,8229
+2020,kg,Medium Freight Trucks - Trolley,0
+2020,kg,Heavy Freight Trucks - ICE,15947
+2020,kg,Heavy Freight Trucks - HEV,15947
+2020,kg,Heavy Freight Trucks - PHEV,15947
+2020,kg,Heavy Freight Trucks - BEV,15947
+2020,kg,Heavy Freight Trucks - FCV,15947
+2020,kg,Heavy Freight Trucks - Trolley,0
+2020,kg,Midi Buses - ICE,7324
+2020,kg,Midi Buses - HEV,7324
+2020,kg,Midi Buses - PHEV,7324
+2020,kg,Midi Buses - BEV,7324
+2020,kg,Midi Buses - FCV,7324
+2020,kg,Midi Buses - Trolley,0
+2020,kg,Regular Buses - ICE,14855
+2020,kg,Regular Buses - HEV,14855
+2020,kg,Regular Buses - PHEV,14855
+2020,kg,Regular Buses - BEV,14855
+2020,kg,Regular Buses - FCV,14855
+2020,kg,Regular Buses - Trolley,14855
+2020,kg,Bikes,17.2
+2020,kg,Passenger Planes,60558
+2020,kg,Freight Planes,95843
+2020,kg,Trains,252000
+2020,kg,High Speed Trains,424000
+2020,kg,Freight Trains,1764500
+2020,kg,Inland Ships,322000
+2005,kg,Small Ships,77211
+2006,kg,Small Ships,78246
+2007,kg,Small Ships,78246
+2008,kg,Small Ships,78453
+2009,kg,Small Ships,78453
+2010,kg,Small Ships,78660
+2011,kg,Small Ships,78246
+2012,kg,Small Ships,77418
+2013,kg,Small Ships,77625
+2014,kg,Small Ships,77418
+2015,kg,Small Ships,77418
+2016,kg,Small Ships,77211
+2017,kg,Small Ships,77418
+2018,kg,Small Ships,77625
+2005,kg,Medium Ships,1269615
+2006,kg,Medium Ships,1284402
+2007,kg,Medium Ships,1287105
+2008,kg,Medium Ships,1288536
+2009,kg,Medium Ships,1284243
+2010,kg,Medium Ships,1299030
+2011,kg,Medium Ships,1314135
+2012,kg,Medium Ships,1303164
+2013,kg,Medium Ships,1290762
+2014,kg,Medium Ships,1298553
+2015,kg,Medium Ships,1299030
+2016,kg,Medium Ships,1299825
+2017,kg,Medium Ships,1305708
+2018,kg,Medium Ships,1306185
+2005,kg,Large Ships,7640208
+2006,kg,Large Ships,7620480
+2007,kg,Large Ships,7639488
+2008,kg,Large Ships,7645968
+2009,kg,Large Ships,7619328
+2010,kg,Large Ships,7624368
+2011,kg,Large Ships,7647984
+2012,kg,Large Ships,7678656
+2013,kg,Large Ships,7684416
+2014,kg,Large Ships,7689456
+2015,kg,Large Ships,7673040
+2016,kg,Large Ships,7664832
+2017,kg,Large Ships,7646400
+2018,kg,Large Ships,7639344
+2005,kg,Very Large Ships,18299424
+2006,kg,Very Large Ships,18172440
+2007,kg,Very Large Ships,18183132
+2008,kg,Very Large Ships,18240288
+2009,kg,Very Large Ships,18164652
+2010,kg,Very Large Ships,18189204
+2011,kg,Very Large Ships,18328332
+2012,kg,Very Large Ships,18473268
+2013,kg,Very Large Ships,18587712
+2014,kg,Very Large Ships,18818976
+2015,kg,Very Large Ships,18939624
+2016,kg,Very Large Ships,19128912
+2017,kg,Very Large Ships,19252332
+2018,kg,Very Large Ships,19510260

@@ -11,15 +11,17 @@ FlagResourceEfficientMaterials = false
 
 [vehicles]
 FlagLifetimeExtension = false
-FlagLightweighting = false
+FlagLightweightingRelativeChange = false
 FlagIntensityOfUse = false
 FlagMileageIncrease = false
 
 [electricity]
-FlagLightweightingGeneration = false
+FlagLightweightingRelativeChangeGeneration = false
 FlagLifetimeExtensionGeneration = false
 FlagLightweightingGrid = false
 FlagLifetimeExtensionGrid = false
+# if true, a higher capacity is assumed for PHS, thereby reducing battery storage needs (default=false)
+FlagPumpedHydroStorageHighScenario = false
 
 [end_of_life]
 FlagLifetimeExtension = false
@@ -27,6 +29,7 @@ FlagRecycling = true
 
 [rest_of]
 FlagResourceEfficiency = false
+
 [infrastructure]
 FlagUrbanDensity = false           # narrowing: denser cities
 FlagLifetimeExtension = false      # slowing: longer lifetimes, also of existing infrastructure

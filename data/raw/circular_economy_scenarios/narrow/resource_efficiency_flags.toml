@@ -27,6 +27,7 @@ FlagRecycling = false
 
 [rest_of]
 FlagResourceEfficiency = true
+
 [infrastructure]
 FlagUrbanDensity = true           # narrowing: denser cities
 FlagLifetimeExtension = false      # slowing: longer lifetimes, also of existing infrastructure

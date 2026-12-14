@@ -21,7 +21,7 @@ from imagematerials.util import (
 from imagematerials.vehicles.modelling_functions import (
     idx,
     interpolate,
-    scenario_change
+    scenario_change_df
 )
 
 
@@ -111,7 +111,7 @@ def get_lifetimes(data_path: str, circular_economy_config: dict, resource_effici
         implementation_rate = flag_config['implementation_rate']
         # possibilities for implementation rate are: linear, immediate, s-curve
 
-        lifetimes_vehicles = scenario_change(lifetimes_vehicles, base_year, target_year,
+        lifetimes_vehicles = scenario_change_df(lifetimes_vehicles, base_year, target_year,
             lifetime_increase, implementation_rate, "lifetime")
 
         logging.debug("implemented FlagLifetimeExtension for Vehicles (extend lifetimes)")
