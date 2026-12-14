@@ -57,15 +57,15 @@ def get_weights(data_path: str, general_data_path: str, circular_economy_config:
     vehicle_weights_typical = interpolate(pd.DataFrame(vehicle_weights_typical))
 
     # Apply lightweighting if the flag is enabled
-    if flag_enabled(resource_efficiency_flags, "vehicles", "FlagLightweighting"):
-        print("Implementing FlagLightweighting for Vehicles (lightweighting) - material fraction")
-        config = circular_economy_config['vehicles']['FlagLightweighting']
+    if flag_enabled(resource_efficiency_flags, "vehicles", "FlagLightweightingRelativeChange"):
+        print("Implementing FlagLightweightingRelativeChange for Vehicles (lightweighting) - material fraction")
+        config = circular_economy_config['vehicles']['FlagLightweightingRelativeChange']
 
         # Verify both are defined, otherwise raise error
         if not ('weight_change_pc' in config.get('road', {}) and
                 'weight_change_pc' in config.get('non-road', {})):
             raise ValueError("Both 'road' and 'non-road' weight_change_pc must be defined "
-                             "in vehicles.FlagLightweighting")
+                             "in vehicles.FlagLightweightingRelativeChange")
 
         target_year = config['target_year']
         base_year = config['base_year']
@@ -91,7 +91,7 @@ def get_weights(data_path: str, general_data_path: str, circular_economy_config:
             vehicle_weights_typical, base_year, target_year,
             weight_change_pc_expanded, implementation_rate
         )
-        logging.debug("implemented FlagLightweighting for Vehicles (lightweighting) - material fraction")
+        logging.debug("implemented FlagLightweightingRelativeChange for Vehicles (lightweighting) - material fraction")
 
     vehicle_weights_simple = xarray_conversion(vehicle_weights_simple, (["Cohort"], ["Type"],))
     vehicle_weights_typical = xarray_conversion(vehicle_weights_typical, (["Cohort"], ["Type", "SubType"], {"Type": ["Type", "SubType"]}))

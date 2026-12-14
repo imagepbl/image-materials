@@ -342,12 +342,12 @@ copper = 0.28
 glass = 0.68
 aluminium = 0.29
 
-[vehicles.FlagLightweighting]
+[vehicles.FlagLightweightingRelativeChange]
 base_year = 2025
 target_year = 2060
 implementation_rate = "linear"
 
-[vehicles.FlagLightweighting.non-road.weight_change_pc]
+[vehicles.FlagLightweightingRelativeChange.non-road.weight_change_pc]
 "Passenger Planes" = -4.2
 "Freight Planes" = -4.2
 Trains = -4.2
@@ -356,7 +356,7 @@ Trains = -4.2
 "Inland Ships" = -4.2
 Bikes = -4.2
 
-[vehicles.FlagLightweighting.road.weight_change_pc]
+[vehicles.FlagLightweightingRelativeChange.road.weight_change_pc]
 "Light Commercial Vehicles" = -8.2
 "Medium Freight Trucks" = -8.2
 "Heavy Freight Trucks" = -8.2
@@ -364,12 +364,12 @@ Bikes = -4.2
 "Regular Buses" = -8.2
 Cars = -8.2
 
-[vehicles.FlagLightweightingCRM]
+[vehicles.FlagLightweightingAbsoluteTarget]
 base_year = 2025
 target_year = 2060
 implementation_rate = "linear"
 
-[vehicles.FlagLightweightingCRM.target_mi_kg_per_vehicle.dysprosium]
+[vehicles.FlagLightweightingAbsoluteTarget.target_mi_kg_per_vehicle.dysprosium]
 "Cars - PHEV" = 0.0675
 "Cars - BEV" = 0.0675
 "Light Commercial Vehicles - PHEV" = 0.06872
@@ -383,7 +383,7 @@ implementation_rate = "linear"
 "Regular Buses - PHEV" = 0.2015
 "Regular Buses - BEV" = 0.1983
 
-[vehicles.FlagLightweightingCRM.target_mi_kg_per_vehicle.neodymium]
+[vehicles.FlagLightweightingAbsoluteTarget.target_mi_kg_per_vehicle.neodymium]
 "Cars - PHEV" = 0.2125
 "Cars - BEV" = 0.2125
 "Light Commercial Vehicles - PHEV" = 0.2163
@@ -397,7 +397,7 @@ implementation_rate = "linear"
 "Regular Buses - PHEV" = 0.6343
 "Regular Buses - BEV" = 0.6241
 
-[vehicles.FlagLightweightingCRM.target_mi_kg_per_vehicle.terbium]
+[vehicles.FlagLightweightingAbsoluteTarget.target_mi_kg_per_vehicle.terbium]
 "Cars - PHEV" = 0.01275
 "Cars - BEV" = 0.01275
 "Light Commercial Vehicles - PHEV" = 0.01298
@@ -411,7 +411,7 @@ implementation_rate = "linear"
 "Regular Buses - PHEV" = 0.03806
 "Regular Buses - BEV" = 0.03745
 
-[vehicles.FlagLightweightingCRM.target_mi_kg_per_vehicle.praseodymium]
+[vehicles.FlagLightweightingAbsoluteTarget.target_mi_kg_per_vehicle.praseodymium]
 "Cars - BEV" = 0.0765
 "Light Commercial Vehicles - BEV" = 0.07663
 "Medium Freight Trucks - BEV" = 0.1672
@@ -449,12 +449,12 @@ Cars = 20
 "Midi Buses" = 10
 "Regular Buses" = 10
 
-[electricity.FlagLightweightingGeneration]
+[electricity.FlagLightweightingRelativeChangeGeneration]
 base_year = 2025
 target_year = 2060
 implementation_rate = "linear"
 
-[electricity.FlagLightweightingGeneration.weight_change_pc]
+[electricity.FlagLightweightingRelativeChangeGeneration.weight_change_pc]
 SPV = -20
 SPVR = -10
 CSP = -30
@@ -463,12 +463,12 @@ WOFF = -10
 WAVE = -30
 HYD = 0
 
-[electricity.FlagLightweightingGenerationCRM]
+[electricity.FlagLightweightingAbsoluteTargetGeneration]
 base_year = 2025
 target_year = 2060
 implementation_rate = "linear"
 
-[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.dysprosium]
+[electricity.FlagLightweightingAbsoluteTargetGeneration.target_mi_kg_per_MW.dysprosium]
 "WON_GB-DFIG" = 1.4
 "WON_GB-PMSG" = 4.2
 "WON_DD-PMSG" = 14.0
@@ -476,7 +476,7 @@ implementation_rate = "linear"
 "WOFF_GB-PMSG" = 4.2
 "WOFF_DD-PMSG" = 14.0
 
-[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.neodymium]
+[electricity.FlagLightweightingAbsoluteTargetGeneration.target_mi_kg_per_MW.neodymium]
 "WON_GB-DFIG" = 8.4
 "WON_GB-PMSG" = 36.0
 "WON_DD-PMSG" = 126.0
@@ -484,45 +484,45 @@ implementation_rate = "linear"
 "WOFF_GB-PMSG" = 36.0
 "WOFF_DD-PMSG" = 126.0
 
-[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.praseodymium]
+[electricity.FlagLightweightingAbsoluteTargetGeneration.target_mi_kg_per_MW.praseodymium]
 "WON_DD-PMSG" = 24.5
 "WOFF_DD-PMSG" = 25.0
 
-[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.lead]
+[electricity.FlagLightweightingAbsoluteTargetGeneration.target_mi_kg_per_MW.lead]
 "SPV_c-Si" = 14.0
 "SPVR_c-Si" = 85.87
 
-[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.nickel]
+[electricity.FlagLightweightingAbsoluteTargetGeneration.target_mi_kg_per_MW.nickel]
 "SPV_c-Si" = 0.7
 "SPVR_c-Si" = 0.7
 
-[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW."silicon solar grade"]
+[electricity.FlagLightweightingAbsoluteTargetGeneration.target_mi_kg_per_MW."silicon solar grade"]
 "SPV_c-Si" = 2000.0
 "SPV_a-Si" = 75.0
 "SPVR_c-Si" = 2000.0
 "SPVR_a-Si" = 75.0
 
-[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.silver]
+[electricity.FlagLightweightingAbsoluteTargetGeneration.target_mi_kg_per_MW.silver]
 "SPV_c-Si" = 2.0
 "SPVR_c-Si" = 2.0
 
-[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.cadmium]
+[electricity.FlagLightweightingAbsoluteTargetGeneration.target_mi_kg_per_MW.cadmium]
 "SPV_CdTe" = 12.0
 "SPVR_CdTe" = 12.0
 
-[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.tellurium]
+[electricity.FlagLightweightingAbsoluteTargetGeneration.target_mi_kg_per_MW.tellurium]
 "SPV_CdTe" = 15.0
 "SPVR_CdTe" = 15.0
 
-[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.gallium]
+[electricity.FlagLightweightingAbsoluteTargetGeneration.target_mi_kg_per_MW.gallium]
 "SPV_CIGS" = 1.5
 "SPVR_CIGS" = 1.5
 
-[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.indium]
+[electricity.FlagLightweightingAbsoluteTargetGeneration.target_mi_kg_per_MW.indium]
 "SPV_CIGS" = 6.0
 "SPVR_CIGS" = 6.0
 
-[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.selenium]
+[electricity.FlagLightweightingAbsoluteTargetGeneration.target_mi_kg_per_MW.selenium]
 "SPV_CIGS" = 12.0
 "SPVR_CIGS" = 12.0
 

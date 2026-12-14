@@ -12,14 +12,14 @@ FlagResourceEfficientMaterials = false
 
 [vehicles]
 FlagLifetimeExtension = false
-FlagLightweighting = false
-FlagLightweightingCRM = false
+FlagLightweightingRelativeChange = false
+FlagLightweightingAbsoluteTarget = false
 FlagIntensityOfUse = false
 FlagMileageIncrease = false
 
 [electricity]
-FlagLightweightingGeneration = false
-FlagLightweightingGenerationCRM = false
+FlagLightweightingRelativeChangeGeneration = false
+FlagLightweightingAbsoluteTargetGeneration = false
 FlagLifetimeExtensionGeneration = false
 FlagLightweightingGrid = false
 FlagLifetimeExtensionGrid = false

@@ -153,14 +153,14 @@ def get_material_intensities(data_path, circular_economy_config: dict,
     )
 
     # Apply lightweighting if the flag is enabled
-    if flag_enabled(resource_efficiency_flags, "vehicles", "FlagLightweighting"):
-        config = circular_economy_config['vehicles']['FlagLightweighting']
+    if flag_enabled(resource_efficiency_flags, "vehicles", "FlagLightweightingRelativeChange"):
+        config = circular_economy_config['vehicles']['FlagLightweightingRelativeChange']
 
         # Verify both are defined, otherwise raise error
         if not ('weight_change_pc' in config.get('road', {}) and
                 'weight_change_pc' in config.get('non-road', {})):
             raise ValueError("Both 'road' and 'non-road' weight_change_pc must be defined "
-                                "in vehicles.FlagLightweighting")
+                                "in vehicles.FlagLightweightingRelativeChange")
 
         target_year = config['target_year']
         base_year = config['base_year']
@@ -178,16 +178,16 @@ def get_material_intensities(data_path, circular_economy_config: dict,
             implementation_rate = implementation_rate,
             data_sector = "vehicles"
         )
-        print("FlagLightweighting applied to ", material_intensities_xr.name, " (vehicles (lightweighting) - MI)")
+        print("FlagLightweightingRelativeChange applied to ", material_intensities_xr.name, " (vehicles (lightweighting) - MI)")
 
     # Fix material intensities of specific materials/types to absolute values (kg/vehicle).
-    # Must run AFTER FlagLightweighting so the target values are not scaled afterwards.
-    if flag_enabled(resource_efficiency_flags, "vehicles", "FlagLightweightingCRM"):
-        config = circular_economy_config['vehicles']['FlagLightweightingCRM']
+    # Must run AFTER FlagLightweightingRelativeChange so the target values are not scaled afterwards.
+    if flag_enabled(resource_efficiency_flags, "vehicles", "FlagLightweightingAbsoluteTarget"):
+        config = circular_economy_config['vehicles']['FlagLightweightingAbsoluteTarget']
 
         for key in ('base_year', 'target_year', 'implementation_rate', 'target_mi_kg_per_vehicle'):
             if key not in config:
-                raise ValueError(f"'{key}' must be defined in vehicles.FlagLightweightingCRM")
+                raise ValueError(f"'{key}' must be defined in vehicles.FlagLightweightingAbsoluteTarget")
 
         material_intensities_xr = apply_ce_absolute_targets(
             material_intensities_xr,
@@ -197,6 +197,6 @@ def get_material_intensities(data_path, circular_economy_config: dict,
             implementation_rate = config['implementation_rate'],
             quantify            = lambda v: prism.Q_(v, "kg/count"),
         )
-        print("FlagLightweightingCRM applied to ", material_intensities_xr.name, " (vehicles (absolute CRM targets) - MI)")
+        print("FlagLightweightingAbsoluteTarget applied to ", material_intensities_xr.name, " (vehicles (absolute CRM targets) - MI)")
 
     return material_intensities_xr
