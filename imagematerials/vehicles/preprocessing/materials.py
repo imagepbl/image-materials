@@ -154,7 +154,6 @@ def get_material_intensities(data_path, circular_economy_config: dict,
 
     # Apply lightweighting if the flag is enabled
     if flag_enabled(resource_efficiency_flags, "vehicles", "FlagLightweighting"):
-        print("Implementing FlagLightweighting for Vehicles (lightweighting) - MI")
         config = circular_economy_config['vehicles']['FlagLightweighting']
 
         # Verify both are defined, otherwise raise error
@@ -179,11 +178,11 @@ def get_material_intensities(data_path, circular_economy_config: dict,
             implementation_rate = implementation_rate,
             data_sector = "vehicles"
         )
+        print("FlagLightweighting applied to ", material_intensities_xr.name, " (vehicles (lightweighting) - MI)")
 
     # Fix material intensities of specific materials/types to absolute values (kg/vehicle).
     # Must run AFTER FlagLightweighting so the target values are not scaled afterwards.
     if flag_enabled(resource_efficiency_flags, "vehicles", "FlagLightweightingCRM"):
-        print("Implementing FlagLightweightingCRM for Vehicles (absolute CRM targets) - MI")
         config = circular_economy_config['vehicles']['FlagLightweightingCRM']
 
         for key in ('base_year', 'target_year', 'implementation_rate', 'target_mi_kg_per_vehicle'):
@@ -198,5 +197,6 @@ def get_material_intensities(data_path, circular_economy_config: dict,
             implementation_rate = config['implementation_rate'],
             quantify            = lambda v: prism.Q_(v, "kg/count"),
         )
+        print("FlagLightweightingCRM applied to ", material_intensities_xr.name, " (vehicles (absolute CRM targets) - MI)")
 
     return material_intensities_xr

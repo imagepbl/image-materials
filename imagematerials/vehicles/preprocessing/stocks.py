@@ -23,9 +23,9 @@ from imagematerials.vehicles.constants import (
 )
 from imagematerials.util import flag_enabled
 from imagematerials.vehicles.modelling_functions import (
-    apply_change_per_region,
+    apply_relative_change_per_region_df,
     interpolate,
-    scenario_change,
+    scenario_change_df,
     tkms_to_nr_of_vehicles_fixed
 )
 from imagematerials.vehicles.preprocessing.shares import get_vehicle_shares
@@ -83,7 +83,7 @@ def get_vehicle_stocks(data_path: str, standard_data_path, climate_data_path, cl
         mileage_increase = flag_config['mileage']
         implementation_rate = flag_config['implementation_rate']
 
-        mileages = scenario_change(
+        mileages = scenario_change_df(
             mileages, base_year, target_year,
             mileage_increase, implementation_rate)
 
@@ -350,15 +350,15 @@ def _calculate_buses_cars_stocks(total_nr_vehicles_simple, data_path, climate_da
 
         # Cars are saved seperatly since they are not defined in the
         # general kilometrage dataframe
-        kilometrage = apply_change_per_region(
+        kilometrage = apply_relative_change_per_region_df(
             kilometrage, base_year, target_year,
             region_mileage['Cars'], implementation_rate
         )
-        kilometrage_bus = apply_change_per_region(
+        kilometrage_bus = apply_relative_change_per_region_df(
             kilometrage_bus, base_year, target_year,
             mileage_increase['Midi Buses'], implementation_rate
         )
-        kilometrage_midi_bus = apply_change_per_region(
+        kilometrage_midi_bus = apply_relative_change_per_region_df(
             kilometrage_midi_bus, base_year, target_year,
             mileage_increase['Regular Buses'], implementation_rate
         )

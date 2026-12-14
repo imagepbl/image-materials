@@ -660,6 +660,52 @@ def convert_lifetime_dataarray(lifetime_dataarray: xr.DataArray) -> dict[str, xr
 
     return ret_scipy_params
 
+
+def _extrap_to_zero(times, first_value, method='linear'):
+    """Generate values ramping from 0 at times[0] to first_value at times[-1]. Used in interpolate_xr().
+
+    Parameters
+    ----------
+    times : np.ndarray
+        Array of time steps for the ramp.
+    first_value : float
+        Target value at the end of the ramp.
+    method : str
+        'linear'      : straight line
+        'exponential' : exponential growth, slow start then accelerating
+        'logistic'    : S-curve, slow start, fast middle, slow end
+
+    """
+    n = len(times)
+    if n == 0:
+        return np.array([])
+    if n == 1:
+        return np.array([first_value])  # only one point, just return the target value
+
+    # normalized x from 0 to 1
+    x = np.linspace(0, 1, n)
+
+    if method == 'linear':
+        return first_value * x
+
+    elif method == 'exponential':
+        # exponential: y = first_value * (e^(kx) - 1) / (e^k - 1)
+        # k controls steepness; higher k = more convex (slower start)
+        k = 5
+        return first_value * (np.exp(k * x) - 1) / (np.exp(k) - 1)
+
+    elif method == 'logistic':
+        # S-curve centered at midpoint, scaled to pass through (0,0) and (1, first_value)
+        k = 10  # steepness
+        x0 = 0.5  # midpoint
+        s = 1 / (1 + np.exp(-k * (x - x0)))
+        # rescale so it passes exactly through 0 and first_value
+        s = (s - s[0]) / (s[-1] - s[0])
+        return first_value * s
+
+    else:
+        raise ValueError(f"Unknown method '{method}'. Choose 'linear', 'exponential', or 'logistic'.")
+
 def interpolate_xr(data_array: xr.DataArray, 
                    t_start: int | float | dict,
                    t_end: int | float,

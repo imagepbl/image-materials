@@ -50,10 +50,6 @@ from imagematerials.vehicles.constants import (
     END_YEAR, 
     FIRST_YEAR
 )
-from imagematerials.vehicles.modelling_functions import (
-    interpolate,
-    scenario_change
-)
 
 
 

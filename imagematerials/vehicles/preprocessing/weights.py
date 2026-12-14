@@ -13,7 +13,7 @@ from imagematerials.vehicles.preprocessing.util import (
     xarray_conversion
 )
 from imagematerials.vehicles.modelling_functions import (
-    scenario_change,
+    scenario_change_df,
     interpolate,
 )
 
@@ -58,7 +58,7 @@ def get_weights(data_path: str, general_data_path: str, circular_economy_config:
 
     # Apply lightweighting if the flag is enabled
     if flag_enabled(resource_efficiency_flags, "vehicles", "FlagLightweighting"):
-        print("Implementing FlagLightweighting for Vehicles (lightweighting)")
+        print("Implementing FlagLightweighting for Vehicles (lightweighting) - material fraction")
         config = circular_economy_config['vehicles']['FlagLightweighting']
 
         # Verify both are defined, otherwise raise error
@@ -73,7 +73,7 @@ def get_weights(data_path: str, general_data_path: str, circular_economy_config:
         road_weight_change_pc = config['road']['weight_change_pc']
         implementation_rate = config['implementation_rate']
 
-        vehicle_weights_simple = scenario_change(
+        vehicle_weights_simple = scenario_change_df(
             vehicle_weights_simple, base_year, target_year,
             non_road_weight_change_pc, implementation_rate)
 
@@ -87,11 +87,11 @@ def get_weights(data_path: str, general_data_path: str, circular_economy_config:
         else:
             weight_change_pc_expanded = road_weight_change_pc
 
-        vehicle_weights_typical = scenario_change(
+        vehicle_weights_typical = scenario_change_df(
             vehicle_weights_typical, base_year, target_year,
             weight_change_pc_expanded, implementation_rate
         )
-        logging.debug("implemented FlagLightweighting for Vehicles (lightweighting) - fraction")
+        logging.debug("implemented FlagLightweighting for Vehicles (lightweighting) - material fraction")
 
     vehicle_weights_simple = xarray_conversion(vehicle_weights_simple, (["Cohort"], ["Type"],))
     vehicle_weights_typical = xarray_conversion(vehicle_weights_typical, (["Cohort"], ["Type", "SubType"], {"Type": ["Type", "SubType"]}))

@@ -22,6 +22,7 @@ from imagematerials.constants import IMAGE_REGIONS
 from imagematerials.electricity.constants import (
     STANDARD_SCEN_EXTERNAL_DATA,
     YEAR_FIRST_GRID,
+    EPG_TECHNOLOGIES_WITH_FREE12,
     EPG_TECHNOLOGIES,
     EPG_SUB_TECHNOLOGIES,
     STD_LIFETIMES_ELECTR,
@@ -124,11 +125,11 @@ def get_preprocessing_data_gen(path_base: str,
 
     # Gcap ------
     gcap_data = gcap_data.loc[~gcap_data['DIM_1'].isin([27,28])]  # exclude region 27 & 28 (empty & global total), mind that the columns represent generation technologies
-    gcap_data = gcap_data.loc[gcap_data['time'].isin(range(year_start, year_end + 1)), ['time', 'DIM_1', *range(1, len(EPG_TECHNOLOGIES) + 1)]]  # only keep relevant years and technology columns
+    gcap_data = gcap_data.loc[gcap_data['time'].isin(range(year_start, year_end + 1)), ['time', 'DIM_1', *range(1, len(EPG_TECHNOLOGIES_WITH_FREE12) + 1)]]  # only keep relevant years and technology columns
     # Extract coordinate labels
     years = sorted(gcap_data['time'].unique())
     regions = sorted(gcap_data['DIM_1'].unique())
-    techs = list(range(1, len(EPG_TECHNOLOGIES)+1))
+    techs = list(range(1, len(EPG_TECHNOLOGIES_WITH_FREE12)+1))
     # Convert to 3D array: (Year, Region, Tech)
     data_array = gcap_data[techs].to_numpy().reshape(len(years), len(regions), len(techs))
     # Build xarray DataArray
@@ -144,7 +145,8 @@ def get_preprocessing_data_gen(path_base: str,
     )
     gcap_da = prism.Q_(gcap_da, "MW")
     gcap_da = knowledge_graph_region.rebroadcast_xarray(gcap_da, output_coords=IMAGE_REGIONS, dim="Region")
-    gcap_da = knowledge_graph_electr.rebroadcast_xarray(gcap_da, output_coords=EPG_TECHNOLOGIES, dim="SuperType")
+    gcap_da = knowledge_graph_electr.rebroadcast_xarray(gcap_da, output_coords=EPG_TECHNOLOGIES_WITH_FREE12, dim="SuperType")
+    gcap_da = gcap_da.drop_sel(SuperType=["FREE12"]) # drop empty/placeholder 
 
     # material intensities (kg/MW) -----------------------------------------------------------------
     # create new column with sub-technology name if available, otherwise technology name
