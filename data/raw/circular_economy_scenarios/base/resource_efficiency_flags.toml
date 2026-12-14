@@ -13,11 +13,13 @@ FlagResourceEfficientMaterials = false
 [vehicles]
 FlagLifetimeExtension = false
 FlagLightweighting = false
+FlagLightweightingCRM = false
 FlagIntensityOfUse = false
 FlagMileageIncrease = false
 
 [electricity]
 FlagLightweightingGeneration = false
+FlagLightweightingGenerationCRM = false
 FlagLifetimeExtensionGeneration = false
 FlagLightweightingGrid = false
 FlagLifetimeExtensionGrid = false

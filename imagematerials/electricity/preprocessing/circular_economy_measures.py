@@ -1,9 +1,12 @@
+import prism
 import xarray as xr
 
-from imagematerials.electricity.utils import (
-    apply_ce_measures_to_elc,
+from imagematerials.util import (
+    apply_ce_absolute_targets,
+    flag_enabled,
+    apply_relative_change_per_type
 )
-from imagematerials.util import flag_enabled
+from imagematerials.electricity.utils import expand_change_dict_for_grid_items
 
 
 def apply_ce_measures_to_elc_generation(materials_array: xr.DataArray,
@@ -37,7 +40,7 @@ def apply_ce_measures_to_elc_generation(materials_array: xr.DataArray,
         implementation_rate  = flag_config['implementation_rate']
         weight_change_pc     = flag_config['weight_change_pc']
 
-        materials_array = apply_ce_measures_to_elc(
+        materials_array = apply_relative_change_per_type(
             materials_array,
             base_year           = base_year,
             target_year         = target_year,
@@ -46,6 +49,25 @@ def apply_ce_measures_to_elc_generation(materials_array: xr.DataArray,
         )
         print("FlagLightweightingGeneration applied to ", materials_array.name)
 
+    # Fix material intensities of specific materials/types to absolute values (kg/MW).
+    # Must run AFTER FlagLightweighting so the target values are not scaled afterwards.
+    if flag_enabled(resource_efficiency_flags, "electricity", "FlagLightweightingGenerationCRM"):
+        print("Implementing FlagLightweightingGenerationCRM for electricity (absolute CRM targets) - MI")
+        config = circular_economy_config['electricity']['FlagLightweightingGenerationCRM']
+
+        for key in ('base_year', 'target_year', 'implementation_rate', 'target_mi_kg_per_MW'):
+            if key not in config:
+                raise ValueError(f"'{key}' must be defined in electricity.FlagLightweightingGenerationCRM")
+
+        materials_array = apply_ce_absolute_targets(
+            materials_array,
+            base_year           = config['base_year'],
+            target_year         = config['target_year'],
+            targets             = config['target_mi_kg_per_MW'],  # {material: {type: kg/MW}}
+            implementation_rate = config['implementation_rate'],
+            quantify            = lambda v: prism.Q_(v, "kg/MW"),
+        )
+
     if flag_enabled(resource_efficiency_flags, "electricity", "FlagLifetimeExtensionGeneration"):
         flag_config          = circular_economy_config['electricity']['FlagLifetimeExtensionGeneration']
         target_year          = flag_config['target_year']
@@ -53,7 +75,7 @@ def apply_ce_measures_to_elc_generation(materials_array: xr.DataArray,
         implementation_rate  = flag_config['implementation_rate']
         lifetime_change_pc   = flag_config['lifetime_increase_percent']
 
-        lifetime_array = apply_ce_measures_to_elc(
+        lifetime_array = apply_relative_change_per_type(
             lifetime_array,
             base_year           = base_year,
             target_year         = target_year,
@@ -97,7 +119,9 @@ def apply_ce_measures_to_elc_grid(materials_additions_array: xr.DataArray,
         implementation_rate  = flag_config['implementation_rate']
         weight_change_pc     = flag_config['weight_change_pc']
 
-        materials_additions_array = apply_ce_measures_to_elc(
+        weight_change_pc = expand_change_dict_for_grid_items(weight_change_pc)
+
+        materials_additions_array = apply_relative_change_per_type(
             materials_additions_array,
             base_year=base_year,
             target_year=target_year,
@@ -115,7 +139,7 @@ def apply_ce_measures_to_elc_grid(materials_additions_array: xr.DataArray,
         implementation_rate  = flag_config['implementation_rate']
         lifetime_change_pc   = flag_config['lifetime_increase_percent']
 
-        lifetime_array = apply_ce_measures_to_elc(
+        lifetime_array = apply_relative_change_per_type(
             lifetime_array,
             base_year           = base_year,
             target_year         = target_year,

@@ -364,6 +364,61 @@ Bikes = -4.2
 "Regular Buses" = -8.2
 Cars = -8.2
 
+[vehicles.FlagLightweightingCRM]
+base_year = 2025
+target_year = 2060
+implementation_rate = "linear"
+
+[vehicles.FlagLightweightingCRM.target_mi_kg_per_vehicle.dysprosium]
+"Cars - PHEV" = 0.0675
+"Cars - BEV" = 0.0675
+"Light Commercial Vehicles - PHEV" = 0.06872
+"Light Commercial Vehicles - BEV" = 0.06762
+"Medium Freight Trucks - PHEV" = 0.15
+"Medium Freight Trucks - BEV" = 0.1476
+"Heavy Freight Trucks - PHEV" = 0.2088
+"Heavy Freight Trucks - BEV" = 0.2054
+"Midi Buses - PHEV" = 0.1415
+"Midi Buses - BEV" = 0.1392
+"Regular Buses - PHEV" = 0.2015
+"Regular Buses - BEV" = 0.1983
+
+[vehicles.FlagLightweightingCRM.target_mi_kg_per_vehicle.neodymium]
+"Cars - PHEV" = 0.2125
+"Cars - BEV" = 0.2125
+"Light Commercial Vehicles - PHEV" = 0.2163
+"Light Commercial Vehicles - BEV" = 0.2129
+"Medium Freight Trucks - PHEV" = 0.4721
+"Medium Freight Trucks - BEV" = 0.4645
+"Heavy Freight Trucks - PHEV" = 0.6572
+"Heavy Freight Trucks - BEV" = 0.6467
+"Midi Buses - PHEV" = 0.4454
+"Midi Buses - BEV" = 0.4383
+"Regular Buses - PHEV" = 0.6343
+"Regular Buses - BEV" = 0.6241
+
+[vehicles.FlagLightweightingCRM.target_mi_kg_per_vehicle.terbium]
+"Cars - PHEV" = 0.01275
+"Cars - BEV" = 0.01275
+"Light Commercial Vehicles - PHEV" = 0.01298
+"Light Commercial Vehicles - BEV" = 0.01277
+"Medium Freight Trucks - PHEV" = 0.02833
+"Medium Freight Trucks - BEV" = 0.02787
+"Heavy Freight Trucks - PHEV" = 0.03943
+"Heavy Freight Trucks - BEV" = 0.0388
+"Midi Buses - PHEV" = 0.02672
+"Midi Buses - BEV" = 0.0263
+"Regular Buses - PHEV" = 0.03806
+"Regular Buses - BEV" = 0.03745
+
+[vehicles.FlagLightweightingCRM.target_mi_kg_per_vehicle.praseodymium]
+"Cars - BEV" = 0.0765
+"Light Commercial Vehicles - BEV" = 0.07663
+"Medium Freight Trucks - BEV" = 0.1672
+"Heavy Freight Trucks - BEV" = 0.2328
+"Midi Buses - BEV" = 0.1578
+"Regular Buses - BEV" = 0.2247
+
 [vehicles.FlagIntensityOfUse]
 base_year = 2025
 target_year = 2060
@@ -407,6 +462,69 @@ WON = -20
 WOFF = -10
 WAVE = -30
 HYD = 0
+
+[electricity.FlagLightweightingGenerationCRM]
+base_year = 2025
+target_year = 2060
+implementation_rate = "linear"
+
+[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.dysprosium]
+"WON_GB-DFIG" = 1.4
+"WON_GB-PMSG" = 4.2
+"WON_DD-PMSG" = 14.0
+"WON_DD-EESG" = 4.2
+"WOFF_GB-PMSG" = 4.2
+"WOFF_DD-PMSG" = 14.0
+
+[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.neodymium]
+"WON_GB-DFIG" = 8.4
+"WON_GB-PMSG" = 36.0
+"WON_DD-PMSG" = 126.0
+"WON_DD-EESG" = 19.6
+"WOFF_GB-PMSG" = 36.0
+"WOFF_DD-PMSG" = 126.0
+
+[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.praseodymium]
+"WON_DD-PMSG" = 24.5
+"WOFF_DD-PMSG" = 25.0
+
+[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.lead]
+"SPV_c-Si" = 14.0
+"SPVR_c-Si" = 85.87
+
+[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.nickel]
+"SPV_c-Si" = 0.7
+"SPVR_c-Si" = 0.7
+
+[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW."silicon solar grade"]
+"SPV_c-Si" = 2000.0
+"SPV_a-Si" = 75.0
+"SPVR_c-Si" = 2000.0
+"SPVR_a-Si" = 75.0
+
+[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.silver]
+"SPV_c-Si" = 2.0
+"SPVR_c-Si" = 2.0
+
+[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.cadmium]
+"SPV_CdTe" = 12.0
+"SPVR_CdTe" = 12.0
+
+[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.tellurium]
+"SPV_CdTe" = 15.0
+"SPVR_CdTe" = 15.0
+
+[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.gallium]
+"SPV_CIGS" = 1.5
+"SPVR_CIGS" = 1.5
+
+[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.indium]
+"SPV_CIGS" = 6.0
+"SPVR_CIGS" = 6.0
+
+[electricity.FlagLightweightingGenerationCRM.target_mi_kg_per_MW.selenium]
+"SPV_CIGS" = 12.0
+"SPVR_CIGS" = 12.0
 
 [electricity.FlagLifetimeExtensionGeneration]
 base_year = 2025
