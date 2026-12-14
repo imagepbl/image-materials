@@ -8,13 +8,13 @@ from imagematerials.vehicles.constants import (
     TONNES_TO_KGS,
     years_range
 )
-from imagematerials.vehicles.modelling_functions import interpolate
 from imagematerials.vehicles.preprocessing.util import (
     get_ship_capacity,
     xarray_conversion
 )
 from imagematerials.vehicles.modelling_functions import (
-    scenario_change
+    scenario_change,
+    interpolate,
 )
 
 

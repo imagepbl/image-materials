@@ -8,10 +8,9 @@ from importlib.resources import files
 
 import prism
 from imagematerials.read_mym import read_mym_df
-from imagematerials.util import convert_lifetime
+from imagematerials.util import convert_lifetime, interpolate_xr
 from imagematerials.concepts import create_electricity_graph, create_region_graph
-from imagematerials.electricity.utils import (
-    interpolate_xr, 
+from imagematerials.electricity.utils import ( 
     add_historic_stock, 
     calculate_grid_growth, 
     calculate_fraction_underground,

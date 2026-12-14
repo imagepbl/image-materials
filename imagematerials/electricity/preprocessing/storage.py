@@ -8,12 +8,11 @@ from importlib.resources import files
 
 import prism
 from imagematerials.read_mym import read_mym_df
-from imagematerials.util import convert_lifetime, flag_enabled
+from imagematerials.util import convert_lifetime, flag_enabled, interpolate_xr
 from imagematerials.concepts import create_electricity_graph, create_image_region_graph, create_region_graph
 from imagematerials.electricity.utils import (
     derive_phs_installed_capacity,
-    derive_btm_installed_capacity,
-    interpolate_xr, 
+    derive_btm_installed_capacity, 
     add_historic_stock,
     calculate_remaining_storage_demand
 )

@@ -11,9 +11,9 @@ import prism
 from imagematerials.electricity.utils import (
     logistic, 
     quadratic,
-    interpolate_xr,
 )
 from imagematerials.concepts import create_electricity_graph, create_region_graph, create_vehicle_graph
+from imagematerials.util import interpolate_xr
 from imagematerials.constants import IMAGE_REGIONS
 from imagematerials.electricity.constants import (
     STANDARD_SCEN_EXTERNAL_DATA,

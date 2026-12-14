@@ -33,12 +33,8 @@ from imagematerials.concepts import (
 from imagematerials.util import (
     dataset_to_array,
     convert_lifetime,
-    pandas_to_xarray
-)
-from imagematerials.electricity.utils import (
-    logistic, 
-    quadratic,
-    interpolate_xr,
+    pandas_to_xarray,
+    interpolate_xr
 )
 from imagematerials.electricity.constants import (
     YEAR_FIRST_GRID,

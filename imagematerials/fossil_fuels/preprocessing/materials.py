@@ -7,7 +7,7 @@ import pandas as pd
 
 import prism
 
-from imagematerials.electricity.utils import interpolate_xr
+from imagematerials.util import interpolate_xr
 from imagematerials.fossil_fuels.constants import (
     EXTRACTION_TYPES,
     PIPELINE_TYPES,
