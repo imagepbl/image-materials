@@ -150,7 +150,7 @@ def get_material_intensities(data_path, circular_economy_config: dict,
     # both are on the same yearly axis now, so merging along Type adds no NaN years
     material_intensities_xr = xr.concat(
         [material_intensities_xr, material_intensities_ships_xr], dim="Type"
-    )
+    ).rename("VehiclesMaterialIntensities")
 
     # Apply lightweighting if the flag is enabled
     if flag_enabled(resource_efficiency_flags, "vehicles", "FlagLightweightingRelativeChange"):
