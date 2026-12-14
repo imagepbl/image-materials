@@ -36,3 +36,8 @@ FlagResourceEfficiency = false
 [fossil_fuels]
 # should the sector transportation for fossil fuels be included (true=yes, false=no; only include in runs without vehicle sector to avoid double counting)
 FlagIncludeTransportation = true
+
+[infrastructure]
+FlagUrbanDensity = false           # narrowing: denser cities
+FlagLifetimeExtension = false      # slowing: longer lifetimes, also of existing infrastructure
+# reuse and recycling of infrastructure follow [end_of_life] FlagLifetimeExtension / FlagRecycling

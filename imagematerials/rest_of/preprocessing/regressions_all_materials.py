@@ -77,8 +77,11 @@ def fit_models_all_materials(scenarios_list: list = ["SSP2_baseline"], path_inpu
 
 
 
+DEFAULT_FIT_DIR = Path("../data/raw/rest-of/gompertz_values")
+
+
 def make_gompertz_coefs_da(results_models, material_order=None, region_order=None, 
-                           start_year=1971, end_year=2100):
+                           start_year=1971, end_year=2100, output_dir=DEFAULT_FIT_DIR):
     """
     Create a DataArray of Gompertz coefficients with desired material and region order.
 
@@ -160,12 +163,12 @@ def make_gompertz_coefs_da(results_models, material_order=None, region_order=Non
     coefs_da = knowledge_graph_region.rebroadcast_xarray(coefs_da, output_coords=IMAGE_REGIONS, dim="Region")
 
     # coefs_da now has dims ('Region', 'material', 'coef')
-    coefs_da.to_netcdf('../data/raw/rest-of/gompertz_values/coefs_gompertz.nc')
+    coefs_da.to_netcdf(output_dir / 'coefs_gompertz.nc')
     return coefs_da
 
 
 
-def mean_historic_other_fraction_consumption_to_xr(results_models):
+def mean_historic_other_fraction_consumption_to_xr(results_models, output_dir=DEFAULT_FIT_DIR):
     """
     Create a DataArray of mean of last 5 years of historic other fraction consumption for all materials.
 
@@ -208,11 +211,11 @@ def mean_historic_other_fraction_consumption_to_xr(results_models):
     knowledge_graph_region = create_region_graph()
     diff_cons_all = knowledge_graph_region.rebroadcast_xarray(diff_cons_all, output_coords=IMAGE_REGIONS, dim="Region")
 
-    diff_cons_all.to_netcdf('../data/raw/rest-of/gompertz_values/diff_cons_all_mean.nc')
+    diff_cons_all.to_netcdf(output_dir / 'diff_cons_all_mean.nc')
     return diff_cons_all
 
 
-def historic_other_fraction_consumption_to_xr(results_models):
+def historic_other_fraction_consumption_to_xr(results_models, output_dir=DEFAULT_FIT_DIR):
     """
     Create a DataArray of historic other fraction consumption for all materials.
 
@@ -263,12 +266,12 @@ def historic_other_fraction_consumption_to_xr(results_models):
     knowledge_graph_region = create_region_graph()
     diff_cons_all = knowledge_graph_region.rebroadcast_xarray(diff_cons_all, output_coords=IMAGE_REGIONS, dim="Region")
 
-    diff_cons_all.to_netcdf('../data/raw/rest-of/gompertz_values/diff_cons_all.nc')
+    diff_cons_all.to_netcdf(output_dir / 'diff_cons_all.nc')
 
     return diff_cons_all
 
 
-def get_X_max_scaling_factor(results, save = False):
+def get_X_max_scaling_factor(results, save=False, output_dir=DEFAULT_FIT_DIR):
     arrays=[]
     from imagematerials.concepts import create_class_region_graph
     from imagematerials.rest_of.const import IAI_TO_IMAGE_CLASSES
@@ -304,7 +307,7 @@ def get_X_max_scaling_factor(results, save = False):
     max_x_da = xr.concat(arrays, dim='material')
     max_x_da = max_x_da.sortby('material')
     if save:
-        max_x_da.to_netcdf('../data/raw/rest-of/gompertz_values/max_x_regressor.nc')
+        max_x_da.to_netcdf(output_dir / 'max_x_regressor.nc')
 
     # convert to x_array with IMAGE regions
     return max_x_da

@@ -1,5 +1,4 @@
 """Preprocessing of the buildings module with the main method for this."""
-import warnings
 from pathlib import Path
 
 import numpy as np
@@ -59,12 +58,10 @@ def buildings_preprocessing(base_directory: Path, climate_policy_config: dict,
     assert image_directory.is_dir(), image_directory
 
     # Get floorspace for commercial + urban/rural
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        floorspace_image_residential, floorspace_image_commercial, minimum_comm = get_image_floorspace(
-            image_directory,
-            base_directory,
-        )
+    floorspace_image_residential, floorspace_image_commercial, minimum_comm = get_image_floorspace(
+        image_directory,
+        base_directory,
+    )
     floorspace_residential_capita = extrapolate_floorspace(floorspace_image_residential)
     floorspace_commercial_capita = extrapolate_floorspace(floorspace_image_commercial, minimum_comm)
 
@@ -96,10 +93,8 @@ def buildings_preprocessing(base_directory: Path, climate_policy_config: dict,
 
     # Lifetime computations, see lifetimes.py
 
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        lifetimes = compute_lifetimes(base_directory, floorspace_commercial_total.coords["Type"].values,
-                                      circular_economy_config, resource_efficiency_flags=resource_efficiency_flags)
+    lifetimes = compute_lifetimes(base_directory, floorspace_commercial_total.coords["Type"].values,
+                                  circular_economy_config, resource_efficiency_flags=resource_efficiency_flags)
 
     mat_intensities_comm = compute_mat_intensities_commercial(database_directory,
                                                               circular_economy_config,

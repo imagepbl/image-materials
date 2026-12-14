@@ -1,7 +1,6 @@
 import warnings
 from pathlib import Path
 from typing import Union
-
 import numpy as np
 
 from imagematerials.vehicles.preprocessing.main import vehicles_preprocessing as prep_vhc
@@ -14,6 +13,7 @@ from imagematerials.hydrogen.preprocessing.main import get_preprocessing_data_hy
 from imagematerials.appliances.preprocessing.main import appliances_preprocessing
 from imagematerials.rest_of.preprocessing.main import rest_of_preprocessing as prep_rest
 from imagematerials.eol.preprocessing import eol_preprocessing as prep_eol
+from imagematerials.infrastructure.preprocessing import get_preprocessing_data_infrastructure as prep_infra
 
 from imagematerials.fossil_fuels.preprocessing.main import get_preprocessing_data_extraction as prep_ff_extr
 from imagematerials.fossil_fuels.preprocessing.main import get_preprocessing_data_processing as prep_ff_proc
@@ -37,53 +37,47 @@ from imagematerials.util import flag_enabled
 def _get_vehicles_prep_data(base_dir, climate_policy_scenario_dir, circular_economy_data_file,
                             resource_efficiency_flags_file=None):
 
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        climate_policy_config = read_climate_policy_config(climate_policy_scenario_dir)
-        circular_economy_config = read_circular_economy_data(circular_economy_data_file)
-        resource_efficiency_flags = read_resource_efficiency_flags(resource_efficiency_flags_file)
-        prep_data = prep_vhc(base_dir, climate_policy_config, circular_economy_config,
-                             resource_efficiency_flags)
+    climate_policy_config = read_climate_policy_config(climate_policy_scenario_dir)
+    circular_economy_config = read_circular_economy_data(circular_economy_data_file)
+    resource_efficiency_flags = read_resource_efficiency_flags(resource_efficiency_flags_file)
+    prep_data = prep_vhc(base_dir, climate_policy_config, circular_economy_config,
+                         resource_efficiency_flags)
 
     return prep_data
 
 def _get_fossilfuels_prep_data(base_dir, climate_policy_scenario_dir, circular_economy_data_file,
                                 resource_efficiency_flags_file=None):
 
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        climate_policy_config = read_climate_policy_config(climate_policy_scenario_dir)
-        circular_economy_config = read_circular_economy_data(circular_economy_data_file)
-        resource_efficiency_flags = read_resource_efficiency_flags(resource_efficiency_flags_file)
+    climate_policy_config = read_climate_policy_config(climate_policy_scenario_dir)
+    circular_economy_config = read_circular_economy_data(circular_economy_data_file)
+    resource_efficiency_flags = read_resource_efficiency_flags(resource_efficiency_flags_file)
 
-        prep_data_extraction = prep_ff_extr(base_dir, climate_policy_config, circular_economy_config, resource_efficiency_flags)
-        prep_data_processing = prep_ff_proc(base_dir, climate_policy_config, circular_economy_config, resource_efficiency_flags)
-        prep_data_pipelines = prep_ff_pipe(base_dir, climate_policy_config, circular_economy_config, resource_efficiency_flags)
-        prep_data_storage = prep_ff_str(base_dir, climate_policy_config, circular_economy_config, resource_efficiency_flags)
-            
-        prep_data = {
-            "prep_data_extraction": prep_data_extraction,
-            "prep_data_processing": prep_data_processing,
-            "prep_data_pipelines": prep_data_pipelines,
-            "prep_data_storage": prep_data_storage  
+    prep_data_extraction = prep_ff_extr(base_dir, climate_policy_config, circular_economy_config, resource_efficiency_flags)
+    prep_data_processing = prep_ff_proc(base_dir, climate_policy_config, circular_economy_config, resource_efficiency_flags)
+    prep_data_pipelines = prep_ff_pipe(base_dir, climate_policy_config, circular_economy_config, resource_efficiency_flags)
+    prep_data_storage = prep_ff_str(base_dir, climate_policy_config, circular_economy_config, resource_efficiency_flags)
 
-        }
-                    
-        if flag_enabled(resource_efficiency_flags, "fossil_fuels", "FlagIncludeTransportation"):
-            # transport is only included if flag is set to true
-            prep_data_transport = prep_ff_trp(base_dir, climate_policy_config, circular_economy_config, resource_efficiency_flags)
-            prep_data["prep_data_transport"] = prep_data_transport
+    prep_data = {
+        "prep_data_extraction": prep_data_extraction,
+        "prep_data_processing": prep_data_processing,
+        "prep_data_pipelines": prep_data_pipelines,
+        "prep_data_storage": prep_data_storage
+
+    }
+
+    if flag_enabled(resource_efficiency_flags, "fossil_fuels", "FlagIncludeTransportation"):
+        # transport is only included if flag is set to true
+        prep_data_transport = prep_ff_trp(base_dir, climate_policy_config, circular_economy_config, resource_efficiency_flags)
+        prep_data["prep_data_transport"] = prep_data_transport
 
     return prep_data
 
 def _get_ev_battery_prep_data(base_dir, climate_policy_scenario_dir, circular_economy_data_file,
                               resource_efficiency_flags_file=None):
 
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        climate_policy_config = read_climate_policy_config(climate_policy_scenario_dir)
-        circular_economy_config = read_circular_economy_data(circular_economy_data_file)
-        prep_data = prep_battery(base_dir, climate_policy_config, circular_economy_config)
+    climate_policy_config = read_climate_policy_config(climate_policy_scenario_dir)
+    circular_economy_config = read_circular_economy_data(circular_economy_data_file)
+    prep_data = prep_battery(base_dir, climate_policy_config, circular_economy_config)
 
     return prep_data
 
@@ -111,24 +105,22 @@ def _get_electricity_prep_data(base_dir, climate_policy_scenario_dir, circular_e
         prep_data_stor_phs, prep_data_stor_other = prep_elc_stor(base_dir, climate_policy_config, circular_economy_config,
                                                                   resource_efficiency_flags)
 
-        prep_data = {
-            "prep_data_gen": prep_data_gen,
-            "prep_data_grid_lines": prep_data_grid_lines,
-            "prep_data_grid_add": prep_data_grid_add,
-            "prep_data_stor_phs": prep_data_stor_phs,
-            "prep_data_stor_other": prep_data_stor_other
-        }
+    prep_data = {
+        "prep_data_gen": prep_data_gen,
+        "prep_data_grid_lines": prep_data_grid_lines,
+        "prep_data_grid_add": prep_data_grid_add,
+        "prep_data_stor_phs": prep_data_stor_phs,
+        "prep_data_stor_other": prep_data_stor_other
+    }
     return prep_data
 
 def _get_hydrogen_prep_data(base_dir, climate_policy_scenario_dir, circular_economy_data_file,
                             resource_efficiency_flags_file=None):
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        climate_policy_config = read_climate_policy_config(climate_policy_scenario_dir)
-        circular_economy_config = read_circular_economy_data(circular_economy_data_file)
-        resource_efficiency_flags = read_resource_efficiency_flags(resource_efficiency_flags_file)
-        prep_data = prep_hydrogen(base_dir, climate_policy_config, circular_economy_config,
-                             resource_efficiency_flags)
+    climate_policy_config = read_climate_policy_config(climate_policy_scenario_dir)
+    circular_economy_config = read_circular_economy_data(circular_economy_data_file)
+    resource_efficiency_flags = read_resource_efficiency_flags(resource_efficiency_flags_file)
+    prep_data = prep_hydrogen(base_dir, climate_policy_config, circular_economy_config,
+                         resource_efficiency_flags)
     return prep_data
 
 def _get_rest_prep_data(base_dir, climate_policy_scenario_dir, scenario_name,
@@ -141,6 +133,13 @@ def _get_rest_prep_data(base_dir, climate_policy_scenario_dir, scenario_name,
 def _get_end_of_life_prep_data(base_dir, circular_economy_data_file, resource_efficiency_flags_file=None):
     prep_data = prep_eol(base_dir, circular_economy_data_file, resource_efficiency_flags_file)
     return prep_data
+
+def _get_infrastructure_prep_data(base_dir, climate_policy_scenario_dir, circular_economy_data_file,
+                                  resource_efficiency_flags_file=None):
+    climate_policy_config = read_climate_policy_config(climate_policy_scenario_dir)
+    circular_economy_config = read_circular_economy_data(circular_economy_data_file)
+    resource_efficiency_flags = read_resource_efficiency_flags(resource_efficiency_flags_file)
+    return prep_infra(base_dir, climate_policy_config, circular_economy_config, resource_efficiency_flags)
 
 # get sector functions -----------------------------------------------------------------------------
 def _get_vehicles_sector(prep_data):
@@ -200,6 +199,9 @@ def _get_appliances_sector(prep_data):
 
 def _get_end_of_life_sector(prep_data):
     return Sector("eol", prep_data)
+
+def _get_infrastructure_sector(prep_data):
+    return Sector("infrastructure", prep_data)
 
 # general get preprocessing function that combines the above functions -----------------------------
 def get_preprocessing_data(
@@ -268,6 +270,13 @@ def get_preprocessing_data(
         if circular_economy_data_file is not None:
             raise ValueError("if circular_economy_data_file is set, climate_policy_scenario_dir has to be set too")
         climate_policy_scenario_dir = base_dir / standard_scenario
+
+    if sector == "infrastructure":
+        if cache:
+            raise ValueError("caching of the preprocessing data is not supported for infrastructure")
+        return _get_infrastructure_sector(_get_infrastructure_prep_data(
+            base_dir, climate_policy_scenario_dir, circular_economy_data_file,
+            resource_efficiency_flags_file))
 
     if cache is False or not Path(cache).is_file():
         if sector == "vehicles":

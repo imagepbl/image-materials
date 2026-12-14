@@ -2,7 +2,7 @@ def export_material_inflows(model, output_dir="data/raw/rest-of", include_mainte
     """Aggregate sector material inflows and export one CSV per material."""
     from pathlib import Path
 
-    from imagematerials.rest_of.const import REGION_TO_CLASS_DICT_IMAGE_MAT
+    from imagematerials.constants import IMAGE_REGIONS
 
     cement_in_concrete_factor = 0.12
     sand_in_concrete = cement_in_concrete_factor * 0.17
@@ -18,19 +18,15 @@ def export_material_inflows(model, output_dir="data/raw/rest-of", include_mainte
     }
     sector_names = [
         "buildings", "elc_gen", "elc_grid_lines", "elc_grid_add",
-        "elc_stor_phs", "elc_stor_other", "vehicles",
+        "elc_stor_phs", "elc_stor_other", "vehicles", "infrastructure",
     ]
-    image_code_to_region_name = {
-        "CAN": "Canada", "USA": "US", "MEX": "Mexico", "RCAM": "Rest C.Am.",
-        "BRA": "Brazil", "RSAM": "Rest S.Am.", "NAF": "N.Africa", "WAF": "W.Africa",
-        "EAF": "E.Africa", "RSAF": "South Africa", "WEU": "W.Europe", "CEU": "C.Europe",
-        "TUR": "Turkey", "UKR": "Ukraine", "STAN": "Stan", "RUS": "Russia",
-        "ME": "M.East", "INDIA": "India", "KOR": "Korea", "CHN": "China",
-        "SEAS": "SE.Asia", "INDO": "Indonesia", "JAP": "Japan", "OCE": "Oceania",
-        "RSAS": "Rest S.Asia", "SAF": "Rest S.Africa",
-    }
-    class_order = [f"class_ {index}" for index in range(1, 27)]
+    class_order = [f"class_ {i}" for i in range(1, len(IMAGE_REGIONS) + 1)]
+    region_classes = dict(zip(IMAGE_REGIONS, class_order))
     output_base = Path(output_dir)
+    if hasattr(model, "infrastructure") and output_base.resolve() == (
+        Path(__file__).resolve().parents[3] / "data/raw/rest-of"
+    ):
+        output_base = output_base / "with_infrastructure"
     output_base.mkdir(parents=True, exist_ok=True)
 
     def get_material_total(data, material_name):
@@ -45,21 +41,18 @@ def export_material_inflows(model, output_dir="data/raw/rest-of", include_mainte
         for source_material, conversion_factor in [
             ("concrete", sand_in_concrete),
             ("glass", sand_in_glass_conversion),
+            ("aggregate", 1.0),
         ]:
-            try:
+            if source_material in data.material.values:
                 converted_total = get_material_total(data, source_material) * conversion_factor
                 derived_total = converted_total if derived_total is None else derived_total + converted_total
-            except (KeyError, ValueError):
-                continue
         return derived_total
 
     sources = []
     for sector_name in sector_names:
-        try:
-            sector = getattr(model, sector_name)
-            sources.append((sector_name, sector.get("inflow_materials").to_array()))
-        except (AttributeError, KeyError, ValueError):
-            continue
+        sector = getattr(model, sector_name, None)
+        if sector is not None:
+            sources.append((sector_name, sector["inflow_materials"].to_array()))
 
     if include_maintenance:
         try:
@@ -72,16 +65,14 @@ def export_material_inflows(model, output_dir="data/raw/rest-of", include_mainte
         source_material = "concrete" if material == "cement" else material
         totals = []
         for source_name, data in sources:
-            try:
-                total = (
-                    get_derived_sand_total(data)
-                    if material == "sand_gravel_crushed_rock"
-                    else get_material_total(data, source_material)
-                )
-                if total is not None:
-                    totals.append(total)
-            except (KeyError, ValueError):
+            if material == "sand_gravel_crushed_rock":
+                total = get_derived_sand_total(data)
+            elif source_material in data.material.values:
+                total = get_material_total(data, source_material)
+            else:
                 continue
+            if total is not None:
+                totals.append(total)
 
         if not totals:
             continue
@@ -95,15 +86,9 @@ def export_material_inflows(model, output_dir="data/raw/rest-of", include_mainte
 
         export_total = total.pint.to("t").rename({"Region": "class_"})
         export_total = export_total.assign_coords(
-            class_=[
-                f"class_ {REGION_TO_CLASS_DICT_IMAGE_MAT[region_name]}"
-                if region in image_code_to_region_name
-                else str(region)
-                for region in export_total.coords["class_"].values
-                for region_name in [image_code_to_region_name.get(region, region)]
-            ]
+            class_=[region_classes.get(region, str(region)) for region in export_total.class_.values]
         )
-        dataframe = export_total.to_dataframe(name=material).reset_index()
+        dataframe = export_total.pint.dequantify().to_dataframe(name=material).reset_index()
         pivot = dataframe.pivot(index="time", columns="class_", values=material)
         pivot = pivot.reindex(columns=[column for column in class_order if column in pivot.columns])
         pivot.index.name = "time"

@@ -493,3 +493,66 @@ copper = 0.91
 glass = 0.95
 aluminium = 0.95
 wood = 0.3
+# -----------------------------------------------------------------------------------------
+# Infrastructure. [infrastructure.General] holds in every run; the flag blocks
+# are used when the flag of the same name is switched on in resource_efficiency_flags.toml.
+[infrastructure.General]
+# IMAGE folder(s), next to the run's IMAGE folder, whose history up to history_anchor_year
+# every scenario keeps; the first that exists is used.
+# An empty list switches the anchoring off.
+history_anchor_scenarios = ["SSP2", "SSP2_baseline"]
+history_anchor_year = 2024
+material_flow_smoothing = 5     # trailing moving average of material flows in years; 1 = annual
+permanent_agg_share = 0.8       # share of road aggregate that is permanent base, never replaced
+eol_collection_rate = 0.99      # share of end-of-life material collected
+eol_first_year = 1972           # first year of the end-of-life cascade
+eol_base_year = 2025            # reuse and recycling move from their baseline values in this year ...
+eol_target_year = 2060          # ... to their targets in this year
+
+[infrastructure.FlagUrbanDensity]
+# narrowing (activity): denser cities (urban area of SSP4-dense from 2025), so less urban road,
+# parking, bridge and tunnel area per person
+urban_area_file = "urban-area_ssp4_dense_c25.xlsx"
+
+[infrastructure.FlagLifetimeExtension]
+# slowing: longer lifetimes, reached in target_year
+base_year = 2025
+target_year = 2060
+slowing_rail = true                    # rail, rail bridge and urban rail lifetimes from slow_rail_file
+slow_rail_file = "operational_lifetime_slow.csv"
+slowing_road_class = true              # road Weibull class i moves to class i - slowing_class_shift
+slowing_bridge_class = true            # the same for bridges and tunnels
+slowing_class_shift = 2
+slowing_existing = true                # the longer lifetime also applies to infrastructure built before base_year
+
+# reuse share of collected infrastructure material (baseline values in
+# data/raw/infrastructure/standard_data/ce_rates.csv)
+[end_of_life.FlagLifetimeExtension.infrastructure.eol_reuse_rate_2060]
+steel = 0.1788
+copper = 0.33
+aluminium = 0.345
+concrete = 0.21
+wood = 0.3663
+stone = 0.21
+brick = 0.6
+asphalt = 0.0
+aggregate = 0.0
+zinc = 0.02
+bronze = 0.03
+plastics = 0.02
+
+# share of collected, not reused infrastructure material recycled into the same material; the
+# rest is downcycled (rubble into road base; metals, wood and plastics leave infrastructure)
+[end_of_life.FlagRecycling.infrastructure.eol_recycling_rate_2060]
+steel = 0.9167
+copper = 0.9221
+aluminium = 0.951
+concrete = 0.37
+wood = 0.3
+stone = 0.37
+brick = 0.37
+asphalt = 0.909
+aggregate = 0.768
+zinc = 1.0
+bronze = 1.0
+plastics = 0.85

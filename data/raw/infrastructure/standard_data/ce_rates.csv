@@ -1,0 +1,13 @@
+material,theta_BL,phi_BL,downcycle_route,value_class
+steel,0.0363,0.8258,out_of_system,global
+copper,0.11,0.689,out_of_system,global
+aluminium,0.1075,0.8544,out_of_system,global
+concrete,0.0,0.0,aggregate,local
+wood,0.1,0.2533,out_of_system,local
+stone,0.0,0.0,aggregate,local
+brick,0.1,0.0,aggregate,local
+asphalt,0.0,0.404,aggregate,local
+aggregate,0.0,0.078,out_of_system,local
+zinc,0.005,1.0,,global
+bronze,0.005,1.0,,global
+plastics,0.005,0.85,out_of_system,local
