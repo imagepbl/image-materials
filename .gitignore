@@ -190,8 +190,7 @@ cython_debug/
 # macOS
 .DS_Store
 
-IMAGE-Mat/output/
-IMAGE-Mat_old_version/
+output/
 examples/model_results/
 
 prism/
