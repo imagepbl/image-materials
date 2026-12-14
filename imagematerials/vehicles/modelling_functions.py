@@ -113,7 +113,7 @@ def tkms_to_nr_of_vehicles_fixed(tera_tkms, mileage, load, loadfactor):
     nr_of_vehicles = vkms.div(mileage, axis=0)
     return nr_of_vehicles
 
-def scenario_change(df, base_year, target_year, change, implementation_rate, data_type = None, steepness=0.5):
+def scenario_change_df(df, base_year, target_year, change, implementation_rate, data_type = None, steepness=0.5):
     """
     Applies a time-based change to values in a DataFrame between a base and target year using a specified implementation method.
 
@@ -168,7 +168,7 @@ def scenario_change(df, base_year, target_year, change, implementation_rate, dat
     result = interpolate(result)
     return result
 
-def apply_change_per_region(df, base_year, target_year, increase, implementation_rate, data_type = None, steepness=0.5):
+def apply_relative_change_per_region_df(df, base_year, target_year, increase, implementation_rate, data_type = None, steepness=0.5):
     """
     Applies a uniform percentage increase across all regions (columns) in the DataFrame using a specified implementation method.
 
@@ -187,7 +187,7 @@ def apply_change_per_region(df, base_year, target_year, increase, implementation
     results = []
     for region in df.columns:
         regional_df = df[[region]].copy()  # Keep as DataFrame for compatibility
-        result = scenario_change(
+        result = scenario_change_df(
             regional_df, 
             base_year=base_year, 
             target_year=target_year, 

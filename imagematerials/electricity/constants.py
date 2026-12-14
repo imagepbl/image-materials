@@ -85,7 +85,7 @@ EPG_TECHNOLOGIES = [
     "GEO",
     "H2P",
     "NUC",
-    "FREE12",
+    # "FREE12",
     "ClST",
     "OlST",
     "NGOT",
@@ -108,6 +108,13 @@ EPG_TECHNOLOGIES = [
     "BioCHPCS",
     "GeoCHP",
     "H2CHP"
+]
+
+EPG_TECHNOLOGIES_WITH_FREE12 = [
+    "SPV", "SPVR", "CSP", "WON", "WOFF", "WAVE", "HYD", "OREN", "GEO", "H2P", "NUC", "FREE12",
+    "ClST", "OlST", "NGOT", "BioST", "IGCC", "OlCC", "NGCC", "BioCC", "ClCS", "OlCS", "NGCS",
+    "BioCS", "ClCHP", "OlCHP", "NGCHP", "BioCHP", "ClCHPCS", "OlCHPCS", "NGCHPCS", "BioCHPCS",
+    "GeoCHP", "H2CHP"
 ]
 
 EPG_SUB_TECHNOLOGIES = [
@@ -140,7 +147,7 @@ EPG_SUB_TECHNOLOGIES = [
     "H2P_PAFC",
     "H2P_turbine",
     "NUC_tech1",
-    "FREE12_tech1",
+    # "FREE12_tech1",
     "ClST_tech1",
     "OlST_tech1",
     "NGOT_tech1",
@@ -198,7 +205,7 @@ EPG_TECHNOLOGIES_FINAL = [
     "H2P_PAFC",
     "H2P_turbine",
     "NUC",
-    "FREE12",
+    # "FREE12",
     "ClST",
     "OlST",
     "NGOT",

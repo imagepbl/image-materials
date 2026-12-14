@@ -8,12 +8,12 @@ import prism
 import pym
 
 from imagematerials.concepts import create_h2_graph
-from imagematerials.util import resolve_circular_economy_scenario, convert_lifetime
-from imagematerials.read_mym import read_mym_df, mymarray_to_xarray
-from imagematerials.electricity.utils import (
-    interpolate_xr, 
-    add_historic_stock,
+from imagematerials.util import (
+    resolve_circular_economy_scenario,
+    convert_lifetime,
+    interpolate_xr
 )
+from imagematerials.read_mym import read_mym_df, mymarray_to_xarray
 from imagematerials.electricity.constants import (
     STD_LIFETIMES_ELECTR,
     YEAR_FIRST_GRID

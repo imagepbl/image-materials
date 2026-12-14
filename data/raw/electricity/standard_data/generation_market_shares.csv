@@ -140,8 +140,6 @@ Time,type_data,unit,Region,sector,technology,sub_technology,value
 2050,inflow,share,World,generation,GEO,tech1,1
 2010,inflow,share,World,generation,NUC,tech1,1
 2050,inflow,share,World,generation,NUC,tech1,1
-2010,inflow,share,World,generation,FREE12,tech1,1
-2050,inflow,share,World,generation,FREE12,tech1,1
 2010,inflow,share,World,generation,ClST,tech1,1
 2050,inflow,share,World,generation,ClST,tech1,1
 2010,inflow,share,World,generation,OlST,tech1,1
