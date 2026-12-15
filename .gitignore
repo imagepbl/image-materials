@@ -190,6 +190,7 @@ cython_debug/
 # macOS
 .DS_Store
 
+output/
 IMAGE-Mat/output/
 IMAGE-Mat_old_version/
 examples/model_results/
