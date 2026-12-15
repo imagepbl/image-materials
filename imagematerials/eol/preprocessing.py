@@ -43,8 +43,8 @@ def eol_preprocessing(base_dir,
       2. Relabel the time coordinate 2050 -> 2060.
       3. If ``FlagLifetimeExtension`` is enabled: overwrite the 2060 *reuse* rate of buildings, vehicles,
          electricity, hydrogen and EV batteries with ``eol_reuse_rate_2060`` from the configuration.
-      4. If ``FlagRecycling`` is enabled: overwrite the 2060 *recycling* rate of the same sectors with
-         ``eol_recycling_rate_2060`` from the configuration.
+      4. If FlagRecycling is enabled, the recycling rates are read from recycling_RE.csv (next to 
+         the flags toml) instead of recycling.csv.
       5. Inter- and extrapolate each rate from the anchor year 2020 to the target year 2060
          (limited to 0-1) on the time axis ``full_time``.
     The collection rate is never changed by a flag. Types of sectors without an override
@@ -85,12 +85,14 @@ def eol_preprocessing(base_dir,
     # default values)
     collection_data = pd.read_csv(Path(base_dir, "end_of_life", "standard_data", "collection.csv"))
     reuse_data = pd.read_csv(Path(base_dir, "end_of_life", "standard_data", "reuse.csv"))
-    recycling_data = pd.read_csv(Path(base_dir, "end_of_life","standard_data","recycling.csv"))
+    # recycling: baseline file by default; the CE/RE scenario file if FlagRecycling is enabled
+    recycling_file = Path(base_dir, "end_of_life", "standard_data", "recycling.csv")
+    if resource_efficiency_flags_file is not None and flag_enabled(resource_efficiency_flags, "end_of_life", "FlagRecycling"):
+        recycling_file = Path(resource_efficiency_flags_file) / "recycling_RE.csv"   # next to the flags toml #.parent
+        print(f"implemented FlagRecycling: recycling rates read from {recycling_file}")
+    recycling_data = pd.read_csv(recycling_file)
 
     # build DataArray (time, Region, Type, material) over all IMAGE regions and all types (sub-sectors) in the model
-    # xr_collection = build_region_array(collection_data, IMAGE_REGIONS)
-    # xr_reuse =      build_region_array(reuse_data, IMAGE_REGIONS)
-    # xr_recycling =  build_region_array(recycling_data, IMAGE_REGIONS)
     xr_collection = build_region_array(collection_data, IMAGE_REGIONS, MODEL_TYPES, SECTOR_OF_TYPE, ALL_MATERIALS)
     xr_reuse      = build_region_array(reuse_data,      IMAGE_REGIONS, MODEL_TYPES, SECTOR_OF_TYPE, ALL_MATERIALS)
     xr_recycling  = build_region_array(recycling_data,  IMAGE_REGIONS, MODEL_TYPES, SECTOR_OF_TYPE, ALL_MATERIALS)
@@ -130,25 +132,6 @@ def eol_preprocessing(base_dir,
         print("implemented FlagLifetimeExtension for Hydrogen EoL")
         xr_reuse = overwrite_future_rates(xr_reuse,2060,ev_battery_supertypes,reuse_rate_ev_batteries)
         print("implemented FlagLifetimeExtension for EV Batteries EoL")
-
-    if flag_enabled(resource_efficiency_flags, "end_of_life", "FlagRecycling"):
-        eol_recycling = circular_economy_config["end_of_life"]["FlagRecycling"]
-        recycling_rate_buildings = eol_recycling["buildings"]["eol_recycling_rate_2060"]
-        recycling_rate_vehicles = eol_recycling["vehicles"]["eol_recycling_rate_2060"]
-        recycling_rate_electricity = eol_recycling["electricity"]["eol_recycling_rate_2060"]
-        recycling_rate_hydrogen = eol_recycling["hydrogen"]["eol_recycling_rate_2060"]
-        recycling_rate_ev_batteries = eol_recycling["ev_batteries"]["eol_recycling_rate_2060"]
-
-        xr_recycling = overwrite_future_rates(xr_recycling,2060,building_supertypes,recycling_rate_buildings)
-        print("implemented FlagRecycling for Buildings EoL")
-        xr_recycling = overwrite_future_rates(xr_recycling,2060,vehicles_supertypes,recycling_rate_vehicles)
-        print("implemented FlagRecycling for Vehicles EoL")
-        xr_recycling = overwrite_future_rates(xr_recycling,2060,electricity_supertypes,recycling_rate_electricity)
-        print("implemented FlagRecycling for Electricity EoL")
-        xr_recycling = overwrite_future_rates(xr_recycling,2060,hydrogen_supertypes,recycling_rate_hydrogen)
-        print("implemented FlagRecycling for Hydrogen EoL")
-        xr_recycling = overwrite_future_rates(xr_recycling,2060,ev_battery_supertypes,recycling_rate_ev_batteries)
-        print("implemented FlagRecycling for EV Batteries EoL")
 
     # inter and extrapolated collection, reuse and recycling xr 
     collection = interpolate_eol_rates(xr_collection, anchor_year=2020, target_year=2060, min_value=0, max_value=1, full_time=full_time)

@@ -471,25 +471,3 @@ aluminium = 0.345
 steel = 0.238
 copper = 0.33
 aluminium = 0.345
-
-[end_of_life.FlagRecycling.buildings.eol_recycling_rate_2060]
-steel = 0.92
-concrete = 0.37
-wood = 0.3
-copper = 0.92
-glass = 0.95
-aluminium = 0.95
-
-[end_of_life.FlagRecycling.vehicles.eol_recycling_rate_2060]
-steel = 0.94
-copper = 0.86
-glass = 0.95
-aluminium = 0.95
-
-[end_of_life.FlagRecycling.electricity.eol_recycling_rate_2060]
-steel = 0.93
-concrete = 0.37
-copper = 0.91
-glass = 0.95
-aluminium = 0.95
-wood = 0.3
