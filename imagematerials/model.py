@@ -987,15 +987,15 @@ class EndOfLife(prism.Model):
                 sum_inflow = sum_inflow.reindex_like(collection, fill_value=0)
             
                 coords = {"Type": supertype, "material": sum_inflow.coords["material"], "Region": sum_inflow.coords["Region"]}
-                input_coords = {"time":t, "Type":supertype}
-
                 self.sum_inflow[t].loc[coords] = sum_inflow
 
-                virgin_materials = xr.where(                                    # quick fix... TODO: redefine this when trade is implemented 
-                    sum_inflow - reusable_materials - recyclable_materials < 0,
-                    0,
-                    sum_inflow - reusable_materials - recyclable_materials
-                )
+                reusable_st   = self.reusable_materials[t].sel(Type=supertype)
+                recyclable_st = self.recyclable_materials[t].sel(Type=supertype)
+
+                # TODO: redefine this when trade is implemented 
+                net = sum_inflow - reusable_st - recyclable_st
+                virgin_materials = xr.where(net < 0, 0, net)
+                
                 virgin_materials = virgin_materials.reindex_like(self.virgin_materials[t], fill_value=0)
                 self.virgin_materials[t].loc[coords] = virgin_materials
 
