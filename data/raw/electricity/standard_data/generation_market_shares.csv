@@ -110,6 +110,11 @@ Time,type_data,unit,Region,sector,technology,sub_technology,value
 2050,inflow,share,World,generation,SPVR,CIGS,0.045
 2050,inflow,share,World,generation,SPVR,a-Si,0.01
 
+2010,inflow,share,World,generation,H2P,turbine,0.78
+2010,inflow,share,World,generation,H2P,PEMFC,0.0231
+2010,inflow,share,World,generation,H2P,SOFC,0.08096
+2010,inflow,share,World,generation,H2P,PAFC,0.11594
+
 2030,inflow,share,World,generation,H2P,turbine,0.78
 2030,inflow,share,World,generation,H2P,PEMFC,0.0231
 2030,inflow,share,World,generation,H2P,SOFC,0.08096

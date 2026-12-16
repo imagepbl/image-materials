@@ -24,6 +24,10 @@ FlagLightweightingGrid = true
 FlagLifetimeExtensionGrid = false
 # if true, a higher capacity is assumed for PHS, thereby reducing battery storage needs (default=false)
 FlagPumpedHydroStorageHighScenario = false
+FlagStorageMarketSharesLowCriticalMineralsScenario = false
+
+[ev_battery]
+FlagEVBatteryMarketSharesLowCriticalMineralsScenario = false
 
 [end_of_life]
 FlagLifetimeExtension = false
