@@ -8,17 +8,21 @@ from importlib.resources import files
 
 import prism
 from imagematerials.read_mym import read_mym_df
-from imagematerials.util import convert_lifetime, flag_enabled, interpolate_xr
 from imagematerials.concepts import create_electricity_graph, create_image_region_graph, create_region_graph
+from imagematerials.util import (
+    convert_lifetime,
+    flag_enabled,
+    interpolate_xr,
+    read_circular_economy_data,
+    read_resource_efficiency_flags,
+)
+from imagematerials.constants import IMAGE_REGIONS
 from imagematerials.electricity.utils import (
     derive_phs_installed_capacity,
-    derive_btm_installed_capacity, 
+    derive_btm_installed_capacity,
     add_historic_stock,
     calculate_remaining_storage_demand
 )
-
-from imagematerials.constants import IMAGE_REGIONS
-
 from imagematerials.electricity.constants import (
     STANDARD_SCEN_EXTERNAL_DATA,
     YEAR_FIRST_GRID,
@@ -36,8 +40,8 @@ from imagematerials.electricity.constants import (
 
 def get_preprocessing_data_stor(path_base: str,
                                 climate_policy_config: dict,
-                                circular_economy_config: dict,
-                                resource_efficiency_flags: dict = None):
+                                circular_economy_data_file: str | Path,
+                                resource_efficiency_flags_file:  str | Path = None):
     """ Prepare all preprocessing data for stationary storage technologies (PHS and grid-scale 
     battery storage).
 
@@ -56,15 +60,12 @@ def get_preprocessing_data_stor(path_base: str,
         - "config_file_path": Path to the IMAGE/TIMER output directory.
         - "data_files": dict mapping variable names to filenames, e.g.
           "StorResTot", "StorCapTot".
-    circular_economy_config : dict
-        Configuration dict for circular economy assumptions (currently unused,
-        reserved for future use).
-    resource_efficiency_flags : dict, optional
-        Flags (true/false) indicating which CE measure or feature specified in the circular economy
-        config toml is active. Used here to specify PHS high or low scenario (default is low).
-    scenario : str
-        Scenario name used to locate scenario-specific external data. Falls back
-        to the standard scenario if the path does not exist.
+    circular_economy_data_file : str or Path, optional
+        Configuration file with the circular economy targets (read by ``read_circular_economy_data``).
+        Only needed if one of the flags above is enabled.
+    resource_efficiency_flags_file : str or Path, optional
+        File that defines which resource-efficiency flags are enabled (read by ``read_resource_efficiency_flags``).
+        Used here to specify PHS high or low scenario (default is low).
 
     Returns
     -------
@@ -96,9 +97,7 @@ def get_preprocessing_data_stor(path_base: str,
     - Lifetime standard deviations are derived as STD_LIFETIMES_ELECTR * mean lifetime.
     - Behind-the-meter (BTM) storage derivation is implemented but currently disabled;
       BTM demand is implicitly included in the "other storage" category.
-    - PHS capacity derivation can be run with different flags (high & low scenario), currently given
-      by importing from constants.py, this should be changed to be an argument of the function/read
-      from a config file. TODO!
+    - PHS capacity derivation can be run with different flags (high & low scenario).
     """
 
     scen = Path(climate_policy_config["config_file_path"]).name
@@ -107,6 +106,9 @@ def get_preprocessing_data_stor(path_base: str,
     # # test if path_external_data_scenario exists and if not set to standard scenario
     # if not path_external_data_scenario.exists():
     #     path_external_data_scenario = Path(path_base, "electricity", STANDARD_SCEN_EXTERNAL_DATA)
+
+    circular_economy_config = read_circular_economy_data(circular_economy_data_file)
+    resource_efficiency_flags = read_resource_efficiency_flags(resource_efficiency_flags_file)
 
     year_start = YEAR_FIRST_GRID
     year_end = 2100
@@ -125,8 +127,13 @@ def get_preprocessing_data_stor(path_base: str,
                                        usecols=["Time", "technology", "material", "value"])# .transpose()
 
     # market shares in % of total storage capacity (excluding pumped hydropower storage; values: 0-1)
-    market_shares = pd.read_csv(path_external_data_standard / 'storage_market_shares_long.csv', 
-                                usecols=["Time", "technology", "value"]) #index_col=[0,1],usecols=lambda col: col != "unit"
+    market_shares_file = Path(path_external_data_standard, "storage_market_shares_long.csv")
+    if resource_efficiency_flags_file is not None and flag_enabled(resource_efficiency_flags, "electricity", "FlagStorageMarketSharesLowCriticalMineralsScenario"):
+        market_shares_file = Path(resource_efficiency_flags_file) / "storage_market_shares_RE.csv"   # next to the flags toml #.parent
+        print(f"implemented FlagStorageMarketSharesLowCriticalMineralsScenario: recycling rates read from {market_shares_file}")
+    market_shares = pd.read_csv(market_shares_file, usecols=["Time", "technology", "value"])
+    # market_shares = pd.read_csv(path_external_data_standard / 'storage_market_shares_long.csv', 
+    #                             usecols=["Time", "technology", "value"]) #index_col=[0,1],usecols=lambda col: col != "unit"
 
     # Data for Pumped Hydropower Storage (PHS) ---------------------------------------------------------
     # Hydro-dam power capacity (also MW) within 5 regions reported by the IHA (international Hydropwer Association)

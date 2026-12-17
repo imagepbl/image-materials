@@ -24,6 +24,10 @@ FlagLightweightingGrid = true
 FlagLifetimeExtensionGrid = true
 # if true, a higher capacity is assumed for PHS, thereby reducing battery storage needs (default=false)
 FlagPumpedHydroStorageHighScenario = true
+FlagStorageMarketSharesLowCriticalMineralsScenario = true
+
+[ev_battery]
+FlagEVBatteryMarketSharesLowCriticalMineralsScenario = true
 
 [end_of_life]
 FlagLifetimeExtension = true
@@ -31,3 +35,7 @@ FlagRecycling = true
 
 [rest_of]
 FlagResourceEfficiency = true
+
+[fossil_fuels]
+# should the sector transportation for fossil fuels be included (true=yes, false=no; only include in runs without vehicle sector to avoid double counting)
+FlagIncludeTransportation = false

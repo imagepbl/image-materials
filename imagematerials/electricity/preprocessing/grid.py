@@ -8,7 +8,13 @@ from importlib.resources import files
 
 import prism
 from imagematerials.read_mym import read_mym_df
-from imagematerials.util import convert_lifetime, interpolate_xr
+from imagematerials.util import (
+    convert_lifetime,
+    flag_enabled,
+    interpolate_xr,
+    read_circular_economy_data,
+    read_resource_efficiency_flags,
+)
 from imagematerials.concepts import create_electricity_graph, create_region_graph
 from imagematerials.electricity.utils import ( 
     add_historic_stock, 
@@ -35,8 +41,8 @@ from imagematerials.electricity.constants import (
 
 def get_preprocessing_data_grid(path_base: str,
                                 climate_policy_config: dict,
-                                circular_economy_config: dict,
-                                resource_efficiency_flags: dict = None):
+                                circular_economy_data_file: dict,
+                                resource_efficiency_flags_file: dict = None):
     """Prepare preprocessing input data for the electricity grid sub-module.
 
     This function reads static and scenario-dependent grid data (line lengths,
@@ -52,11 +58,12 @@ def get_preprocessing_data_grid(path_base: str,
     ----------
     path_base : str
         Base directory containing external electricity grid data.
-    climate_policy_config : dict
-        Configuration dictionary providing paths to IMAGE/TIMER input files
-        (e.g. generation capacity and GDP per capita).
-    circular_economy_config : dict
-        Circular economy configuration (currently not used but kept for interface consistency).
+    circular_economy_data_file : str or Path, optional
+        Configuration file with the circular economy targets (read by ``read_circular_economy_data``).
+        Only needed if one of the flags above is enabled.
+    resource_efficiency_flags_file : str or Path, optional
+        File that defines which resource-efficiency flags are enabled (read by 
+        ``read_resource_efficiency_flags``).
 
     Returns
     -------
@@ -75,6 +82,9 @@ def get_preprocessing_data_grid(path_base: str,
     # test if path_external_data_scenario exists and if not set to standard scenario
     if not path_external_data_scenario.exists():
         path_external_data_scenario = Path(path_base, "electricity", STANDARD_SCEN_EXTERNAL_DATA)
+
+    circular_economy_config = read_circular_economy_data(circular_economy_data_file)
+    resource_efficiency_flags = read_resource_efficiency_flags(resource_efficiency_flags_file)
 
     year_start = YEAR_FIRST_GRID
     year_end = 2100

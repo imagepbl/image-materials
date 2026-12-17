@@ -78,13 +78,11 @@ def _get_fossilfuels_prep_data(base_dir, climate_policy_scenario_dir, circular_e
 
 def _get_ev_battery_prep_data(base_dir, climate_policy_scenario_dir, circular_economy_data_file,
                               resource_efficiency_flags_file=None):
-
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         climate_policy_config = read_climate_policy_config(climate_policy_scenario_dir)
-        circular_economy_config = read_circular_economy_data(circular_economy_data_file)
-        prep_data = prep_battery(base_dir, climate_policy_config, circular_economy_config)
-
+        
+        prep_data = prep_battery(base_dir, climate_policy_config, circular_economy_data_file, resource_efficiency_flags_file)
     return prep_data
 
 def _get_buildings_prep_data(base_dir, climate_policy_scenario_dir, circular_economy_data_file,
@@ -102,14 +100,10 @@ def _get_electricity_prep_data(base_dir, climate_policy_scenario_dir, circular_e
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         climate_policy_config = read_climate_policy_config(climate_policy_scenario_dir)
-        circular_economy_config = read_circular_economy_data(circular_economy_data_file)
-        resource_efficiency_flags = read_resource_efficiency_flags(resource_efficiency_flags_file)
-        prep_data_gen = prep_elc_gen(base_dir, climate_policy_config, circular_economy_config,
-                                     resource_efficiency_flags)
-        prep_data_grid_lines, prep_data_grid_add = prep_elc_grid(base_dir, climate_policy_config, circular_economy_config,
-                                                                  resource_efficiency_flags)
-        prep_data_stor_phs, prep_data_stor_other = prep_elc_stor(base_dir, climate_policy_config, circular_economy_config,
-                                                                  resource_efficiency_flags)
+
+        prep_data_gen = prep_elc_gen(base_dir, climate_policy_config, circular_economy_data_file, resource_efficiency_flags_file)
+        prep_data_grid_lines, prep_data_grid_add = prep_elc_grid(base_dir, climate_policy_config, circular_economy_data_file, resource_efficiency_flags_file)
+        prep_data_stor_phs, prep_data_stor_other = prep_elc_stor(base_dir, climate_policy_config, circular_economy_data_file, resource_efficiency_flags_file)
 
         prep_data = {
             "prep_data_gen": prep_data_gen,
