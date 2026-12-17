@@ -14,6 +14,7 @@ from imagematerials.util import (
     interpolate_xr,
     read_circular_economy_data,
     read_resource_efficiency_flags,
+    fill_unused_materials,
 )
 from imagematerials.concepts import create_electricity_graph, create_region_graph
 from imagematerials.electricity.utils import (
@@ -169,7 +170,8 @@ def get_preprocessing_data_gen(path_base: str,
         .to_xarray()
         .rename({"Time": "Cohort"})
     )
-    material_intensities_da = prism.Q_(material_intensities_da, "kg/MW")
+    unit_mi = "kg/MW"
+    material_intensities_da = prism.Q_(material_intensities_da, unit_mi)
     material_intensities_da.name = "GenerationMaterialIntensities"
     material_intensities_da = knowledge_graph_electr.rebroadcast_xarray(material_intensities_da, output_coords=EPG_SUB_TECHNOLOGIES, dim="Type")
 
@@ -207,6 +209,7 @@ def get_preprocessing_data_gen(path_base: str,
     lifetimes_da_interp = interpolate_xr(lifetimes_da, year_start, year_end)
     lifetimes_da_interp.loc[dict(DistributionParams="stdev")] = lifetimes_da_interp.loc[dict(DistributionParams="mean")] * STD_LIFETIMES_ELECTR
     material_intensities_da_interp = interpolate_xr(material_intensities_da, year_start, year_end)
+    material_intensities_da_interp = fill_unused_materials(material_intensities_da_interp, unit_mi)
     market_shares_da_interp = interpolate_xr(market_shares_da, year_start, year_end)
 
     # TIMER data only start in 1971, so we add a historic tail back to YEAR_FIRST_GRID=1921 #TODO to be adjusted

@@ -36,3 +36,4 @@ FlagResourceEfficiency = false
 
 [hydrogen]
 FlagLifetimeExtension = false
+FlagLightweightingAbsoluteTarget = false

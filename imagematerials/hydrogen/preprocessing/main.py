@@ -13,6 +13,7 @@ from imagematerials.util import (
     flag_enabled,
     interpolate_xr,
     apply_ce_absolute_targets,
+    fill_unused_materials,
     read_circular_economy_data,
     read_resource_efficiency_flags,
 )
@@ -130,10 +131,11 @@ def get_preprocessing_data_hydrogen(path_base: str | Path,
         .rename({"time": "Cohort"})
     ).sortby("Type")
     material_intensities_da = prism.Q_(material_intensities_da, "kg/MW")
-    material_intensities_da.name = "HydrogenMaterialIntensities"
+    material_intensities_da.name = "HydrogenProductionMaterialIntensities"
     material_intensities_da = graph_h2.rebroadcast_xarray(material_intensities_da, output_coords=HYDROGEN_PRODUCTION_TYPES)
 
     material_intensities_da_interp = interpolate_xr(material_intensities_da, year_start, year_end)
+    material_intensities_da_interp = fill_unused_materials(material_intensities_da_interp, "kg/MW")
 
 
     # lifetimes (yr) -------------------------------------------------------------------------------
@@ -260,6 +262,23 @@ def get_preprocessing_data_hydrogen(path_base: str | Path,
             quantify            = None,
         )
         print("FlagLifetimeExtension (absolute) applied to ", lifetimes_da_interp.name)
+
+    if flag_enabled(resource_efficiency_flags, "hydrogen", "FlagLightweightingAbsoluteTarget"):
+        config = circular_economy_config["hydrogen"]["FlagLightweightingAbsoluteTarget"]
+
+        for key in ("base_year", "target_year", "implementation_rate", "target_mi_kg_per_MW"):
+            if key not in config:
+                raise ValueError(f"'{key}' must be defined in hydrogen.FlagLightweightingAbsoluteTarget")
+
+        material_intensities_da_interp = apply_ce_absolute_targets(
+            material_intensities_da_interp,
+            base_year           = config["base_year"],
+            target_year         = config["target_year"],
+            targets             = config["target_mi_kg_per_MW"],  # {material: {type: kg/MW}}
+            implementation_rate = config["implementation_rate"],
+            quantify            = lambda v: prism.Q_(v, "kg/MW"),
+        )
+        print("FlagLightweightingAbsoluteTarget applied to ", material_intensities_da_interp.name, " (hydrogen (absolute CRM targets) - MI)")
 
     #===============================================================================================
     #  Prep_data File

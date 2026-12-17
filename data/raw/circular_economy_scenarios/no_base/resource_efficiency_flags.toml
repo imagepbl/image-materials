@@ -41,3 +41,4 @@ FlagIncludeTransportation = false
 
 [hydrogen]
 FlagLifetimeExtension = false
+FlagLightweightingAbsoluteTarget = false

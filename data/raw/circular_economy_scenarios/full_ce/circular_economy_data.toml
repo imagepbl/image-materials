@@ -568,6 +568,27 @@ electrolysis_AEL = 20
 electrolysis_PEMEL = 20
 electrolysis_SOEL = 11
 
+[hydrogen.FlagLightweightingAbsoluteTarget]
+base_year = 2025
+target_year = 2060
+implementation_rate = "linear"
+
+[hydrogen.FlagLightweightingAbsoluteTarget.target_mi_kg_per_MW.iridium]
+electrolysis_PEMEL = 0.07
+
+[hydrogen.FlagLightweightingAbsoluteTarget.target_mi_kg_per_MW.nickel]
+electrolysis_AEL = 497
+electrolysis_SOEL = 150
+
+[hydrogen.FlagLightweightingAbsoluteTarget.target_mi_kg_per_MW.platinum]
+electrolysis_PEMEL = 0.03
+
+[hydrogen.FlagLightweightingAbsoluteTarget.target_mi_kg_per_MW.titanium]
+electrolysis_PEMEL = 20
+
+[hydrogen.FlagLightweightingAbsoluteTarget.target_mi_kg_per_MW.zirconium]
+electrolysis_AEL = 35
+
 [end_of_life.FlagLifetimeExtension.buildings.eol_reuse_rate_2060]
 steel = 0.29
 concrete = 0.13

@@ -851,6 +851,26 @@ def interpolate_xr(data_array: xr.DataArray,
 
     return da_interp
 
+def fill_unused_materials(mi: xr.DataArray,
+                          unit: str,
+                          cohort_dim: str = "Cohort") -> xr.DataArray:
+    """Set to 0 the type/material combinations that are NaN for ALL cohorts
+    ("material not used in this technology"). Partial NaNs (missing years) are
+    left untouched and reported.
+    """
+    all_nan = mi.isnull().all(dim=cohort_dim)       # dims: everything except Cohort
+    partial = mi.isnull().any(dim=cohort_dim) & ~all_nan
+
+    if partial.any():
+        bad = partial.to_series()
+        bad = bad[bad].index.tolist()               # list of (Region, Type, material) tuples
+        warnings.warn(
+            f"Material intensities have missing cohorts (not filled): {bad}",
+            RuntimeWarning,
+        )
+
+    return mi.where(~all_nan, prism.Q_(0.0, unit))  # keep mi where NOT all-NaN, else 0
+
 def scenario_change(arr: xr.DataArray, base_year: int, target_year: int, change: dict,
                     implementation_rate: str, data_type: Optional[str]=None,
                     steepness: float=0.5) -> xr.DataArray:
