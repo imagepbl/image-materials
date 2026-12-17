@@ -85,7 +85,7 @@ EPG_TECHNOLOGIES = [
     "GEO",
     "H2P",
     "NUC",
-    "FREE12",
+    # "FREE12",
     "ClST",
     "OlST",
     "NGOT",
@@ -108,6 +108,13 @@ EPG_TECHNOLOGIES = [
     "BioCHPCS",
     "GeoCHP",
     "H2CHP"
+]
+
+EPG_TECHNOLOGIES_WITH_FREE12 = [
+    "SPV", "SPVR", "CSP", "WON", "WOFF", "WAVE", "HYD", "OREN", "GEO", "H2P", "NUC", "FREE12",
+    "ClST", "OlST", "NGOT", "BioST", "IGCC", "OlCC", "NGCC", "BioCC", "ClCS", "OlCS", "NGCS",
+    "BioCS", "ClCHP", "OlCHP", "NGCHP", "BioCHP", "ClCHPCS", "OlCHPCS", "NGCHPCS", "BioCHPCS",
+    "GeoCHP", "H2CHP"
 ]
 
 EPG_SUB_TECHNOLOGIES = [
@@ -140,7 +147,7 @@ EPG_SUB_TECHNOLOGIES = [
     "H2P_PAFC",
     "H2P_turbine",
     "NUC_tech1",
-    "FREE12_tech1",
+    # "FREE12_tech1",
     "ClST_tech1",
     "OlST_tech1",
     "NGOT_tech1",
@@ -198,7 +205,7 @@ EPG_TECHNOLOGIES_FINAL = [
     "H2P_PAFC",
     "H2P_turbine",
     "NUC",
-    "FREE12",
+    # "FREE12",
     "ClST",
     "OlST",
     "NGOT",
@@ -309,9 +316,11 @@ factor_phs_growth_rel_demand = 0.5
 # but the energy capacity of the reservoir, which determines how much energy can be stored at a given 
 # time as well as the materials needed for the reservoir construction (size of the reservoir).
 mean_discharge_duration = 12
-flag_phs_scenario = "phs_low" # "phs_low" or "phs_high"
 
-PHS_KG_PERKWH = 26.8   # kg per kWh storage capacity (as weight addition to existing hydro plants to make them pumped) 
+PHS_KG_PERKWH = 26.8   # kg per kWh storage capacity (as weight addition to existing hydro plants to make them pumped)
+
+# V2G (Vehicle-to-Grid) related constants ----------------------------------------------------------
+MINIMUM_FRACTION_GRID_STORAGE = 0.1  # minimum fraction of grid storage that must remain after V2G is subtracted from the stock demand (10% of the original value, per region)
 
 # Behind-the-meter storage related constants -------------------------------------------------------
 # ratio_btm_to_solar = 0.5 #0.5 MW power capacity per 1 MW Solar PV

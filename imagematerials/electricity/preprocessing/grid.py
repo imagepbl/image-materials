@@ -8,10 +8,15 @@ from importlib.resources import files
 
 import prism
 from imagematerials.read_mym import read_mym_df
-from imagematerials.util import convert_lifetime
+from imagematerials.util import (
+    convert_lifetime,
+    flag_enabled,
+    interpolate_xr,
+    read_circular_economy_data,
+    read_resource_efficiency_flags,
+)
 from imagematerials.concepts import create_electricity_graph, create_region_graph
-from imagematerials.electricity.utils import (
-    interpolate_xr, 
+from imagematerials.electricity.utils import ( 
     add_historic_stock, 
     calculate_grid_growth, 
     calculate_fraction_underground,
@@ -25,7 +30,7 @@ from imagematerials.constants import IMAGE_REGIONS
 from imagematerials.electricity.constants import (
     STANDARD_SCEN_EXTERNAL_DATA,
     YEAR_FIRST_GRID,
-    EPG_TECHNOLOGIES,
+    EPG_TECHNOLOGIES_WITH_FREE12,
     STD_LIFETIMES_ELECTR,
     unit_mapping
 )
@@ -36,8 +41,8 @@ from imagematerials.electricity.constants import (
 
 def get_preprocessing_data_grid(path_base: str,
                                 climate_policy_config: dict,
-                                circular_economy_config: dict,
-                                resource_efficiency_flags: dict = None):
+                                circular_economy_data_file: dict,
+                                resource_efficiency_flags_file: dict = None):
     """Prepare preprocessing input data for the electricity grid sub-module.
 
     This function reads static and scenario-dependent grid data (line lengths,
@@ -53,11 +58,12 @@ def get_preprocessing_data_grid(path_base: str,
     ----------
     path_base : str
         Base directory containing external electricity grid data.
-    climate_policy_config : dict
-        Configuration dictionary providing paths to IMAGE/TIMER input files
-        (e.g. generation capacity and GDP per capita).
-    circular_economy_config : dict
-        Circular economy configuration (currently not used but kept for interface consistency).
+    circular_economy_data_file : str or Path, optional
+        Configuration file with the circular economy targets (read by ``read_circular_economy_data``).
+        Only needed if one of the flags above is enabled.
+    resource_efficiency_flags_file : str or Path, optional
+        File that defines which resource-efficiency flags are enabled (read by 
+        ``read_resource_efficiency_flags``).
 
     Returns
     -------
@@ -76,6 +82,9 @@ def get_preprocessing_data_grid(path_base: str,
     # test if path_external_data_scenario exists and if not set to standard scenario
     if not path_external_data_scenario.exists():
         path_external_data_scenario = Path(path_base, "electricity", STANDARD_SCEN_EXTERNAL_DATA)
+
+    circular_economy_config = read_circular_economy_data(circular_economy_data_file)
+    resource_efficiency_flags = read_resource_efficiency_flags(resource_efficiency_flags_file)
 
     year_start = YEAR_FIRST_GRID
     year_end = 2100
@@ -119,11 +128,11 @@ def get_preprocessing_data_grid(path_base: str,
 
     # # Gcap ------
     gcap_data = gcap_data.loc[~gcap_data['DIM_1'].isin([27,28])]  # exclude region 27 & 28 (empty & global total), mind that the columns represent generation technologies
-    gcap_data = gcap_data.loc[gcap_data['time'].isin(range(year_start_image_projection, year_end + 1)), ['time', 'DIM_1', *range(1, len(EPG_TECHNOLOGIES) + 1)]]  # only keep relevant years and technology columns
+    gcap_data = gcap_data.loc[gcap_data['time'].isin(range(year_start_image_projection, year_end + 1)), ['time', 'DIM_1', *range(1, len(EPG_TECHNOLOGIES_WITH_FREE12) + 1)]]  # only keep relevant years and technology columns
     # Extract coordinate labels
     years = sorted(gcap_data['time'].unique())
     regions = sorted(gcap_data['DIM_1'].unique())
-    techs = list(range(1, len(EPG_TECHNOLOGIES)+1))
+    techs = list(range(1, len(EPG_TECHNOLOGIES_WITH_FREE12)+1))
     # Convert to 3D array: (Year, Region, Tech)
     data_array = gcap_data[techs].to_numpy().reshape(len(years), len(regions), len(techs))
     # Build xarray DataArray
@@ -139,7 +148,7 @@ def get_preprocessing_data_grid(path_base: str,
     )
     gcap = prism.Q_(gcap, "MW")
     gcap = knowledge_graph_region.rebroadcast_xarray(gcap, output_coords=IMAGE_REGIONS, dim="Region") 
-    gcap = knowledge_graph_electr.rebroadcast_xarray(gcap, output_coords=EPG_TECHNOLOGIES, dim="Type")
+    gcap = knowledge_graph_electr.rebroadcast_xarray(gcap, output_coords=EPG_TECHNOLOGIES_WITH_FREE12, dim="Type")
     gcap = gcap.assign_coords(Type=np.array(gcap.Type.values, dtype=object)) # rebroadcast_xarray changes the type of the coordinates to numpy strings (np.str_), so convert back to python strings (str)
 
     # # Grid Lines -----------

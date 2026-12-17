@@ -104,9 +104,6 @@ Time,type_data,unit,Region,sector,technology,sub_technology,value
 2020,inflow,years,World,generation,NUC,tech1,60
 2050,inflow,years,World,generation,NUC,tech1,60
 
-2020,inflow,years,World,generation,FREE12,tech1,40
-2050,inflow,years,World,generation,FREE12,tech1,40
-
 2020,inflow,years,World,generation,ClST,tech1,40
 2050,inflow,years,World,generation,ClST,tech1,40
 

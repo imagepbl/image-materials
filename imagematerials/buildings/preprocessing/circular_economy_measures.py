@@ -7,7 +7,7 @@ import xarray as xr
 
 from imagematerials.concepts import create_region_graph
 from imagematerials.constants import IMAGE_REGIONS
-from imagematerials.util import apply_change_per_region, flag_enabled
+from imagematerials.util import apply_relative_change_per_region, flag_enabled
 
 # Residential building types carry an " - Urban"/" - Rural" area suffix once the
 # Type and Area dims have been merged; commercial types do not. This splits the
@@ -143,7 +143,7 @@ def ce_measures_residential_housing(total_m2_housing_per_cap: xr.DataArray, popu
 
         # --- Phase 1: percentage reduction until target_year (2060) -----------
         # Only base regions get a reduction; build a full-coverage change array
-        # (apply_change_per_region iterates over every region) with 0 elsewhere.
+        # (apply_relative_change_per_region iterates over every region) with 0 elsewhere.
         residential_settings = nbuild["residential"]["m2_change_pc"]
         settings_xr = xr.DataArray(
             list(residential_settings.values()),
@@ -170,7 +170,7 @@ def ce_measures_residential_housing(total_m2_housing_per_cap: xr.DataArray, popu
         # Apply the Phase 1 percentage reduction (base_year -> target_year) to the
         # narrow (base) regions only; other regions pass through unchanged.
         narrow_slice = total_m2_housing_per_cap.sel(Region=narrow_regions)
-        narrow_slice_reduced = apply_change_per_region(
+        narrow_slice_reduced = apply_relative_change_per_region(
             narrow_slice, narrow_base_year, target_year,
             settings_mapped.sel(Region=narrow_regions), implementation_rate)
         if prism.U_(narrow_slice_reduced) is not None:
@@ -309,7 +309,7 @@ def apply_circular_economy_commercial_floorspace(floorspace_commercial: xr.DataA
 
         if commercial_ce_mode == "relative":
             # ── Plain relative reductions only (no convergence, no exclusions) ──
-            floorspace_commercial = apply_change_per_region(
+            floorspace_commercial = apply_relative_change_per_region(
                 floorspace_commercial, base_year, target_year,
                 commercial_scenario_settings_xr_mapped, implementation_rate)
 
@@ -354,15 +354,15 @@ def apply_circular_economy_commercial_floorspace(floorspace_commercial: xr.DataA
                 if r in changes_for_convergence.coords["Region"].values:
                     changes_for_convergence.loc[{"Region": r}] = 0.0
 
-            floorspace_commercial = apply_change_per_region(
+            floorspace_commercial = apply_relative_change_per_region(
                 floorspace_commercial, base_year, target_year,
                 changes_for_convergence, implementation_rate)
 
-            # Re-dequantify in case apply_change_per_region re-added pint units
+            # Re-dequantify in case apply_relative_change_per_region re-added pint units
             if prism.U_(floorspace_commercial) is not None:
                 floorspace_commercial = floorspace_commercial.pint.dequantify()
 
-            # apply_change_per_region uses groupby+concat which may reorder the Region
+            # apply_relative_change_per_region uses groupby+concat which may reorder the Region
             # coordinate (xarray sorts lexicographically). Realign baseline so that all
             # subsequent .sel() calls work without AlignmentError.
             baseline = baseline.reindex_like(floorspace_commercial)
@@ -503,7 +503,7 @@ def circular_economy_measures_material_intensities_residential(
         Adjusted material intensities for circular economy.
 
     """
-    # rename Cohort to Time for compatibility with apply_change_per_region function
+    # rename Cohort to Time for compatibility with apply_relative_change_per_region function
     if "Cohort" in xr_mat_res_intensities.dims:
         xr_mat_res_intensities = xr_mat_res_intensities.rename({"Cohort": "time"})
 
@@ -540,7 +540,7 @@ def circular_economy_measures_material_intensities_residential(
 
         # 3) apply once per material
         cur = xr_mat_res_intensities.sel(material=mat)
-        updated = apply_change_per_region(cur, base_year, target_year, changes_mapped,
+        updated = apply_relative_change_per_region(cur, base_year, target_year, changes_mapped,
                                           implementation_rate)
         updated = updated.reindex(Region=cur.coords["Region"])
         xr_mat_res_intensities.loc[dict(material=mat)] = updated
@@ -573,7 +573,7 @@ def circular_economy_measures_material_intensities_commercial(xr_mat_comm_intens
         Updated commercial material intensities.
 
     """
-    # rename Cohort to Time for compatibility with apply_change_per_region function
+    # rename Cohort to Time for compatibility with apply_relative_change_per_region function
     if "Cohort" in xr_mat_comm_intensities.dims:
         xr_mat_comm_intensities = xr_mat_comm_intensities.rename({"Cohort": "time"})
 
@@ -609,7 +609,7 @@ def circular_economy_measures_material_intensities_commercial(xr_mat_comm_intens
 
         # 3) apply once per material
         cur = xr_mat_comm_intensities.sel(material=mat)
-        updated = apply_change_per_region(cur, base_year, target_year, changes_mapped,
+        updated = apply_relative_change_per_region(cur, base_year, target_year, changes_mapped,
                                           implementation_rate)
         updated = updated.reindex(Region=cur.coords["Region"])
         xr_mat_comm_intensities.loc[dict(material=mat)] = updated

@@ -1,0 +1,271 @@
+time,Region,Sector,Type,material,value
+2020,global,Buildings,all,aluminium,0.8544
+2020,global,Buildings,all,concrete,0
+2020,global,Buildings,all,copper,0.689
+2020,global,Buildings,all,glass,0.3808
+2020,global,Buildings,all,plastics,0
+2020,global,Buildings,all,steel,0.8258
+2020,global,Buildings,all,wood,0.2533
+2020,global,Electricity,grid,aluminium,0.7988
+2020,global,Electricity,grid,concrete,0
+2020,global,Electricity,grid,copper,0.7377
+2020,global,Electricity,grid,glass,0.4583
+2020,global,Electricity,grid,plastics,0
+2020,global,Electricity,grid,steel,0.765
+2020,global,Electricity,generation,aluminium,0.7988
+2020,global,Electricity,generation,cadmium,0.15
+2020,global,Electricity,generation,cerium,0
+2020,global,Electricity,generation,chromium,0.87
+2020,global,Electricity,generation,cobalt,0.68
+2020,global,Electricity,generation,concrete,0
+2020,global,Electricity,generation,copper,0.7377
+2020,global,Electricity,generation,dysprosium,0.01
+2020,global,Electricity,generation,gadolinium,0.01
+2020,global,Electricity,generation,gallium,0.01
+2020,global,Electricity,generation,germanium,0.01
+2020,global,Electricity,generation,glass,0.4583
+2020,global,Electricity,generation,indium,0.01
+2020,global,Electricity,generation,lanthanum,0.01
+2020,global,Electricity,generation,lead,0.52
+2020,global,Electricity,generation,lithium,0.01
+2020,global,Electricity,generation,magnesium,0.39
+2020,global,Electricity,generation,manganese,0.53
+2020,global,Electricity,generation,molybdenum,0
+2020,global,Electricity,generation,neodymium,0.01
+2020,global,Electricity,generation,nickel,0.57
+2020,global,Electricity,generation,niobium,0.06
+2020,global,Electricity,generation,palladium,0.6
+2020,global,Electricity,generation,plastics,0
+2020,global,Electricity,generation,platinum,0.53
+2020,global,Electricity,generation,praseodymium,0.01
+2020,global,Electricity,generation,selenium,0.05
+2020,global,Electricity,generation,silicon solar grade,0
+2020,global,Electricity,generation,silver,0.3
+2020,global,Electricity,generation,steel,0.765
+2020,global,Electricity,generation,tantalum,0.01
+2020,global,Electricity,generation,tellurium,0.01
+2020,global,Electricity,generation,terbium,0.01
+2020,global,Electricity,generation,titanium,0.7
+2020,global,Electricity,generation,tungsten,0.1
+2020,global,Electricity,generation,vanadium,0.01
+2020,global,Electricity,generation,yttrium,0.01
+2020,global,Electricity,generation,zinc,0.19
+2020,global,Electricity,generation,zirconium,0.01
+2020,global,Electricity,storage,aluminium,0.7988
+2020,global,Electricity,storage,cobalt,0.68
+2020,global,Electricity,storage,concrete,0
+2020,global,Electricity,storage,copper,0.31
+2020,global,Electricity,storage,graphite,0.1
+2020,global,Electricity,storage,lithium,0.01
+2020,global,Electricity,storage,manganese,0.53
+2020,global,Electricity,storage,nickel,0.57
+2020,global,Electricity,storage,plastics,0
+2020,global,Electricity,storage,steel,0.765
+2020,global,Electricity,storage,vanadium,0.01
+2020,global,EV Batteries,all,aluminium,0.42
+2020,global,EV Batteries,all,cobalt,0.68
+2020,global,EV Batteries,all,copper,0.31
+2020,global,EV Batteries,all,graphite,0.1
+2020,global,EV Batteries,all,iridium,0.25
+2020,global,EV Batteries,all,lithium,0.01
+2020,global,EV Batteries,all,manganese,0.53
+2020,global,EV Batteries,all,nickel,0.57
+2020,global,EV Batteries,all,plastics,0
+2020,global,EV Batteries,all,steel,0.765
+2020,global,EV Batteries,all,vanadium,0.01
+2020,global,Fossil Fuel Infrastructure,all,aluminium,0.465
+2020,global,Fossil Fuel Infrastructure,all,concrete,0
+2020,global,Fossil Fuel Infrastructure,all,copper,0.41
+2020,global,Fossil Fuel Infrastructure,all,steel,0.72
+2020,global,Hydrogen Production,all,aluminium,0.7988
+2020,global,Hydrogen Production,all,cerium,0
+2020,global,Hydrogen Production,all,cobalt,0.68
+2020,global,Hydrogen Production,all,concrete,0
+2020,global,Hydrogen Production,all,copper,0.7377
+2020,global,Hydrogen Production,all,graphite,0.1
+2020,global,Hydrogen Production,all,lanthanum,0.01
+2020,global,Hydrogen Production,all,manganese,0.53
+2020,global,Hydrogen Production,all,molybdenum,0
+2020,global,Hydrogen Production,all,nickel,0.57
+2020,global,Hydrogen Production,all,platinum,0.53
+2020,global,Hydrogen Production,all,praseodymium,0.01
+2020,global,Hydrogen Production,all,scandium,0.01
+2020,global,Hydrogen Production,all,silver,0.3
+2020,global,Hydrogen Production,all,steel,0.765
+2020,global,Hydrogen Production,all,strontium,0.01
+2020,global,Hydrogen Production,all,titanium,0.7
+2020,global,Hydrogen Production,all,yttrium,0.01
+2020,global,Hydrogen Production,all,zirconium,0.01
+2020,global,Vehicles,all,aluminium,0.8369
+2020,global,Vehicles,all,cerium,0
+2020,global,Vehicles,all,chromium,0.87
+2020,global,Vehicles,all,cobalt,0.68
+2020,global,Vehicles,all,copper,0.6952
+2020,global,Vehicles,all,dysprosium,0.01
+2020,global,Vehicles,all,erbium,0.01
+2020,global,Vehicles,all,europium,0.01
+2020,global,Vehicles,all,gadolinium,0.01
+2020,global,Vehicles,all,gallium,0.01
+2020,global,Vehicles,all,germanium,0.01
+2020,global,Vehicles,all,glass,0.4583
+2020,global,Vehicles,all,gold,0
+2020,global,Vehicles,all,indium,0.01
+2020,global,Vehicles,all,lanthanum,0.01
+2020,global,Vehicles,all,lead,0.52
+2020,global,Vehicles,all,lithium,0.01
+2020,global,Vehicles,all,magnesium,0.39
+2020,global,Vehicles,all,manganese,0.53
+2020,global,Vehicles,all,molybdenum,0
+2020,global,Vehicles,all,neodymium,0.01
+2020,global,Vehicles,all,niobium,0.06
+2020,global,Vehicles,all,palladium,0.6
+2020,global,Vehicles,all,plastics,0
+2020,global,Vehicles,all,platinum,0.53
+2020,global,Vehicles,all,praseodymium,0.01
+2020,global,Vehicles,all,rhodium,0.6
+2020,global,Vehicles,all,rubber,0
+2020,global,Vehicles,all,samarium,0.01
+2020,global,Vehicles,all,silicon metal,0.63
+2020,global,Vehicles,all,silver,0.3
+2020,global,Vehicles,all,steel,0.7875
+2020,global,Vehicles,all,tantalum,0.01
+2020,global,Vehicles,all,tellurium,0.01
+2020,global,Vehicles,all,terbium,0.01
+2020,global,Vehicles,all,wood,0.2533
+2020,global,Vehicles,all,ytterbium,0.01
+2020,global,Vehicles,all,yttrium,0.01
+2060,global,Buildings,all,aluminium,0.95
+2060,global,Buildings,all,concrete,0.37
+2060,global,Buildings,all,copper,0.92
+2060,global,Buildings,all,glass,0.95
+2060,global,Buildings,all,plastics,0
+2060,global,Buildings,all,steel,0.93
+2060,global,Buildings,all,wood,0.3
+2060,global,Electricity,grid,aluminium,0.95
+2060,global,Electricity,grid,concrete,0.37
+2060,global,Electricity,grid,copper,0.91
+2060,global,Electricity,grid,glass,0.95
+2060,global,Electricity,grid,plastics,0
+2060,global,Electricity,grid,steel,0.93
+2060,global,Electricity,generation,aluminium,0.95
+2060,global,Electricity,generation,cadmium,0.23
+2060,global,Electricity,generation,cerium,0.01
+2060,global,Electricity,generation,chromium,0.93
+2060,global,Electricity,generation,cobalt,0.68
+2060,global,Electricity,generation,concrete,0.37
+2060,global,Electricity,generation,copper,0.91
+2060,global,Electricity,generation,dysprosium,0.3
+2060,global,Electricity,generation,gadolinium,0.01
+2060,global,Electricity,generation,gallium,0.05
+2060,global,Electricity,generation,germanium,0.76
+2060,global,Electricity,generation,glass,0.95
+2060,global,Electricity,generation,indium,0.01
+2060,global,Electricity,generation,lanthanum,0.01
+2060,global,Electricity,generation,lead,0.95
+2060,global,Electricity,generation,lithium,0.4
+2060,global,Electricity,generation,magnesium,0.39
+2060,global,Electricity,generation,manganese,0.53
+2060,global,Electricity,generation,molybdenum,0
+2060,global,Electricity,generation,neodymium,0.6
+2060,global,Electricity,generation,nickel,0.68
+2060,global,Electricity,generation,niobium,0.56
+2060,global,Electricity,generation,palladium,0.6
+2060,global,Electricity,generation,plastics,0
+2060,global,Electricity,generation,platinum,0.81
+2060,global,Electricity,generation,praseodymium,0.6
+2060,global,Electricity,generation,selenium,0.05
+2060,global,Electricity,generation,silicon solar grade,0
+2060,global,Electricity,generation,silver,0.97
+2060,global,Electricity,generation,steel,0.93
+2060,global,Electricity,generation,tantalum,0.35
+2060,global,Electricity,generation,tellurium,0.01
+2060,global,Electricity,generation,terbium,0.6
+2060,global,Electricity,generation,titanium,0.91
+2060,global,Electricity,generation,tungsten,0.66
+2060,global,Electricity,generation,vanadium,0.05
+2060,global,Electricity,generation,yttrium,0.01
+2060,global,Electricity,generation,zinc,0.6
+2060,global,Electricity,generation,zirconium,0.01
+2060,global,Electricity,storage,aluminium,0.95
+2060,global,Electricity,storage,cobalt,0.95
+2060,global,Electricity,storage,concrete,0.37
+2060,global,Electricity,storage,copper,0.91
+2060,global,Electricity,storage,graphite,0.1
+2060,global,Electricity,storage,lithium,0.8
+2060,global,Electricity,storage,manganese,0.53
+2060,global,Electricity,storage,nickel,0.95
+2060,global,Electricity,storage,plastics,0
+2060,global,Electricity,storage,steel,0.93
+2060,global,Electricity,storage,vanadium,0.05
+2060,global,EV Batteries,all,aluminium,0.95
+2060,global,EV Batteries,all,cobalt,0.95
+2060,global,EV Batteries,all,copper,0.91
+2060,global,EV Batteries,all,graphite,0.1
+2060,global,EV Batteries,all,iridium,0.95
+2060,global,EV Batteries,all,lithium,0.8
+2060,global,EV Batteries,all,manganese,0.53
+2060,global,EV Batteries,all,nickel,0.95
+2060,global,EV Batteries,all,plastics,0
+2060,global,EV Batteries,all,steel,0.93
+2060,global,EV Batteries,all,vanadium,0.05
+2060,global,Fossil Fuel Infrastructure,all,aluminium,0.95
+2060,global,Fossil Fuel Infrastructure,all,concrete,0.37
+2060,global,Fossil Fuel Infrastructure,all,copper,0.91
+2060,global,Fossil Fuel Infrastructure,all,steel,0.84
+2060,global,Hydrogen Production,all,aluminium,0.95
+2060,global,Hydrogen Production,all,cerium,0.01
+2060,global,Hydrogen Production,all,cobalt,0.68
+2060,global,Hydrogen Production,all,concrete,0.37
+2060,global,Hydrogen Production,all,copper,0.91
+2060,global,Hydrogen Production,all,graphite,0.1
+2060,global,Hydrogen Production,all,lanthanum,0.01
+2060,global,Hydrogen Production,all,manganese,0.53
+2060,global,Hydrogen Production,all,molybdenum,0
+2060,global,Hydrogen Production,all,nickel,0.68
+2060,global,Hydrogen Production,all,platinum,0.81
+2060,global,Hydrogen Production,all,praseodymium,0.6
+2060,global,Hydrogen Production,all,scandium,0.05
+2060,global,Hydrogen Production,all,silver,0.97
+2060,global,Hydrogen Production,all,steel,0.93
+2060,global,Hydrogen Production,all,strontium,0.01
+2060,global,Hydrogen Production,all,titanium,0.91
+2060,global,Hydrogen Production,all,yttrium,0.01
+2060,global,Hydrogen Production,all,zirconium,0.01
+2060,global,Vehicles,all,aluminium,0.95
+2060,global,Vehicles,all,cerium,0.01
+2060,global,Vehicles,all,chromium,0.93
+2060,global,Vehicles,all,cobalt,0.68
+2060,global,Vehicles,all,copper,0.86
+2060,global,Vehicles,all,dysprosium,0.6
+2060,global,Vehicles,all,erbium,0.03
+2060,global,Vehicles,all,europium,0.03
+2060,global,Vehicles,all,gadolinium,0.01
+2060,global,Vehicles,all,gallium,0.05
+2060,global,Vehicles,all,germanium,0.76
+2060,global,Vehicles,all,glass,0.95
+2060,global,Vehicles,all,gold,0
+2060,global,Vehicles,all,indium,0.01
+2060,global,Vehicles,all,lanthanum,0.01
+2060,global,Vehicles,all,lead,0.95
+2060,global,Vehicles,all,lithium,0.4
+2060,global,Vehicles,all,magnesium,0.39
+2060,global,Vehicles,all,manganese,0.53
+2060,global,Vehicles,all,molybdenum,0
+2060,global,Vehicles,all,neodymium,0.6
+2060,global,Vehicles,all,niobium,0.56
+2060,global,Vehicles,all,palladium,0.6
+2060,global,Vehicles,all,plastics,0
+2060,global,Vehicles,all,platinum,0.81
+2060,global,Vehicles,all,praseodymium,0.6
+2060,global,Vehicles,all,rhodium,0.95
+2060,global,Vehicles,all,rubber,0
+2060,global,Vehicles,all,samarium,0.01
+2060,global,Vehicles,all,silicon metal,0.63
+2060,global,Vehicles,all,silver,0.97
+2060,global,Vehicles,all,steel,0.94
+2060,global,Vehicles,all,tantalum,0.4
+2060,global,Vehicles,all,tellurium,0.01
+2060,global,Vehicles,all,terbium,0.6
+2060,global,Vehicles,all,wood,0.2533
+2060,global,Vehicles,all,ytterbium,0.01
+2060,global,Vehicles,all,yttrium,0.01
