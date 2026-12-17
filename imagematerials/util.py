@@ -851,6 +851,26 @@ def interpolate_xr(data_array: xr.DataArray,
 
     return da_interp
 
+def fill_unused_materials(mi: xr.DataArray,
+                          unit: str,
+                          cohort_dim: str = "Cohort") -> xr.DataArray:
+    """Set to 0 the type/material combinations that are NaN for ALL cohorts
+    ("material not used in this technology"). Partial NaNs (missing years) are
+    left untouched and reported.
+    """
+    all_nan = mi.isnull().all(dim=cohort_dim)       # dims: everything except Cohort
+    partial = mi.isnull().any(dim=cohort_dim) & ~all_nan
+
+    if partial.any():
+        bad = partial.to_series()
+        bad = bad[bad].index.tolist()               # list of (Region, Type, material) tuples
+        warnings.warn(
+            f"Material intensities have missing cohorts (not filled): {bad}",
+            RuntimeWarning,
+        )
+
+    return mi.where(~all_nan, prism.Q_(0.0, unit))  # keep mi where NOT all-NaN, else 0
+
 def scenario_change(arr: xr.DataArray, base_year: int, target_year: int, change: dict,
                     implementation_rate: str, data_type: Optional[str]=None,
                     steepness: float=0.5) -> xr.DataArray:
@@ -1202,41 +1222,51 @@ def apply_ce_absolute_targets(arr: xr.DataArray,
                               targets: dict,
                               implementation_rate: str,
                               steepness: float = 0.5,
-                              material_dim: str = "material",
+                              material_dim: Optional[str] = "material",
                               quantify: Optional[Callable[[float], object]] = None,
+                              fixed_selection: Optional[dict] = None,
                               ) -> xr.DataArray:
-    r"""Move material intensities towards absolute target values over time.
+    r"""Move values towards absolute target values over time.
 
-    For every (material, type) pair in ``targets`` the value of each cohort is a blend
-    of the baseline trajectory and the target value::
+    For every selected slice the value of each cohort is a blend of the baseline
+    trajectory and the target value::
 
         result(y) = (1 - progress(y)) * baseline(y) + progress(y) * target
 
-    so the result equals the baseline up to base_year and equals the target value
-    exactly from target_year onward (held flat afterwards). Because it is a blend and
-    not a percentage change, it also works when the baseline is 0 (e.g. a material that
-    is not present in the baseline data for that type).
+    so the result equals the baseline up to base_year and equals the target exactly
+    from target_year onward (held flat afterwards). Because it is a blend and not a
+    percentage change, it also works when the baseline is 0.
+
+    Two target layouts are supported:
+
+    * ``material_dim`` given (default 'material'): ``targets = {material: {type: value}}``
+      (e.g. material intensities in kg/MW).
+    * ``material_dim=None``: ``targets = {type: value}`` (e.g. lifetimes in years).
+      Use ``fixed_selection`` to pin any remaining dimension, e.g.
+      ``{"DistributionParams": "mean"}`` for lifetime arrays.
 
     Parameters
     ----------
     arr : xr.DataArray
-        Material intensities with a time dimension ('time' or 'Cohort'), a type
-        dimension ('Type' or 'SuperType') and a material dimension.
+        Array with a time dimension ('time' or 'Cohort') and a type dimension
+        ('Type' or 'SuperType'), plus a material dimension if ``material_dim`` is set.
     base_year, target_year : int
         Start of the transition and year in which the target is fully reached.
     targets : dict
-        {material: {type: target_value}}, target in the same unit as ``arr``
-        (kg/vehicle). Types must be full names as in the Type coordinate
-        (e.g. "Cars - BEV"); there is deliberately no parent-to-subtype expansion.
+        See above. Types must be full names as in the type coordinate; there is
+        deliberately no parent-to-subtype expansion.
     implementation_rate : str
         One of {'immediate', 'linear', 's-curve'}.
     steepness : float, default 0.5
         Steepness of the logistic function for 's-curve'.
-    material_dim : str, default 'material'
-        Name of the material dimension.
+    material_dim : str or None, default 'material'
+        Name of the material dimension, or None if the array has none.
     quantify : callable, optional
         Converts a plain float target into the same kind of object as the values in
-        ``arr`` (e.g. ``lambda v: prism.Q_(v, "kg/count")``). Leave None for plain arrays.
+        ``arr`` (e.g. ``lambda v: prism.Q_(v, "kg/MW")``). Leave None for plain arrays.
+    fixed_selection : dict, optional
+        {dim: coordinate value} selected in addition to type (and material), e.g.
+        ``{"DistributionParams": "mean"}``.
 
     Returns
     -------
@@ -1246,9 +1276,9 @@ def apply_ce_absolute_targets(arr: xr.DataArray,
     Raises
     ------
     ValueError
-        If dimensions are missing, years are inconsistent, the implementation rate is
-        unknown, or any material/type in ``targets`` is not found (all misses are
-        reported together).
+        If dimensions are missing, years are inconsistent, the implementation rate is unknown, or 
+        any material/type/selection in ``targets`` is not found.
+
     """
     if "Cohort" in arr.dims:
         time_dim = "Cohort"
@@ -1264,23 +1294,64 @@ def apply_ce_absolute_targets(arr: xr.DataArray,
     else:
         raise ValueError("Input DataArray must have either 'Type' or 'SuperType' dimension.")
 
-    if material_dim not in arr.dims:
+    if material_dim is not None and material_dim not in arr.dims:
         raise ValueError(f"Input DataArray must have a '{material_dim}' dimension.")
 
     if target_year <= base_year:
         raise ValueError(f"target_year ({target_year}) must be later than base_year ({base_year}).")
 
-    # Validate everything up front so a typo in a long config is reported with all others
-    available_materials = set(arr[material_dim].values.tolist())
-    available_types = set(arr[type_dim].values.tolist())
+    # `fixed_selection` pins dimensions that are NOT type or material, so that every target only 
+    # touches one slice of the array. Example for lifetime arrays:
+    #   fixed_selection = {"DistributionParams": "mean"}
+    # means "only change the 'mean' entry of the lifetime distribution and leave the other 
+    # distribution parameters (e.g. shape/scale) untouched".
+    # For material intensities nothing needs pinning, so it stays an empty dict.
+    fixed_selection = dict(fixed_selection or {})
+
+    # Validation to cathc typos etc.
     problems = []
-    for material, per_type in targets.items():
-        if material not in available_materials:
-            problems.append(f"material '{material}' not found in '{material_dim}'")
-            continue
-        for type_name in per_type:
-            if type_name not in available_types:
-                problems.append(f"type '{type_name}' (material '{material}') not found in '{type_dim}'")
+    # Check the pinned dimensions: the dimension must exist, and the value must be one
+    # of its coordinates (e.g. "DistributionParams" must exist and contain "mean")
+    for dim, value in fixed_selection.items():
+        if dim not in arr.dims:
+            problems.append(f"fixed_selection dimension '{dim}' not found in array")
+        elif value not in arr[dim].values.tolist():
+            problems.append(f"fixed_selection value '{value}' not found in '{dim}'")
+
+    available_types = set(arr[type_dim].values.tolist())
+    available_materials = set(arr[material_dim].values.tolist()) if material_dim is not None else set()
+
+    # Flatten both target layouts into one list of (selection, target) pairs, so the
+    # blending loop further down does not care which layout was used.
+    # A "selection" is a dict {dimension: coordinate value} that picks out ONE slice
+    # of the array, which still runs over time (and any other unpinned dims, e.g. region).
+    entries = []
+    if material_dim is None:
+        # Flat layout: targets = {type: value}
+        #   e.g. {"electrolysis_AEL": 20}
+        #   -> selection {"Type": "electrolysis_AEL"}
+        for type_name, target in targets.items():
+            if isinstance(target, dict):
+                problems.append(f"type '{type_name}': expected a number, got a dict "
+                                f"(nested targets need material_dim to be set)")
+            elif type_name not in available_types:
+                problems.append(f"type '{type_name}' not found in '{type_dim}'")
+            else:
+                entries.append(({type_dim: type_name}, target))
+    else:
+        # Nested layout: targets = {material: {type: value}}
+        #   e.g. {"silver": {"SPV_c-Si": 2.0}}
+        #   -> selection {"material": "silver", "Type": "SPV_c-Si"}
+        for material, per_type in targets.items():
+            if material not in available_materials:
+                problems.append(f"material '{material}' not found in '{material_dim}'")
+                continue
+            for type_name, target in per_type.items():
+                if type_name not in available_types:
+                    problems.append(f"type '{type_name}' (material '{material}') not found in '{type_dim}'")
+                else:
+                    entries.append(({material_dim: material, type_dim: type_name}, target))
+
     if problems:
         raise ValueError("Invalid absolute targets:\n  - " + "\n  - ".join(problems))
 
@@ -1292,12 +1363,20 @@ def apply_ce_absolute_targets(arr: xr.DataArray,
     )
 
     result = arr.copy()
-    for material, per_type in targets.items():
-        for type_name, target in per_type.items():
-            selection = {material_dim: material, type_dim: type_name}
-            baseline = arr.loc[selection]
-            target_value = quantify(target) if quantify is not None else target
-            result.loc[selection] = baseline * (1.0 - progress) + target_value * progress
+    for selection, target in entries:
+        # Combine the per-target selection (type, and material if used) with the pinned
+        # dims. Final selection for the hydrogen lifetime case, for example:
+        #   {"DistributionParams": "mean", "Type": "electrolysis_AEL"}
+        # i.e. "the mean lifetime of AEL electrolysers, for all cohorts".
+        selection = {**fixed_selection, **selection}
+
+        # Baseline trajectory of just that slice (still has the time dimension)
+        baseline = arr.loc[selection]
+        target_value = quantify(target) if quantify is not None else target
+
+        # Overwrite only that slice in the copy; everything outside the selection
+        # (other types, other distribution parameters, ...) keeps its original values.
+        result.loc[selection] = baseline * (1.0 - progress) + target_value * progress
 
     return result
 
