@@ -8,10 +8,16 @@ from importlib.resources import files
 
 import prism
 from imagematerials.read_mym import read_mym_df
-from imagematerials.util import convert_lifetime
+from imagematerials.util import (
+    convert_lifetime,
+    flag_enabled,
+    interpolate_xr,
+    read_circular_economy_data,
+    read_resource_efficiency_flags,
+    fill_unused_materials,
+)
 from imagematerials.concepts import create_electricity_graph, create_region_graph
 from imagematerials.electricity.utils import (
-    interpolate_xr, 
     add_historic_stock,
 )
 from imagematerials.electricity.preprocessing.circular_economy_measures import (
@@ -23,6 +29,7 @@ from imagematerials.constants import IMAGE_REGIONS
 from imagematerials.electricity.constants import (
     STANDARD_SCEN_EXTERNAL_DATA,
     YEAR_FIRST_GRID,
+    EPG_TECHNOLOGIES_WITH_FREE12,
     EPG_TECHNOLOGIES,
     EPG_SUB_TECHNOLOGIES,
     STD_LIFETIMES_ELECTR,
@@ -30,8 +37,8 @@ from imagematerials.electricity.constants import (
 
 def get_preprocessing_data_gen(path_base: str,
                                climate_policy_config: dict,
-                               circular_economy_config: dict,
-                               resource_efficiency_flags: dict = None
+                               circular_economy_data_file: dict,
+                               resource_efficiency_flags_file: dict = None
                                ):
     """Prepare preprocessing input data for the electricity generation sub-module including gen. sub-technologies.
 
@@ -44,11 +51,12 @@ def get_preprocessing_data_gen(path_base: str,
     ----------
     path_base : str
         Base directory containing external electricity grid data.
-    climate_policy_config : dict
-        Configuration dictionary providing paths to IMAGE/TIMER input files.
-    circular_economy_config : dict or None
-        Configuration for circular economy measures. If provided, material
-        intensities and lifetimes are adjusted accordingly.
+    circular_economy_data_file : str or Path, optional
+        Configuration file with the circular economy targets (read by ``read_circular_economy_data``).
+        Only needed if one of the flags above is enabled.
+    resource_efficiency_flags_file : str or Path, optional
+        File that defines which resource-efficiency flags are enabled
+        (read by ``read_resource_efficiency_flags``).
 
     Returns
     -------
@@ -90,6 +98,9 @@ def get_preprocessing_data_gen(path_base: str,
     if not path_external_data_scenario.exists():
         path_external_data_scenario = Path(path_base, "electricity", STANDARD_SCEN_EXTERNAL_DATA)
 
+    circular_economy_config = read_circular_economy_data(circular_economy_data_file)
+    resource_efficiency_flags = read_resource_efficiency_flags(resource_efficiency_flags_file)
+
     year_start = YEAR_FIRST_GRID
     year_end = 2100
 
@@ -125,11 +136,11 @@ def get_preprocessing_data_gen(path_base: str,
 
     # Gcap ------
     gcap_data = gcap_data.loc[~gcap_data['DIM_1'].isin([27,28])]  # exclude region 27 & 28 (empty & global total), mind that the columns represent generation technologies
-    gcap_data = gcap_data.loc[gcap_data['time'].isin(range(year_start, year_end + 1)), ['time', 'DIM_1', *range(1, len(EPG_TECHNOLOGIES) + 1)]]  # only keep relevant years and technology columns
+    gcap_data = gcap_data.loc[gcap_data['time'].isin(range(year_start, year_end + 1)), ['time', 'DIM_1', *range(1, len(EPG_TECHNOLOGIES_WITH_FREE12) + 1)]]  # only keep relevant years and technology columns
     # Extract coordinate labels
     years = sorted(gcap_data['time'].unique())
     regions = sorted(gcap_data['DIM_1'].unique())
-    techs = list(range(1, len(EPG_TECHNOLOGIES)+1))
+    techs = list(range(1, len(EPG_TECHNOLOGIES_WITH_FREE12)+1))
     # Convert to 3D array: (Year, Region, Tech)
     data_array = gcap_data[techs].to_numpy().reshape(len(years), len(regions), len(techs))
     # Build xarray DataArray
@@ -145,7 +156,8 @@ def get_preprocessing_data_gen(path_base: str,
     )
     gcap_da = prism.Q_(gcap_da, "MW")
     gcap_da = knowledge_graph_region.rebroadcast_xarray(gcap_da, output_coords=IMAGE_REGIONS, dim="Region")
-    gcap_da = knowledge_graph_electr.rebroadcast_xarray(gcap_da, output_coords=EPG_TECHNOLOGIES, dim="SuperType")
+    gcap_da = knowledge_graph_electr.rebroadcast_xarray(gcap_da, output_coords=EPG_TECHNOLOGIES_WITH_FREE12, dim="SuperType")
+    gcap_da = gcap_da.drop_sel(SuperType=["FREE12"]) # drop empty/placeholder 
 
     # material intensities (kg/MW) -----------------------------------------------------------------
     # create new column with sub-technology name if available, otherwise technology name
@@ -158,7 +170,8 @@ def get_preprocessing_data_gen(path_base: str,
         .to_xarray()
         .rename({"Time": "Cohort"})
     )
-    material_intensities_da = prism.Q_(material_intensities_da, "kg/MW")
+    unit_mi = "kg/MW"
+    material_intensities_da = prism.Q_(material_intensities_da, unit_mi)
     material_intensities_da.name = "GenerationMaterialIntensities"
     material_intensities_da = knowledge_graph_electr.rebroadcast_xarray(material_intensities_da, output_coords=EPG_SUB_TECHNOLOGIES, dim="Type")
 
@@ -196,6 +209,7 @@ def get_preprocessing_data_gen(path_base: str,
     lifetimes_da_interp = interpolate_xr(lifetimes_da, year_start, year_end)
     lifetimes_da_interp.loc[dict(DistributionParams="stdev")] = lifetimes_da_interp.loc[dict(DistributionParams="mean")] * STD_LIFETIMES_ELECTR
     material_intensities_da_interp = interpolate_xr(material_intensities_da, year_start, year_end)
+    material_intensities_da_interp = fill_unused_materials(material_intensities_da_interp, unit_mi)
     market_shares_da_interp = interpolate_xr(market_shares_da, year_start, year_end)
 
     # TIMER data only start in 1971, so we add a historic tail back to YEAR_FIRST_GRID=1921 #TODO to be adjusted

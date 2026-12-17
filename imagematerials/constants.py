@@ -29,9 +29,9 @@ ALL_MATERIALS = [
     "gold", "indium", "iridium", "iron", "lanthanum", "lead", "lithium",
     "magnesium", "manganese", "molybdenum", "neodymium", "nickel", "niobium",
     "palladium", "plastics", "platinum", "praseodymium", "rhodium", "rubber",
-    "samarium", "scandium", "selenium", "silicon metal", "silicon solar grade", "silver", "steel", "strontium", "tantalum", "tellurium",
-    "terbium", "titanium", "tungsten", "vanadium", "wood", "ytterbium", "yttrium",
-    "zinc", "zirconium",
+    "samarium", "scandium", "selenium", "silicon metal", "silicon solar grade", "silver", "steel", 
+    "strontium", "tantalum", "tellurium", "terbium", "titanium", "tungsten", "vanadium", "wood", 
+    "ytterbium", "yttrium", "zinc", "zirconium",
 ]
 
 # Regions

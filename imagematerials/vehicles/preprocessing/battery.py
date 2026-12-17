@@ -11,9 +11,15 @@ import prism
 from imagematerials.electricity.utils import (
     logistic, 
     quadratic,
-    interpolate_xr,
 )
 from imagematerials.concepts import create_electricity_graph, create_region_graph, create_vehicle_graph
+from imagematerials.util import (
+    convert_lifetime,
+    flag_enabled,
+    interpolate_xr,
+    read_circular_economy_data,
+    read_resource_efficiency_flags,
+)
 from imagematerials.constants import IMAGE_REGIONS
 from imagematerials.electricity.constants import (
     STANDARD_SCEN_EXTERNAL_DATA,
@@ -28,7 +34,8 @@ from imagematerials.vehicles.constants import (
 def get_preprocessing_data_evbattery(
         path_base: str,
         climate_policy_config: dict,
-        circular_economy_config: dict
+        circular_economy_data_file:  str | Path,
+        resource_efficiency_flags_file:  str | Path = None
     ):
     """Load, process, and transform input data required for the electric vehicle (EV) battery module.
 
@@ -75,6 +82,9 @@ def get_preprocessing_data_evbattery(
     units_file = files("imagematerials") / "units.txt"
     prism.unit_registry.load_definitions(units_file)
 
+    circular_economy_config = read_circular_economy_data(circular_economy_data_file)
+    resource_efficiency_flags = read_resource_efficiency_flags(resource_efficiency_flags_file)
+
     year_start = YEAR_FIRST_GRID
     year_end = 2100
 
@@ -88,8 +98,13 @@ def get_preprocessing_data_evbattery(
                                         usecols=["Time", "technology", "material", "value"])
 
     # market shares in % of total storage capacity (excluding pumped hydropower storage; values: 0-1)
-    market_shares = pd.read_csv(path_external_data_standard_vhc / 'ev_battery_market_shares_long.csv', 
-                                usecols=["Time", "technology", "value"])
+    market_shares_file = Path(path_external_data_standard_vhc, "ev_battery_market_shares_long.csv")
+    if resource_efficiency_flags_file is not None and flag_enabled(resource_efficiency_flags, "ev_battery", "FlagEVBatteryMarketSharesLowCriticalMineralsScenario"):
+        market_shares_file = Path(resource_efficiency_flags_file) / "ev_battery_market_shares_RE.csv"   # next to the flags toml #.parent
+        print(f"implemented FlagEVBatteryMarketSharesLowCriticalMineralsScenario: recycling rates read from {market_shares_file}")
+    market_shares = pd.read_csv(market_shares_file, usecols=["Time", "technology", "value"])
+    # market_shares = pd.read_csv(path_external_data_standard_vhc / 'ev_battery_market_shares_long.csv', 
+    #                             usecols=["Time", "technology", "value"])
 
     # battery capacity per vehicle type (kWh/vehicle)
     battery_capacity = pd.read_csv(path_external_data_standard_vhc / "ev_battery_capacity_per_vehicle_long.csv",

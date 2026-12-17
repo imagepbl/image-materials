@@ -1,0 +1,753 @@
+Cohort,unit,Type,value
+2005,kg,Cars - ICE,1409
+2006,kg,Cars - ICE,1409
+2007,kg,Cars - ICE,1409
+2008,kg,Cars - ICE,1409
+2009,kg,Cars - ICE,1409
+2010,kg,Cars - ICE,1409
+2011,kg,Cars - ICE,1409
+2012,kg,Cars - ICE,1409
+2013,kg,Cars - ICE,1409
+2014,kg,Cars - ICE,1409
+2015,kg,Cars - ICE,1409
+2016,kg,Cars - ICE,1409
+2017,kg,Cars - ICE,1409
+2018,kg,Cars - ICE,1409
+2019,kg,Cars - ICE,1409
+2020,kg,Cars - ICE,1409
+2005,kg,Cars - HEV,1460
+2006,kg,Cars - HEV,1460
+2007,kg,Cars - HEV,1460
+2008,kg,Cars - HEV,1460
+2009,kg,Cars - HEV,1460
+2010,kg,Cars - HEV,1460
+2011,kg,Cars - HEV,1460
+2012,kg,Cars - HEV,1460
+2013,kg,Cars - HEV,1460
+2014,kg,Cars - HEV,1460
+2015,kg,Cars - HEV,1460
+2016,kg,Cars - HEV,1460
+2017,kg,Cars - HEV,1460
+2018,kg,Cars - HEV,1460
+2019,kg,Cars - HEV,1460
+2020,kg,Cars - HEV,1460
+2005,kg,Cars - PHEV,1709
+2006,kg,Cars - PHEV,1709
+2007,kg,Cars - PHEV,1709
+2008,kg,Cars - PHEV,1709
+2009,kg,Cars - PHEV,1709
+2010,kg,Cars - PHEV,1709
+2011,kg,Cars - PHEV,1709
+2012,kg,Cars - PHEV,1709
+2013,kg,Cars - PHEV,1709
+2014,kg,Cars - PHEV,1709
+2015,kg,Cars - PHEV,1709
+2016,kg,Cars - PHEV,1709
+2017,kg,Cars - PHEV,1709
+2018,kg,Cars - PHEV,1709
+2019,kg,Cars - PHEV,1709
+2020,kg,Cars - PHEV,1709
+2005,kg,Cars - BEV,1760
+2006,kg,Cars - BEV,1760
+2007,kg,Cars - BEV,1760
+2008,kg,Cars - BEV,1760
+2009,kg,Cars - BEV,1760
+2010,kg,Cars - BEV,1760
+2011,kg,Cars - BEV,1760
+2012,kg,Cars - BEV,1760
+2013,kg,Cars - BEV,1760
+2014,kg,Cars - BEV,1760
+2015,kg,Cars - BEV,1760
+2016,kg,Cars - BEV,1760
+2017,kg,Cars - BEV,1760
+2018,kg,Cars - BEV,1760
+2019,kg,Cars - BEV,1760
+2020,kg,Cars - BEV,1760
+2005,kg,Cars - FCV,1162
+2006,kg,Cars - FCV,1162
+2007,kg,Cars - FCV,1162
+2008,kg,Cars - FCV,1162
+2009,kg,Cars - FCV,1162
+2010,kg,Cars - FCV,1162
+2011,kg,Cars - FCV,1162
+2012,kg,Cars - FCV,1162
+2013,kg,Cars - FCV,1162
+2014,kg,Cars - FCV,1162
+2015,kg,Cars - FCV,1162
+2016,kg,Cars - FCV,1162
+2017,kg,Cars - FCV,1162
+2018,kg,Cars - FCV,1162
+2019,kg,Cars - FCV,1162
+2020,kg,Cars - FCV,1162
+2005,kg,Cars - Trolley,0
+2006,kg,Cars - Trolley,0
+2007,kg,Cars - Trolley,0
+2008,kg,Cars - Trolley,0
+2009,kg,Cars - Trolley,0
+2010,kg,Cars - Trolley,0
+2011,kg,Cars - Trolley,0
+2012,kg,Cars - Trolley,0
+2013,kg,Cars - Trolley,0
+2014,kg,Cars - Trolley,0
+2015,kg,Cars - Trolley,0
+2016,kg,Cars - Trolley,0
+2017,kg,Cars - Trolley,0
+2018,kg,Cars - Trolley,0
+2019,kg,Cars - Trolley,0
+2020,kg,Cars - Trolley,0
+2005,kg,Light Commercial Vehicles - ICE,1728
+2006,kg,Light Commercial Vehicles - ICE,1728
+2007,kg,Light Commercial Vehicles - ICE,1728
+2008,kg,Light Commercial Vehicles - ICE,1728
+2009,kg,Light Commercial Vehicles - ICE,1728
+2010,kg,Light Commercial Vehicles - ICE,1728
+2011,kg,Light Commercial Vehicles - ICE,1728
+2012,kg,Light Commercial Vehicles - ICE,1728
+2013,kg,Light Commercial Vehicles - ICE,1728
+2014,kg,Light Commercial Vehicles - ICE,1728
+2015,kg,Light Commercial Vehicles - ICE,1728
+2016,kg,Light Commercial Vehicles - ICE,1728
+2017,kg,Light Commercial Vehicles - ICE,1728
+2018,kg,Light Commercial Vehicles - ICE,1728
+2019,kg,Light Commercial Vehicles - ICE,1728
+2020,kg,Light Commercial Vehicles - ICE,1728
+2005,kg,Light Commercial Vehicles - HEV,1728
+2006,kg,Light Commercial Vehicles - HEV,1728
+2007,kg,Light Commercial Vehicles - HEV,1728
+2008,kg,Light Commercial Vehicles - HEV,1728
+2009,kg,Light Commercial Vehicles - HEV,1728
+2010,kg,Light Commercial Vehicles - HEV,1728
+2011,kg,Light Commercial Vehicles - HEV,1728
+2012,kg,Light Commercial Vehicles - HEV,1728
+2013,kg,Light Commercial Vehicles - HEV,1728
+2014,kg,Light Commercial Vehicles - HEV,1728
+2015,kg,Light Commercial Vehicles - HEV,1728
+2016,kg,Light Commercial Vehicles - HEV,1728
+2017,kg,Light Commercial Vehicles - HEV,1728
+2018,kg,Light Commercial Vehicles - HEV,1728
+2019,kg,Light Commercial Vehicles - HEV,1728
+2020,kg,Light Commercial Vehicles - HEV,1728
+2005,kg,Light Commercial Vehicles - PHEV,1728
+2006,kg,Light Commercial Vehicles - PHEV,1728
+2007,kg,Light Commercial Vehicles - PHEV,1728
+2008,kg,Light Commercial Vehicles - PHEV,1728
+2009,kg,Light Commercial Vehicles - PHEV,1728
+2010,kg,Light Commercial Vehicles - PHEV,1728
+2011,kg,Light Commercial Vehicles - PHEV,1728
+2012,kg,Light Commercial Vehicles - PHEV,1728
+2013,kg,Light Commercial Vehicles - PHEV,1728
+2014,kg,Light Commercial Vehicles - PHEV,1728
+2015,kg,Light Commercial Vehicles - PHEV,1728
+2016,kg,Light Commercial Vehicles - PHEV,1728
+2017,kg,Light Commercial Vehicles - PHEV,1728
+2018,kg,Light Commercial Vehicles - PHEV,1728
+2019,kg,Light Commercial Vehicles - PHEV,1728
+2020,kg,Light Commercial Vehicles - PHEV,1728
+2005,kg,Light Commercial Vehicles - BEV,1728
+2006,kg,Light Commercial Vehicles - BEV,1728
+2007,kg,Light Commercial Vehicles - BEV,1728
+2008,kg,Light Commercial Vehicles - BEV,1728
+2009,kg,Light Commercial Vehicles - BEV,1728
+2010,kg,Light Commercial Vehicles - BEV,1728
+2011,kg,Light Commercial Vehicles - BEV,1728
+2012,kg,Light Commercial Vehicles - BEV,1728
+2013,kg,Light Commercial Vehicles - BEV,1728
+2014,kg,Light Commercial Vehicles - BEV,1728
+2015,kg,Light Commercial Vehicles - BEV,1728
+2016,kg,Light Commercial Vehicles - BEV,1728
+2017,kg,Light Commercial Vehicles - BEV,1728
+2018,kg,Light Commercial Vehicles - BEV,1728
+2019,kg,Light Commercial Vehicles - BEV,1728
+2020,kg,Light Commercial Vehicles - BEV,1728
+2005,kg,Light Commercial Vehicles - FCV,1728
+2006,kg,Light Commercial Vehicles - FCV,1728
+2007,kg,Light Commercial Vehicles - FCV,1728
+2008,kg,Light Commercial Vehicles - FCV,1728
+2009,kg,Light Commercial Vehicles - FCV,1728
+2010,kg,Light Commercial Vehicles - FCV,1728
+2011,kg,Light Commercial Vehicles - FCV,1728
+2012,kg,Light Commercial Vehicles - FCV,1728
+2013,kg,Light Commercial Vehicles - FCV,1728
+2014,kg,Light Commercial Vehicles - FCV,1728
+2015,kg,Light Commercial Vehicles - FCV,1728
+2016,kg,Light Commercial Vehicles - FCV,1728
+2017,kg,Light Commercial Vehicles - FCV,1728
+2018,kg,Light Commercial Vehicles - FCV,1728
+2019,kg,Light Commercial Vehicles - FCV,1728
+2020,kg,Light Commercial Vehicles - FCV,1728
+2005,kg,Light Commercial Vehicles - Trolley,0
+2006,kg,Light Commercial Vehicles - Trolley,0
+2007,kg,Light Commercial Vehicles - Trolley,0
+2008,kg,Light Commercial Vehicles - Trolley,0
+2009,kg,Light Commercial Vehicles - Trolley,0
+2010,kg,Light Commercial Vehicles - Trolley,0
+2011,kg,Light Commercial Vehicles - Trolley,0
+2012,kg,Light Commercial Vehicles - Trolley,0
+2013,kg,Light Commercial Vehicles - Trolley,0
+2014,kg,Light Commercial Vehicles - Trolley,0
+2015,kg,Light Commercial Vehicles - Trolley,0
+2016,kg,Light Commercial Vehicles - Trolley,0
+2017,kg,Light Commercial Vehicles - Trolley,0
+2018,kg,Light Commercial Vehicles - Trolley,0
+2019,kg,Light Commercial Vehicles - Trolley,0
+2020,kg,Light Commercial Vehicles - Trolley,0
+2005,kg,Medium Freight Trucks - ICE,8229
+2006,kg,Medium Freight Trucks - ICE,8229
+2007,kg,Medium Freight Trucks - ICE,8229
+2008,kg,Medium Freight Trucks - ICE,8229
+2009,kg,Medium Freight Trucks - ICE,8229
+2010,kg,Medium Freight Trucks - ICE,8229
+2011,kg,Medium Freight Trucks - ICE,8229
+2012,kg,Medium Freight Trucks - ICE,8229
+2013,kg,Medium Freight Trucks - ICE,8229
+2014,kg,Medium Freight Trucks - ICE,8229
+2015,kg,Medium Freight Trucks - ICE,8229
+2016,kg,Medium Freight Trucks - ICE,8229
+2017,kg,Medium Freight Trucks - ICE,8229
+2018,kg,Medium Freight Trucks - ICE,8229
+2019,kg,Medium Freight Trucks - ICE,8229
+2020,kg,Medium Freight Trucks - ICE,8229
+2005,kg,Medium Freight Trucks - HEV,8229
+2006,kg,Medium Freight Trucks - HEV,8229
+2007,kg,Medium Freight Trucks - HEV,8229
+2008,kg,Medium Freight Trucks - HEV,8229
+2009,kg,Medium Freight Trucks - HEV,8229
+2010,kg,Medium Freight Trucks - HEV,8229
+2011,kg,Medium Freight Trucks - HEV,8229
+2012,kg,Medium Freight Trucks - HEV,8229
+2013,kg,Medium Freight Trucks - HEV,8229
+2014,kg,Medium Freight Trucks - HEV,8229
+2015,kg,Medium Freight Trucks - HEV,8229
+2016,kg,Medium Freight Trucks - HEV,8229
+2017,kg,Medium Freight Trucks - HEV,8229
+2018,kg,Medium Freight Trucks - HEV,8229
+2019,kg,Medium Freight Trucks - HEV,8229
+2020,kg,Medium Freight Trucks - HEV,8229
+2005,kg,Medium Freight Trucks - PHEV,8229
+2006,kg,Medium Freight Trucks - PHEV,8229
+2007,kg,Medium Freight Trucks - PHEV,8229
+2008,kg,Medium Freight Trucks - PHEV,8229
+2009,kg,Medium Freight Trucks - PHEV,8229
+2010,kg,Medium Freight Trucks - PHEV,8229
+2011,kg,Medium Freight Trucks - PHEV,8229
+2012,kg,Medium Freight Trucks - PHEV,8229
+2013,kg,Medium Freight Trucks - PHEV,8229
+2014,kg,Medium Freight Trucks - PHEV,8229
+2015,kg,Medium Freight Trucks - PHEV,8229
+2016,kg,Medium Freight Trucks - PHEV,8229
+2017,kg,Medium Freight Trucks - PHEV,8229
+2018,kg,Medium Freight Trucks - PHEV,8229
+2019,kg,Medium Freight Trucks - PHEV,8229
+2020,kg,Medium Freight Trucks - PHEV,8229
+2005,kg,Medium Freight Trucks - BEV,8229
+2006,kg,Medium Freight Trucks - BEV,8229
+2007,kg,Medium Freight Trucks - BEV,8229
+2008,kg,Medium Freight Trucks - BEV,8229
+2009,kg,Medium Freight Trucks - BEV,8229
+2010,kg,Medium Freight Trucks - BEV,8229
+2011,kg,Medium Freight Trucks - BEV,8229
+2012,kg,Medium Freight Trucks - BEV,8229
+2013,kg,Medium Freight Trucks - BEV,8229
+2014,kg,Medium Freight Trucks - BEV,8229
+2015,kg,Medium Freight Trucks - BEV,8229
+2016,kg,Medium Freight Trucks - BEV,8229
+2017,kg,Medium Freight Trucks - BEV,8229
+2018,kg,Medium Freight Trucks - BEV,8229
+2019,kg,Medium Freight Trucks - BEV,8229
+2020,kg,Medium Freight Trucks - BEV,8229
+2005,kg,Medium Freight Trucks - FCV,8229
+2006,kg,Medium Freight Trucks - FCV,8229
+2007,kg,Medium Freight Trucks - FCV,8229
+2008,kg,Medium Freight Trucks - FCV,8229
+2009,kg,Medium Freight Trucks - FCV,8229
+2010,kg,Medium Freight Trucks - FCV,8229
+2011,kg,Medium Freight Trucks - FCV,8229
+2012,kg,Medium Freight Trucks - FCV,8229
+2013,kg,Medium Freight Trucks - FCV,8229
+2014,kg,Medium Freight Trucks - FCV,8229
+2015,kg,Medium Freight Trucks - FCV,8229
+2016,kg,Medium Freight Trucks - FCV,8229
+2017,kg,Medium Freight Trucks - FCV,8229
+2018,kg,Medium Freight Trucks - FCV,8229
+2019,kg,Medium Freight Trucks - FCV,8229
+2020,kg,Medium Freight Trucks - FCV,8229
+2005,kg,Medium Freight Trucks - Trolley,0
+2006,kg,Medium Freight Trucks - Trolley,0
+2007,kg,Medium Freight Trucks - Trolley,0
+2008,kg,Medium Freight Trucks - Trolley,0
+2009,kg,Medium Freight Trucks - Trolley,0
+2010,kg,Medium Freight Trucks - Trolley,0
+2011,kg,Medium Freight Trucks - Trolley,0
+2012,kg,Medium Freight Trucks - Trolley,0
+2013,kg,Medium Freight Trucks - Trolley,0
+2014,kg,Medium Freight Trucks - Trolley,0
+2015,kg,Medium Freight Trucks - Trolley,0
+2016,kg,Medium Freight Trucks - Trolley,0
+2017,kg,Medium Freight Trucks - Trolley,0
+2018,kg,Medium Freight Trucks - Trolley,0
+2019,kg,Medium Freight Trucks - Trolley,0
+2020,kg,Medium Freight Trucks - Trolley,0
+2005,kg,Heavy Freight Trucks - ICE,15947
+2006,kg,Heavy Freight Trucks - ICE,15947
+2007,kg,Heavy Freight Trucks - ICE,15947
+2008,kg,Heavy Freight Trucks - ICE,15947
+2009,kg,Heavy Freight Trucks - ICE,15947
+2010,kg,Heavy Freight Trucks - ICE,15947
+2011,kg,Heavy Freight Trucks - ICE,15947
+2012,kg,Heavy Freight Trucks - ICE,15947
+2013,kg,Heavy Freight Trucks - ICE,15947
+2014,kg,Heavy Freight Trucks - ICE,15947
+2015,kg,Heavy Freight Trucks - ICE,15947
+2016,kg,Heavy Freight Trucks - ICE,15947
+2017,kg,Heavy Freight Trucks - ICE,15947
+2018,kg,Heavy Freight Trucks - ICE,15947
+2019,kg,Heavy Freight Trucks - ICE,15947
+2020,kg,Heavy Freight Trucks - ICE,15947
+2005,kg,Heavy Freight Trucks - HEV,15947
+2006,kg,Heavy Freight Trucks - HEV,15947
+2007,kg,Heavy Freight Trucks - HEV,15947
+2008,kg,Heavy Freight Trucks - HEV,15947
+2009,kg,Heavy Freight Trucks - HEV,15947
+2010,kg,Heavy Freight Trucks - HEV,15947
+2011,kg,Heavy Freight Trucks - HEV,15947
+2012,kg,Heavy Freight Trucks - HEV,15947
+2013,kg,Heavy Freight Trucks - HEV,15947
+2014,kg,Heavy Freight Trucks - HEV,15947
+2015,kg,Heavy Freight Trucks - HEV,15947
+2016,kg,Heavy Freight Trucks - HEV,15947
+2017,kg,Heavy Freight Trucks - HEV,15947
+2018,kg,Heavy Freight Trucks - HEV,15947
+2019,kg,Heavy Freight Trucks - HEV,15947
+2020,kg,Heavy Freight Trucks - HEV,15947
+2005,kg,Heavy Freight Trucks - PHEV,15947
+2006,kg,Heavy Freight Trucks - PHEV,15947
+2007,kg,Heavy Freight Trucks - PHEV,15947
+2008,kg,Heavy Freight Trucks - PHEV,15947
+2009,kg,Heavy Freight Trucks - PHEV,15947
+2010,kg,Heavy Freight Trucks - PHEV,15947
+2011,kg,Heavy Freight Trucks - PHEV,15947
+2012,kg,Heavy Freight Trucks - PHEV,15947
+2013,kg,Heavy Freight Trucks - PHEV,15947
+2014,kg,Heavy Freight Trucks - PHEV,15947
+2015,kg,Heavy Freight Trucks - PHEV,15947
+2016,kg,Heavy Freight Trucks - PHEV,15947
+2017,kg,Heavy Freight Trucks - PHEV,15947
+2018,kg,Heavy Freight Trucks - PHEV,15947
+2019,kg,Heavy Freight Trucks - PHEV,15947
+2020,kg,Heavy Freight Trucks - PHEV,15947
+2005,kg,Heavy Freight Trucks - BEV,15947
+2006,kg,Heavy Freight Trucks - BEV,15947
+2007,kg,Heavy Freight Trucks - BEV,15947
+2008,kg,Heavy Freight Trucks - BEV,15947
+2009,kg,Heavy Freight Trucks - BEV,15947
+2010,kg,Heavy Freight Trucks - BEV,15947
+2011,kg,Heavy Freight Trucks - BEV,15947
+2012,kg,Heavy Freight Trucks - BEV,15947
+2013,kg,Heavy Freight Trucks - BEV,15947
+2014,kg,Heavy Freight Trucks - BEV,15947
+2015,kg,Heavy Freight Trucks - BEV,15947
+2016,kg,Heavy Freight Trucks - BEV,15947
+2017,kg,Heavy Freight Trucks - BEV,15947
+2018,kg,Heavy Freight Trucks - BEV,15947
+2019,kg,Heavy Freight Trucks - BEV,15947
+2020,kg,Heavy Freight Trucks - BEV,15947
+2005,kg,Heavy Freight Trucks - FCV,15947
+2006,kg,Heavy Freight Trucks - FCV,15947
+2007,kg,Heavy Freight Trucks - FCV,15947
+2008,kg,Heavy Freight Trucks - FCV,15947
+2009,kg,Heavy Freight Trucks - FCV,15947
+2010,kg,Heavy Freight Trucks - FCV,15947
+2011,kg,Heavy Freight Trucks - FCV,15947
+2012,kg,Heavy Freight Trucks - FCV,15947
+2013,kg,Heavy Freight Trucks - FCV,15947
+2014,kg,Heavy Freight Trucks - FCV,15947
+2015,kg,Heavy Freight Trucks - FCV,15947
+2016,kg,Heavy Freight Trucks - FCV,15947
+2017,kg,Heavy Freight Trucks - FCV,15947
+2018,kg,Heavy Freight Trucks - FCV,15947
+2019,kg,Heavy Freight Trucks - FCV,15947
+2020,kg,Heavy Freight Trucks - FCV,15947
+2005,kg,Heavy Freight Trucks - Trolley,0
+2006,kg,Heavy Freight Trucks - Trolley,0
+2007,kg,Heavy Freight Trucks - Trolley,0
+2008,kg,Heavy Freight Trucks - Trolley,0
+2009,kg,Heavy Freight Trucks - Trolley,0
+2010,kg,Heavy Freight Trucks - Trolley,0
+2011,kg,Heavy Freight Trucks - Trolley,0
+2012,kg,Heavy Freight Trucks - Trolley,0
+2013,kg,Heavy Freight Trucks - Trolley,0
+2014,kg,Heavy Freight Trucks - Trolley,0
+2015,kg,Heavy Freight Trucks - Trolley,0
+2016,kg,Heavy Freight Trucks - Trolley,0
+2017,kg,Heavy Freight Trucks - Trolley,0
+2018,kg,Heavy Freight Trucks - Trolley,0
+2019,kg,Heavy Freight Trucks - Trolley,0
+2020,kg,Heavy Freight Trucks - Trolley,0
+2005,kg,Midi Buses - ICE,7324
+2006,kg,Midi Buses - ICE,7324
+2007,kg,Midi Buses - ICE,7324
+2008,kg,Midi Buses - ICE,7324
+2009,kg,Midi Buses - ICE,7324
+2010,kg,Midi Buses - ICE,7324
+2011,kg,Midi Buses - ICE,7324
+2012,kg,Midi Buses - ICE,7324
+2013,kg,Midi Buses - ICE,7324
+2014,kg,Midi Buses - ICE,7324
+2015,kg,Midi Buses - ICE,7324
+2016,kg,Midi Buses - ICE,7324
+2017,kg,Midi Buses - ICE,7324
+2018,kg,Midi Buses - ICE,7324
+2019,kg,Midi Buses - ICE,7324
+2020,kg,Midi Buses - ICE,7324
+2005,kg,Midi Buses - HEV,7324
+2006,kg,Midi Buses - HEV,7324
+2007,kg,Midi Buses - HEV,7324
+2008,kg,Midi Buses - HEV,7324
+2009,kg,Midi Buses - HEV,7324
+2010,kg,Midi Buses - HEV,7324
+2011,kg,Midi Buses - HEV,7324
+2012,kg,Midi Buses - HEV,7324
+2013,kg,Midi Buses - HEV,7324
+2014,kg,Midi Buses - HEV,7324
+2015,kg,Midi Buses - HEV,7324
+2016,kg,Midi Buses - HEV,7324
+2017,kg,Midi Buses - HEV,7324
+2018,kg,Midi Buses - HEV,7324
+2019,kg,Midi Buses - HEV,7324
+2020,kg,Midi Buses - HEV,7324
+2005,kg,Midi Buses - PHEV,7324
+2006,kg,Midi Buses - PHEV,7324
+2007,kg,Midi Buses - PHEV,7324
+2008,kg,Midi Buses - PHEV,7324
+2009,kg,Midi Buses - PHEV,7324
+2010,kg,Midi Buses - PHEV,7324
+2011,kg,Midi Buses - PHEV,7324
+2012,kg,Midi Buses - PHEV,7324
+2013,kg,Midi Buses - PHEV,7324
+2014,kg,Midi Buses - PHEV,7324
+2015,kg,Midi Buses - PHEV,7324
+2016,kg,Midi Buses - PHEV,7324
+2017,kg,Midi Buses - PHEV,7324
+2018,kg,Midi Buses - PHEV,7324
+2019,kg,Midi Buses - PHEV,7324
+2020,kg,Midi Buses - PHEV,7324
+2005,kg,Midi Buses - BEV,7324
+2006,kg,Midi Buses - BEV,7324
+2007,kg,Midi Buses - BEV,7324
+2008,kg,Midi Buses - BEV,7324
+2009,kg,Midi Buses - BEV,7324
+2010,kg,Midi Buses - BEV,7324
+2011,kg,Midi Buses - BEV,7324
+2012,kg,Midi Buses - BEV,7324
+2013,kg,Midi Buses - BEV,7324
+2014,kg,Midi Buses - BEV,7324
+2015,kg,Midi Buses - BEV,7324
+2016,kg,Midi Buses - BEV,7324
+2017,kg,Midi Buses - BEV,7324
+2018,kg,Midi Buses - BEV,7324
+2019,kg,Midi Buses - BEV,7324
+2020,kg,Midi Buses - BEV,7324
+2005,kg,Midi Buses - FCV,7324
+2006,kg,Midi Buses - FCV,7324
+2007,kg,Midi Buses - FCV,7324
+2008,kg,Midi Buses - FCV,7324
+2009,kg,Midi Buses - FCV,7324
+2010,kg,Midi Buses - FCV,7324
+2011,kg,Midi Buses - FCV,7324
+2012,kg,Midi Buses - FCV,7324
+2013,kg,Midi Buses - FCV,7324
+2014,kg,Midi Buses - FCV,7324
+2015,kg,Midi Buses - FCV,7324
+2016,kg,Midi Buses - FCV,7324
+2017,kg,Midi Buses - FCV,7324
+2018,kg,Midi Buses - FCV,7324
+2019,kg,Midi Buses - FCV,7324
+2020,kg,Midi Buses - FCV,7324
+2005,kg,Midi Buses - Trolley,0
+2006,kg,Midi Buses - Trolley,0
+2007,kg,Midi Buses - Trolley,0
+2008,kg,Midi Buses - Trolley,0
+2009,kg,Midi Buses - Trolley,0
+2010,kg,Midi Buses - Trolley,0
+2011,kg,Midi Buses - Trolley,0
+2012,kg,Midi Buses - Trolley,0
+2013,kg,Midi Buses - Trolley,0
+2014,kg,Midi Buses - Trolley,0
+2015,kg,Midi Buses - Trolley,0
+2016,kg,Midi Buses - Trolley,0
+2017,kg,Midi Buses - Trolley,0
+2018,kg,Midi Buses - Trolley,0
+2019,kg,Midi Buses - Trolley,0
+2020,kg,Midi Buses - Trolley,0
+2005,kg,Regular Buses - ICE,14855
+2006,kg,Regular Buses - ICE,14855
+2007,kg,Regular Buses - ICE,14855
+2008,kg,Regular Buses - ICE,14855
+2009,kg,Regular Buses - ICE,14855
+2010,kg,Regular Buses - ICE,14855
+2011,kg,Regular Buses - ICE,14855
+2012,kg,Regular Buses - ICE,14855
+2013,kg,Regular Buses - ICE,14855
+2014,kg,Regular Buses - ICE,14855
+2015,kg,Regular Buses - ICE,14855
+2016,kg,Regular Buses - ICE,14855
+2017,kg,Regular Buses - ICE,14855
+2018,kg,Regular Buses - ICE,14855
+2019,kg,Regular Buses - ICE,14855
+2020,kg,Regular Buses - ICE,14855
+2005,kg,Regular Buses - HEV,14855
+2006,kg,Regular Buses - HEV,14855
+2007,kg,Regular Buses - HEV,14855
+2008,kg,Regular Buses - HEV,14855
+2009,kg,Regular Buses - HEV,14855
+2010,kg,Regular Buses - HEV,14855
+2011,kg,Regular Buses - HEV,14855
+2012,kg,Regular Buses - HEV,14855
+2013,kg,Regular Buses - HEV,14855
+2014,kg,Regular Buses - HEV,14855
+2015,kg,Regular Buses - HEV,14855
+2016,kg,Regular Buses - HEV,14855
+2017,kg,Regular Buses - HEV,14855
+2018,kg,Regular Buses - HEV,14855
+2019,kg,Regular Buses - HEV,14855
+2020,kg,Regular Buses - HEV,14855
+2005,kg,Regular Buses - PHEV,14855
+2006,kg,Regular Buses - PHEV,14855
+2007,kg,Regular Buses - PHEV,14855
+2008,kg,Regular Buses - PHEV,14855
+2009,kg,Regular Buses - PHEV,14855
+2010,kg,Regular Buses - PHEV,14855
+2011,kg,Regular Buses - PHEV,14855
+2012,kg,Regular Buses - PHEV,14855
+2013,kg,Regular Buses - PHEV,14855
+2014,kg,Regular Buses - PHEV,14855
+2015,kg,Regular Buses - PHEV,14855
+2016,kg,Regular Buses - PHEV,14855
+2017,kg,Regular Buses - PHEV,14855
+2018,kg,Regular Buses - PHEV,14855
+2019,kg,Regular Buses - PHEV,14855
+2020,kg,Regular Buses - PHEV,14855
+2005,kg,Regular Buses - BEV,14855
+2006,kg,Regular Buses - BEV,14855
+2007,kg,Regular Buses - BEV,14855
+2008,kg,Regular Buses - BEV,14855
+2009,kg,Regular Buses - BEV,14855
+2010,kg,Regular Buses - BEV,14855
+2011,kg,Regular Buses - BEV,14855
+2012,kg,Regular Buses - BEV,14855
+2013,kg,Regular Buses - BEV,14855
+2014,kg,Regular Buses - BEV,14855
+2015,kg,Regular Buses - BEV,14855
+2016,kg,Regular Buses - BEV,14855
+2017,kg,Regular Buses - BEV,14855
+2018,kg,Regular Buses - BEV,14855
+2019,kg,Regular Buses - BEV,14855
+2020,kg,Regular Buses - BEV,14855
+2005,kg,Regular Buses - FCV,14855
+2006,kg,Regular Buses - FCV,14855
+2007,kg,Regular Buses - FCV,14855
+2008,kg,Regular Buses - FCV,14855
+2009,kg,Regular Buses - FCV,14855
+2010,kg,Regular Buses - FCV,14855
+2011,kg,Regular Buses - FCV,14855
+2012,kg,Regular Buses - FCV,14855
+2013,kg,Regular Buses - FCV,14855
+2014,kg,Regular Buses - FCV,14855
+2015,kg,Regular Buses - FCV,14855
+2016,kg,Regular Buses - FCV,14855
+2017,kg,Regular Buses - FCV,14855
+2018,kg,Regular Buses - FCV,14855
+2019,kg,Regular Buses - FCV,14855
+2020,kg,Regular Buses - FCV,14855
+2005,kg,Regular Buses - Trolley,14855
+2006,kg,Regular Buses - Trolley,14855
+2007,kg,Regular Buses - Trolley,14855
+2008,kg,Regular Buses - Trolley,14855
+2009,kg,Regular Buses - Trolley,14855
+2010,kg,Regular Buses - Trolley,14855
+2011,kg,Regular Buses - Trolley,14855
+2012,kg,Regular Buses - Trolley,14855
+2013,kg,Regular Buses - Trolley,14855
+2014,kg,Regular Buses - Trolley,14855
+2015,kg,Regular Buses - Trolley,14855
+2016,kg,Regular Buses - Trolley,14855
+2017,kg,Regular Buses - Trolley,14855
+2018,kg,Regular Buses - Trolley,14855
+2019,kg,Regular Buses - Trolley,14855
+2020,kg,Regular Buses - Trolley,14855
+2005,kg,Bikes,17.2
+2006,kg,Bikes,17.2
+2007,kg,Bikes,17.2
+2008,kg,Bikes,17.2
+2009,kg,Bikes,17.2
+2010,kg,Bikes,17.2
+2011,kg,Bikes,17.2
+2012,kg,Bikes,17.2
+2013,kg,Bikes,17.2
+2014,kg,Bikes,17.2
+2015,kg,Bikes,17.2
+2016,kg,Bikes,17.2
+2017,kg,Bikes,17.2
+2018,kg,Bikes,17.2
+2019,kg,Bikes,17.2
+2020,kg,Bikes,17.2
+2005,kg,Passenger Planes,60558
+2006,kg,Passenger Planes,60558
+2007,kg,Passenger Planes,60558
+2008,kg,Passenger Planes,60558
+2009,kg,Passenger Planes,60558
+2010,kg,Passenger Planes,60558
+2011,kg,Passenger Planes,60558
+2012,kg,Passenger Planes,60558
+2013,kg,Passenger Planes,60558
+2014,kg,Passenger Planes,60558
+2015,kg,Passenger Planes,60558
+2016,kg,Passenger Planes,60558
+2017,kg,Passenger Planes,60558
+2018,kg,Passenger Planes,60558
+2019,kg,Passenger Planes,60558
+2020,kg,Passenger Planes,60558
+2005,kg,Freight Planes,95843
+2006,kg,Freight Planes,95843
+2007,kg,Freight Planes,95843
+2008,kg,Freight Planes,95843
+2009,kg,Freight Planes,95843
+2010,kg,Freight Planes,95843
+2011,kg,Freight Planes,95843
+2012,kg,Freight Planes,95843
+2013,kg,Freight Planes,95843
+2014,kg,Freight Planes,95843
+2015,kg,Freight Planes,95843
+2016,kg,Freight Planes,95843
+2017,kg,Freight Planes,95843
+2018,kg,Freight Planes,95843
+2019,kg,Freight Planes,95843
+2020,kg,Freight Planes,95843
+2005,kg,Trains,252000
+2006,kg,Trains,252000
+2007,kg,Trains,252000
+2008,kg,Trains,252000
+2009,kg,Trains,252000
+2010,kg,Trains,252000
+2011,kg,Trains,252000
+2012,kg,Trains,252000
+2013,kg,Trains,252000
+2014,kg,Trains,252000
+2015,kg,Trains,252000
+2016,kg,Trains,252000
+2017,kg,Trains,252000
+2018,kg,Trains,252000
+2019,kg,Trains,252000
+2020,kg,Trains,252000
+2005,kg,High Speed Trains,424000
+2006,kg,High Speed Trains,424000
+2007,kg,High Speed Trains,424000
+2008,kg,High Speed Trains,424000
+2009,kg,High Speed Trains,424000
+2010,kg,High Speed Trains,424000
+2011,kg,High Speed Trains,424000
+2012,kg,High Speed Trains,424000
+2013,kg,High Speed Trains,424000
+2014,kg,High Speed Trains,424000
+2015,kg,High Speed Trains,424000
+2016,kg,High Speed Trains,424000
+2017,kg,High Speed Trains,424000
+2018,kg,High Speed Trains,424000
+2019,kg,High Speed Trains,424000
+2020,kg,High Speed Trains,424000
+2005,kg,Freight Trains,1764500
+2006,kg,Freight Trains,1764500
+2007,kg,Freight Trains,1764500
+2008,kg,Freight Trains,1764500
+2009,kg,Freight Trains,1764500
+2010,kg,Freight Trains,1764500
+2011,kg,Freight Trains,1764500
+2012,kg,Freight Trains,1764500
+2013,kg,Freight Trains,1764500
+2014,kg,Freight Trains,1764500
+2015,kg,Freight Trains,1764500
+2016,kg,Freight Trains,1764500
+2017,kg,Freight Trains,1764500
+2018,kg,Freight Trains,1764500
+2019,kg,Freight Trains,1764500
+2020,kg,Freight Trains,1764500
+2005,kg,Inland Ships,322000
+2006,kg,Inland Ships,322000
+2007,kg,Inland Ships,322000
+2008,kg,Inland Ships,322000
+2009,kg,Inland Ships,322000
+2010,kg,Inland Ships,322000
+2011,kg,Inland Ships,322000
+2012,kg,Inland Ships,322000
+2013,kg,Inland Ships,322000
+2014,kg,Inland Ships,322000
+2015,kg,Inland Ships,322000
+2016,kg,Inland Ships,322000
+2017,kg,Inland Ships,322000
+2018,kg,Inland Ships,322000
+2019,kg,Inland Ships,322000
+2020,kg,Inland Ships,322000
+2005,kg,Small Ships,77211
+2006,kg,Small Ships,78246
+2007,kg,Small Ships,78246
+2008,kg,Small Ships,78453
+2009,kg,Small Ships,78453
+2010,kg,Small Ships,78660
+2011,kg,Small Ships,78246
+2012,kg,Small Ships,77418
+2013,kg,Small Ships,77625
+2014,kg,Small Ships,77418
+2015,kg,Small Ships,77418
+2016,kg,Small Ships,77211
+2017,kg,Small Ships,77418
+2018,kg,Small Ships,77625
+2019,kg,Small Ships,77625
+2020,kg,Small Ships,77625
+2005,kg,Medium Ships,1269615
+2006,kg,Medium Ships,1284402
+2007,kg,Medium Ships,1287105
+2008,kg,Medium Ships,1288536
+2009,kg,Medium Ships,1284243
+2010,kg,Medium Ships,1299030
+2011,kg,Medium Ships,1314135
+2012,kg,Medium Ships,1303164
+2013,kg,Medium Ships,1290762
+2014,kg,Medium Ships,1298553
+2015,kg,Medium Ships,1299030
+2016,kg,Medium Ships,1299825
+2017,kg,Medium Ships,1305708
+2018,kg,Medium Ships,1306185
+2019,kg,Medium Ships,1306185
+2020,kg,Medium Ships,1306185
+2005,kg,Large Ships,7640208
+2006,kg,Large Ships,7620480
+2007,kg,Large Ships,7639488
+2008,kg,Large Ships,7645968
+2009,kg,Large Ships,7619328
+2010,kg,Large Ships,7624368
+2011,kg,Large Ships,7647984
+2012,kg,Large Ships,7678656
+2013,kg,Large Ships,7684416
+2014,kg,Large Ships,7689456
+2015,kg,Large Ships,7673040
+2016,kg,Large Ships,7664832
+2017,kg,Large Ships,7646400
+2018,kg,Large Ships,7639344
+2019,kg,Large Ships,7639344
+2020,kg,Large Ships,7639344
+2005,kg,Very Large Ships,18299424
+2006,kg,Very Large Ships,18172440
+2007,kg,Very Large Ships,18183132
+2008,kg,Very Large Ships,18240288
+2009,kg,Very Large Ships,18164652
+2010,kg,Very Large Ships,18189204
+2011,kg,Very Large Ships,18328332
+2012,kg,Very Large Ships,18473268
+2013,kg,Very Large Ships,18587712
+2014,kg,Very Large Ships,18818976
+2015,kg,Very Large Ships,18939624
+2016,kg,Very Large Ships,19128912
+2017,kg,Very Large Ships,19252332
+2018,kg,Very Large Ships,19510260
+2019,kg,Very Large Ships,19510260
+2020,kg,Very Large Ships,19510260
