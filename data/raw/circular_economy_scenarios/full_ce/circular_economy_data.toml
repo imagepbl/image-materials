@@ -558,6 +558,16 @@ implementation_rate = "linear"
 Transformers = 10
 Substations = 10
 
+[hydrogen.FlagLifetimeExtension]
+base_year = 2025
+target_year = 2050
+implementation_rate = "linear"
+
+[hydrogen.FlagLifetimeExtension.lifetime_target_years]
+electrolysis_AEL = 20
+electrolysis_PEMEL = 20
+electrolysis_SOEL = 11
+
 [end_of_life.FlagLifetimeExtension.buildings.eol_reuse_rate_2060]
 steel = 0.29
 concrete = 0.13

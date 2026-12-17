@@ -33,3 +33,6 @@ FlagRecycling = false
 
 [rest_of]
 FlagResourceEfficiency = false
+
+[hydrogen]
+FlagLifetimeExtension = false

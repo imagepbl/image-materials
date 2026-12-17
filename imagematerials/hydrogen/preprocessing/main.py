@@ -9,9 +9,12 @@ import pym
 
 from imagematerials.concepts import create_h2_graph
 from imagematerials.util import (
-    resolve_circular_economy_scenario,
     convert_lifetime,
-    interpolate_xr
+    flag_enabled,
+    interpolate_xr,
+    apply_ce_absolute_targets,
+    read_circular_economy_data,
+    read_resource_efficiency_flags,
 )
 from imagematerials.read_mym import read_mym_df, mymarray_to_xarray
 from imagematerials.electricity.constants import (
@@ -145,15 +148,11 @@ def get_preprocessing_data_hydrogen(path_base: str | Path,
         .rename({"time": "Cohort"})
     ).sortby("Type")
     lifetimes_da = lifetimes_da.expand_dims({"DistributionParams": ["mean", "stdev"]})
-    lifetimes_da.name = "GenerationLifetime"
+    lifetimes_da.name = "HydrogenProductionLifetime"
     lifetimes_da = graph_h2.rebroadcast_xarray(lifetimes_da, output_coords=HYDROGEN_PRODUCTION_TYPES)
 
     lifetimes_da_interp = interpolate_xr(lifetimes_da, year_start, year_end) 
     lifetimes_da_interp.loc[dict(DistributionParams="stdev")] = lifetimes_da_interp.loc[dict(DistributionParams="mean")] * STD_LIFETIMES_ELECTR
-
-    # The lifetimes are converted to the proper format for the model (dictionary with keys:distribution name, values:datarrays containing distribution parameters)
-    lifetimes_da_interp = convert_lifetime(lifetimes_da_interp)
-
 
     # market shares (%) ----------------------------------------------------------------------------
     market_shares_external = pd.read_csv(path_external_data_standard / "hydrogen_market_shares_long.csv",
@@ -236,12 +235,37 @@ def get_preprocessing_data_hydrogen(path_base: str | Path,
     # merge both xarrays and sort the coordinates of the type dim alphabetically
     shares_final = xr.concat([shares_final_non_electrolysis, shares_electrolysis], dim="Type").sortby("Type")
 
-    # --- 7. Calculate stocks per year per sub-technology -----------------------------------------------------
+    # --- 7. Calculate stocks per year per sub-technology ------------------------------------------
 
     h2cap_da_interp_subtech = graph_h2.rebroadcast_xarray(h2cap_da_interp, output_coords=HYDROGEN_PRODUCTION_TYPES, shares = shares_final)
 
     #===================================================================================================
+    #  CE measures
+
+    if flag_enabled(resource_efficiency_flags, "hydrogen", "FlagLifetimeExtension"):
+        flag_config = circular_economy_config["hydrogen"]["FlagLifetimeExtension"]
+
+        for key in ("base_year", "target_year", "implementation_rate", "lifetime_target_years"):
+            if key not in flag_config:
+                raise ValueError(f"'{key}' must be defined in hydrogen.FlagLifetimeExtension")
+
+        lifetimes_da_interp = apply_ce_absolute_targets(
+            lifetimes_da_interp,
+            base_year           = flag_config["base_year"],
+            target_year         = flag_config["target_year"],
+            targets             = flag_config["lifetime_target_years"],  # {Type: years}
+            implementation_rate = flag_config["implementation_rate"],
+            material_dim        = None,
+            fixed_selection     = {"DistributionParams": "mean"},
+            quantify            = None,
+        )
+        print("FlagLifetimeExtension (absolute) applied to ", lifetimes_da_interp.name)
+
+    #===============================================================================================
     #  Prep_data File
+
+    # The lifetimes are converted to the proper format for the model (dictionary with keys:distribution name, values:datarrays containing distribution parameters)
+    lifetimes_da_interp = convert_lifetime(lifetimes_da_interp)
 
     # bring preprocessing data into a generic format for the model
     prep_data = {}
